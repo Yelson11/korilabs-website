@@ -67,6 +67,7 @@ comments just to translate them — only translate what you are already touching
 │   ├── pinto-demo.css       PINTO demo board (pd-* classes), loaded after pinto.css
 │   ├── pinto-tutorial.css   PINTO rules tutorial (pt-* classes), loaded after pinto.css
 │   ├── pinto-temporada.css  PINTO season scorekeeper (ps-* classes), loaded after pinto.css
+│   ├── sf-demo.css          Sentido Figurado demo (sf-* classes). Standalone: does NOT load styles.css
 │   └── legal.css            Privacy page layout (legal__*)
 ├── juegos/
 │   ├── index.html           Meta-refresh redirect → /#juegos (home section). Replace with a listing when there are more games
@@ -104,6 +105,19 @@ comments just to translate them — only translate what you are already touching
 │       ├── modos/index.html Meta-refresh → ../instrucciones/#modos (modos/ has no page of its own)
 │       ├── modos/temporada/ Modo Temporada scorekeeper (see "PINTO season scorekeeper" below). index.html (shell) +
 │       │                    temporada.js (whole app). Linked from the Temporada mode card on the PINTO page and instrucciones/
+│   └── sentido-figurado/    Second game (memory card game). INTERNAL: only the demo exists, unlisted (not linked from any page),
+│       │                    `noindex, nofollow`. There is no /juegos/sentido-figurado/ page yet (404 on purpose)
+│       ├── img/             cartas/figura-01…18.webp (the 18 base figure cards, style "E" with corner indices, no white border),
+│       │                    cartas/reverso-{figuras,facil,media,dificil}.webp, cabecera-{facil,media,dificil}.webp (question-card
+│       │                    header pattern), logo.svg (logo "A" with offset line), mesa.svg (table pattern). Generated from the
+│       │                    design files, 480×672 webp
+│       └── demo/            You vs 1–5 bots (2–6 players, remembered as `sf-players`). Base game rules: 3 rounds; 2–3 players get
+│                            2 figure cards each, 4–6 players 1; memorize 10 s per card on the table; turns start at random and go
+│                            to the right; each player picks a pile (fácil 1 / media 2 / difícil 3 points, no "modo azar"), 30 s to
+│                            answer; a wrong answer can be stolen (right +points, wrong −points), the right answer is never shown;
+│                            cards are revealed at the end of each round; ties → sudden death with hard questions, no steals.
+│                            sf-engine.js = pure rules + the 18 cards + the 36 questions with their solvers (runs in Node);
+│                            sf-demo.js = UI, bots (skill-based chance to remember), timers, log
 ├── pinto/reglas/index.html  Meta-refresh → /juegos/pinto/instrucciones/ (short alias; keep working)
 ├── taller/
 │   ├── index.html           Meta-refresh → /#taller
@@ -214,7 +228,7 @@ container's real width (`drawChart`, redrawn on resize); colors are the player/t
 - `css/pinto.css` redefines its own palette (`--asphalt*`, `--cream`, `--red`, `--display: Poppins`) and
   box dimensions `--bw/--bh/--bd` (box ratio 758 × 1057 × 244 — keep it if box images change).
 - Buttons are pills (`h-btn`, `p-button`, `p-button--cream`); don't use red-underlined text links as buttons.
-- Class prefixes: `h-` home, `p-` PINTO, `pd-` PINTO demo, `pt-` PINTO tutorial, `ps-` PINTO season scorekeeper, `legal__` privacy, BEM-ish (`block__elem--mod`).
+- Class prefixes: `h-` home, `sf-` Sentido Figurado demo, `p-` PINTO, `pd-` PINTO demo, `pt-` PINTO tutorial, `ps-` PINTO season scorekeeper, `legal__` privacy, BEM-ish (`block__elem--mod`).
   Utility: `.visually-hidden`, `.accent`.
 - Every CSS file has a `prefers-reduced-motion` block; keep animations behind it.
 
@@ -223,7 +237,7 @@ container's real width (`drawChart`, redrawn on resize); colors are the player/t
 - **Cache busting:** CSS/JS/image links carry `?v=N`. When you change a file, bump its `N` **in every
   page that links it** (e.g. `home.css` is linked from `index.html` *and* `privacidad/index.html`).
   Current: `styles.css?v=2`, `home.css?v=15` (index, privacidad and taller/pinto),
-  `pinto.css?v=38`, card images `?v=7` (also `VER` in `demo.js` and `multi.js`), `pinto-demo.css?v=18`, `pinto-engine.js?v=14`, `demo.js?v=21`, `multi.js?v=5`, `legal.css?v=1`, `pinto-tutorial.css?v=16`, `tutorial-data.js?v=21`, `tutorial.js?v=23`, `pinto-temporada.css?v=13`, `temporada.js?v=13`, PINTO favicons `?v=1`, `menu.js?v=1`, `box3d.js?v=2`, `favicon.svg?v=2`, `sello-hecho-en-costa-rica.svg?v=3`, box faces `?v=3` (caja-reverso `?v=4`, re-cut from the owner's Pinto_caja_ARTE.svg: back panel x 1282, y 430, 757×1057 at 1 unit = 1 px).
+  `pinto.css?v=38`, card images `?v=7` (also `VER` in `demo.js` and `multi.js`), `pinto-demo.css?v=18`, `pinto-engine.js?v=14`, `demo.js?v=21`, `multi.js?v=5`, `legal.css?v=1`, `pinto-tutorial.css?v=16`, `tutorial-data.js?v=21`, `tutorial.js?v=23`, `pinto-temporada.css?v=13`, `temporada.js?v=13`, `sf-demo.css?v=1`, `sf-engine.js?v=1`, `sf-demo.js?v=1`, Sentido Figurado images `?v=1`, PINTO favicons `?v=1`, `menu.js?v=1`, `box3d.js?v=2`, `favicon.svg?v=2`, `sello-hecho-en-costa-rica.svg?v=3`, box faces `?v=3` (caja-reverso `?v=4`, re-cut from the owner's Pinto_caja_ARTE.svg: back panel x 1282, y 430, 757×1057 at 1 unit = 1 px).
 - **Relative paths everywhere** (`../../css/…`). Pages live in folders as `index.html` so URLs are clean
   (`/juegos/pinto/`). New pages: create `folder/index.html`, copy the head/header/footer of a sibling page.
 - **Sender (newsletter):** removed from the site in Nov 2026 (no script, no form). The account and form `dNk3wL` still exist in Sender; the old markup is in git history.

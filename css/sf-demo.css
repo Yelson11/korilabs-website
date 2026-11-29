@@ -1,0 +1,195 @@
+/* ==========================================================================
+   Kori Labs · Sentido Figurado web demo (juegos/sentido-figurado/demo/)
+   Standalone stylesheet (does not load styles.css). Class prefix: sf-.
+   Layout follows the PINTO demo: bots sit around a table (left, tl, top, tr, right),
+   the question piles are in the middle and your cards are at the bottom.
+   ========================================================================== */
+
+.sf {
+  --ink: #1e2433;
+  --ink-2: #2a3144;
+  --ink-soft: #4a5163;
+  --paper: #f3f1ec;
+  --white: #ffffff;
+  --red: #f03e3e;
+  --blue: #3358f4;
+  --yellow: #ffc21a;
+  --facil: #10b9a0;
+  --media: #f08c00;
+  --dificil: #f43f5e;
+  --ok: #1fa971;
+  --bad: #e5484d;
+  --font: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --card-me: clamp(4.2rem, 3rem + 5vw, 6.4rem);
+  --card-seat: clamp(2.6rem, 1.8rem + 2.8vw, 4.6rem);
+  --card-pile: clamp(3.4rem, 2.6rem + 3vw, 5rem);
+  --card-q: clamp(11rem, 8rem + 12vw, 15rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body.sf { margin: 0; min-height: 100svh; background: var(--paper); color: var(--ink); font-family: var(--font); line-height: 1.5; }
+.sf img { max-width: 100%; display: block; }
+.sf button { font: inherit; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.sf-page { width: min(100% - 2 * clamp(1rem, 4vw, 2.5rem), 76rem); margin-inline: auto; }
+.sf-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+.sf-logo { width: clamp(8rem, 22vw, 11rem); height: auto; }
+.sf-kori { color: var(--ink); font-weight: 700; text-decoration: none; border: 2px solid var(--ink); border-radius: 999px; padding: 0.3rem 0.9rem; }
+.sf-kori:hover { background: var(--ink); color: var(--white); }
+
+.sf-intro { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; padding-block: 0.5rem 1.25rem; }
+.sf-eyebrow { flex-basis: 100%; margin: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.sf-title { flex-basis: 100%; margin: 0 0 0.25rem; font-size: clamp(1.6rem, 1.2rem + 2vw, 2.4rem); font-weight: 800; line-height: 1.1; }
+.sf-players { display: flex; align-items: center; gap: 0.35rem; }
+.sf-players__label { margin-right: 0.3rem; font-weight: 600; color: var(--ink-soft); }
+.sf-players__opt { width: 2.6rem; height: 2.6rem; border: 2px solid var(--ink); border-radius: 50%; background: transparent; color: var(--ink); font-weight: 700; cursor: pointer; }
+.sf-players__opt[aria-checked="true"] { background: var(--ink); color: var(--white); }
+
+.sf-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  min-height: 2.75rem; padding: 0.5rem 1.3rem; border: 3px solid var(--ink); border-radius: 999px;
+  background: var(--yellow); color: var(--ink); font-weight: 800; cursor: pointer;
+  box-shadow: 3px 4px 0 var(--ink); transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.sf-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 5px 0 var(--ink); }
+.sf-btn:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.sf-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: 3px 4px 0 var(--ink); }
+.sf-btn--white { background: var(--white); }
+.sf-btn--small { min-height: 2.3rem; padding: 0.3rem 1rem; font-size: 0.92rem; }
+.sf-btn--steal { background: var(--dificil); color: var(--white); font-size: 1.1rem; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Board ---------- */
+.sf-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas: "tl top tr" "left center right" "me me me";
+  align-items: center;
+  gap: clamp(0.5rem, 1.6vw, 1rem);
+  padding: clamp(0.8rem, 2.5vw, 1.5rem);
+  border-radius: 1.5rem;
+  color: var(--white);
+  background: url("../juegos/sentido-figurado/img/mesa.svg") repeat center / 240px 336px, var(--ink);
+  box-shadow: inset 0 0 0 5px var(--ink-2);
+  min-height: 34rem;
+  overflow: hidden;
+}
+.sf-seat--top { grid-area: top; }
+.sf-seat--tl { grid-area: tl; }
+.sf-seat--tr { grid-area: tr; }
+.sf-seat--left { grid-area: left; }
+.sf-seat--right { grid-area: right; }
+.sf-center { grid-area: center; }
+.sf-me { grid-area: me; }
+.sf-seat[hidden] { display: none; }
+
+.sf-seat, .sf-me { position: relative; border: 2px solid transparent; border-radius: 1rem; transition: border-color 0.2s ease, background-color 0.2s ease; }
+.sf-seat.is-turn, .sf-me.is-turn { border-color: var(--yellow); background: rgb(255 194 26 / 0.08); }
+.sf-seat.is-out { opacity: 0.35; }
+.sf-seat { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding: 0.5rem 0.3rem; min-width: 0; }
+
+.sf-label { display: grid; justify-items: center; line-height: 1.15; text-align: center; }
+.sf-label strong { font-size: 1rem; font-weight: 800; }
+.sf-label span { font-size: 0.85rem; color: #c9ccd6; font-variant-numeric: tabular-nums; }
+
+.sf-cards { display: flex; gap: 0.35rem; justify-content: center; }
+.sf-card { width: var(--w, var(--card-seat)); aspect-ratio: 240 / 336; height: auto; border-radius: 9% / 6.4%; box-shadow: 0 3px 10px rgb(0 0 0 / 0.45); background: var(--ink-2); }
+.sf-me .sf-card { --w: var(--card-me); }
+.sf-cardwrap { position: relative; }
+.sf-private { position: absolute; left: 50%; bottom: -0.55rem; transform: translateX(-50%); white-space: nowrap; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--white); color: var(--ink); font-size: 0.68rem; font-weight: 700; }
+.sf-card.is-flip { animation: sf-flip 0.35s ease; }
+@keyframes sf-flip { 0% { transform: scaleX(1); } 50% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+
+/* speech bubble with what a player answered */
+.sf-bubble {
+  position: absolute; z-index: 3; left: 50%; top: -0.4rem; transform: translate(-50%, -100%);
+  max-width: 14rem; width: max-content; padding: 0.35rem 0.75rem; border: 3px solid var(--ink); border-radius: 0.9rem;
+  background: var(--white); color: var(--ink); font-weight: 700; font-size: 0.9rem; text-align: center; box-shadow: 3px 3px 0 var(--ink);
+}
+.sf-bubble.is-ok { background: #d9f6e8; }
+.sf-bubble.is-bad { background: #fde1e1; }
+.sf-seat--top .sf-bubble, .sf-seat--tl .sf-bubble, .sf-seat--tr .sf-bubble { top: auto; bottom: -0.4rem; transform: translate(-50%, 100%); }
+
+/* ---------- Center: piles + question ---------- */
+.sf-center { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; min-height: 16rem; justify-content: center; text-align: center; }
+.sf-piles { display: flex; gap: clamp(0.5rem, 2vw, 1rem); }
+.sf-pile { display: grid; justify-items: center; gap: 0.25rem; padding: 0.3rem; border: 0; border-radius: 0.8rem; background: transparent; color: var(--white); cursor: default; }
+.sf-pile .sf-card { --w: var(--card-pile); }
+.sf-pile span { font-size: 0.8rem; font-weight: 700; }
+.sf-pile small { font-size: 0.72rem; color: #c9ccd6; }
+.sf-pile.is-pickable { cursor: pointer; animation: sf-pulse 1.4s ease-in-out infinite; }
+.sf-pile.is-pickable:hover .sf-card { transform: translateY(-4px); }
+.sf-pile:disabled { opacity: 0.4; }
+.sf-pile.is-picked .sf-card { outline: 4px solid var(--yellow); outline-offset: 2px; }
+@keyframes sf-pulse { 50% { background: rgb(255 194 26 / 0.18); } }
+.sf-status { margin: 0; font-weight: 700; font-size: 1.02rem; min-height: 1.5em; }
+.sf-timer { width: min(100%, 16rem); height: 0.45rem; border-radius: 999px; background: rgb(255 255 255 / 0.15); overflow: hidden; }
+.sf-timer i { display: block; height: 100%; width: 100%; background: var(--yellow); transform-origin: left; }
+
+/* Question card (option 3 "Cabecera") */
+.sf-q { width: var(--card-q); aspect-ratio: 240 / 336; border-radius: 9% / 6.4%; overflow: hidden; background: var(--white); color: var(--ink); display: flex; flex-direction: column; box-shadow: 0 6px 18px rgb(0 0 0 / 0.45); text-align: left; }
+.sf-q__head { position: relative; height: 35.7%; display: grid; place-items: center; align-content: center; gap: 0.3rem; background-size: cover; background-position: center; }
+.sf-q__level { font-weight: 900; font-size: calc(var(--card-q) * 0.125); line-height: 1; color: var(--white); letter-spacing: 0.01em;
+  -webkit-text-stroke: calc(var(--card-q) * 0.018) var(--ink); paint-order: stroke fill; filter: drop-shadow(calc(var(--card-q) * 0.013) calc(var(--card-q) * 0.016) 0 var(--ink)); }
+.sf-q__marks { display: flex; gap: 0.25rem; padding: 0.2rem 0.5rem; border-radius: 999px; background: var(--white); }
+.sf-q__marks i { width: calc(var(--card-q) * 0.06); height: calc(var(--card-q) * 0.06); border-radius: 30%; background: var(--c); }
+.sf-q__text { flex: 1; display: flex; align-items: center; margin: 0; padding: 0 9%; font-weight: 600; font-size: calc(var(--card-q) * 0.083); line-height: 1.25; }
+.sf-q__pts { margin: 0 0 6%; text-align: center; font-weight: 800; font-size: calc(var(--card-q) * 0.05); letter-spacing: 0.08em; color: var(--c); }
+
+/* ---------- Me ---------- */
+.sf-me { display: flex; justify-content: center; padding: 0.7rem 0.9rem 1.1rem; }
+.sf-me__left { display: grid; gap: 0.6rem; justify-items: center; }
+.sf-controls { display: grid; gap: 0.7rem; justify-items: center; min-height: 3rem; }
+.sf-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; }
+.sf-chip { min-height: 2.5rem; padding: 0.3rem 0.95rem; border: 2px solid var(--white); border-radius: 999px; background: transparent; color: var(--white); font-weight: 700; cursor: pointer; }
+.sf-chip[aria-pressed="true"] { background: var(--white); color: var(--ink); }
+.sf-chip--rojo[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--white); }
+.sf-chip--azul[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--white); }
+.sf-chip--amarillo[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); }
+.sf-num { display: flex; align-items: center; gap: 0.6rem; }
+.sf-num output { min-width: 3rem; text-align: center; font-size: 2rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.sf-num button { width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 2px solid var(--white); background: transparent; color: var(--white); font-size: 1.4rem; font-weight: 800; cursor: pointer; }
+.sf-hint { margin: 0; font-size: 0.85rem; color: #c9ccd6; }
+
+/* ---------- Overlay (welcome, round end, results) ---------- */
+.sf-overlay { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 1rem; background: rgb(30 36 51 / 0.72); }
+.sf-overlay[hidden] { display: none; }
+.sf-panel { width: min(100%, 30rem); padding: clamp(1.2rem, 4vw, 2rem); border: 4px solid var(--ink); border-radius: 1.2rem; background: var(--white); color: var(--ink); text-align: center; box-shadow: 6px 7px 0 var(--ink); }
+.sf-panel h2 { margin: 0 0 0.5rem; font-size: 1.6rem; font-weight: 900; line-height: 1.15; }
+.sf-panel p { margin: 0 0 1rem; }
+.sf-panel .sf-btn { margin-top: 0.5rem; }
+.sf-rank { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.4rem; }
+.sf-rank li { display: flex; justify-content: space-between; padding: 0.45rem 0.8rem; border-radius: 0.6rem; background: var(--paper); font-weight: 700; }
+.sf-rank li:first-child { background: var(--yellow); }
+
+/* ---------- Below the board ---------- */
+.sf-below { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.5rem; padding-block: 1.5rem 2.5rem; }
+.sf-below h2 { margin: 0 0 0.6rem; font-size: 1.2rem; font-weight: 800; }
+.sf-log ol { margin: 0; padding: 0; list-style: none; max-height: 18rem; overflow: auto; display: grid; gap: 0.3rem; }
+.sf-log li { padding: 0.35rem 0.6rem; border-radius: 0.5rem; background: var(--white); font-size: 0.92rem; }
+.sf-log li.is-ok { border-left: 4px solid var(--ok); }
+.sf-log li.is-bad { border-left: 4px solid var(--bad); }
+.sf-help ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; font-size: 0.95rem; }
+.sf-footer { padding-block: 1rem 2rem; border-top: 2px solid var(--ink); font-size: 0.9rem; }
+.sf-footer a { color: var(--ink); font-weight: 700; }
+
+/* 2 players: a single bot on top, centered */
+.sf-board--duo { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "center" "me"; justify-items: center; }
+.sf-board--duo .sf-me { width: 100%; }
+
+@media (max-width: 44rem) {
+  .sf-board { grid-template-columns: auto minmax(0, 1fr) auto; padding: 0.7rem; gap: 0.4rem; }
+  .sf { --card-q: clamp(10rem, 52vw, 13rem); --card-seat: 2.2rem; }
+  .sf-seat { padding: 0.3rem 0.15rem; }
+  .sf-label strong { font-size: 0.85rem; }
+  .sf-below { grid-template-columns: minmax(0, 1fr); }
+  .sf-bubble { font-size: 0.78rem; max-width: 9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-card.is-flip, .sf-pile.is-pickable { animation: none; }
+  .sf-btn, .sf-seat, .sf-me { transition: none; }
+}
