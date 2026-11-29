@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Demo de Sentido Figurado · Kori Labs</title>
-  <meta name="description" content="Prueba Sentido Figurado: memoriza las figuras de la mesa y responde las preguntas.">
+  <title>Sentido Figurado en línea · Kori Labs</title>
+  <meta name="description" content="Juega Sentido Figurado en línea con tus amigos: memoriza las figuras de la mesa y responde las preguntas.">
   <meta name="theme-color" content="#1e2433">
   <!-- Internal demo: unlisted (not linked anywhere) and hidden from search engines -->
   <meta name="robots" content="noindex, nofollow">
@@ -14,9 +14,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;display=swap">
 
-  <link rel="stylesheet" href="../../../css/sf-demo.css?v=1">
+  <link rel="stylesheet" href="../../../css/sf-demo.css?v=2">
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
   <script src="sf-engine.js?v=1" defer></script>
-  <script src="sf-demo.js?v=1" defer></script>
+  <script src="sf-online.js?v=1" defer></script>
 </head>
 <body class="sf">
   <div class="sf-page">
@@ -27,48 +28,73 @@
 
     <main>
       <section class="sf-intro" aria-labelledby="demo-title">
-        <p class="sf-eyebrow">Demo · 2 a 6 jugadores</p>
-        <h1 class="sf-title" id="demo-title">Prueba Sentido Figurado</h1>
-        <div class="sf-players" role="radiogroup" aria-label="Número de jugadores">
-          <span class="sf-players__label">Jugadores</span>
-          <button type="button" class="sf-players__opt" role="radio" data-players="2" aria-checked="false">2</button>
-          <button type="button" class="sf-players__opt" role="radio" data-players="3" aria-checked="false">3</button>
-          <button type="button" class="sf-players__opt" role="radio" data-players="4" aria-checked="true">4</button>
-          <button type="button" class="sf-players__opt" role="radio" data-players="5" aria-checked="false">5</button>
-          <button type="button" class="sf-players__opt" role="radio" data-players="6" aria-checked="false">6</button>
+        <p class="sf-eyebrow">En línea · 2 a 6 jugadores</p>
+        <h1 class="sf-title" id="demo-title">Sentido Figurado</h1>
+      </section>
+
+      <section class="sf-lobby" id="sf-lobby" aria-label="Sala">
+        <div class="sf-lobby__card">
+          <label class="sf-field">
+            <span>Tu nombre</span>
+            <input id="sf-name" type="text" maxlength="16" autocomplete="nickname" placeholder="Ej.: Mariela">
+          </label>
+          <div class="sf-lobby__actions">
+            <button type="button" class="sf-btn" id="sf-create">Crear sala</button>
+            <span class="sf-lobby__or">o</span>
+            <label class="sf-field sf-field--code">
+              <span class="visually-hidden">Código de la sala</span>
+              <input id="sf-code" type="text" maxlength="6" autocomplete="off" placeholder="Código" spellcheck="false">
+            </label>
+            <button type="button" class="sf-btn sf-btn--white" id="sf-join">Unirme</button>
+          </div>
+          <p class="sf-lobby__status" id="sf-status" role="status"></p>
         </div>
-        <button type="button" class="sf-btn" data-act="restart">Nueva partida</button>
+
+        <div class="sf-lobby__card" id="sf-room" hidden>
+          <p class="sf-welcome">Las reglas del juego son sencillas: <strong>memoriza las cartas que hay en la mesa y trata de responder bien las preguntas.</strong></p>
+          <div class="sf-share" id="sf-share" hidden>
+            <p>Comparte este enlace con los demás jugadores:</p>
+            <p class="sf-share__link" id="sf-link"></p>
+            <button type="button" class="sf-btn sf-btn--small sf-btn--white" id="sf-copy">Copiar enlace</button>
+          </div>
+          <h2 class="sf-room__title">Jugadores en la sala</h2>
+          <ol class="sf-roster" id="sf-roster"></ol>
+          <button type="button" class="sf-btn" id="sf-start" hidden>Empezar partida</button>
+          <p class="sf-lobby__hint" id="sf-hint"></p>
+        </div>
       </section>
 
-      <section class="sf-board" id="board" aria-label="Mesa de juego" data-img="../img/">
-        <div class="sf-seat" data-seat="1"></div>
-        <div class="sf-seat" data-seat="2"></div>
-        <div class="sf-seat" data-seat="3"></div>
-        <div class="sf-seat" data-seat="4"></div>
-        <div class="sf-seat" data-seat="5"></div>
-        <div class="sf-center"></div>
-        <div class="sf-me" data-seat="0"></div>
-        <div class="sf-overlay" role="dialog" aria-modal="false" hidden></div>
-        <noscript><p class="sf-status">El demo necesita JavaScript activado para funcionar.</p></noscript>
-      </section>
+      <div id="sf-game" hidden>
+        <section class="sf-board" id="board" aria-label="Mesa de juego" data-img="../img/">
+          <div class="sf-seat" data-seat="1"></div>
+          <div class="sf-seat" data-seat="2"></div>
+          <div class="sf-seat" data-seat="3"></div>
+          <div class="sf-seat" data-seat="4"></div>
+          <div class="sf-seat" data-seat="5"></div>
+          <div class="sf-center"></div>
+          <div class="sf-me" data-seat="0"></div>
+          <div class="sf-overlay" hidden></div>
+        </section>
 
-      <div class="sf-below">
-        <section class="sf-log" aria-labelledby="log-title">
-          <h2 id="log-title">Bitácora de la partida</h2>
-          <ol id="log" aria-live="polite"></ol>
-        </section>
-        <section class="sf-help" aria-labelledby="help-title">
-          <h2 id="help-title">Cómo se juega</h2>
-          <ul>
-            <li>Al empezar cada ronda, <strong>todas las cartas de figuras quedan boca arriba</strong> unos segundos (10 por carta). Memoriza todo lo que puedas.</li>
-            <li>Con 2 o 3 jugadores cada uno recibe <strong>2 cartas</strong>; con 4, 5 o 6, <strong>1 carta</strong>.</li>
-            <li>Luego se voltean: <strong>solo ves las tuyas</strong>.</li>
-            <li>En tu turno <strong>elige una pila</strong>: fácil (1 punto), media (2) o difícil (3), y responde la pregunta en 30 segundos.</li>
-            <li>Si alguien falla, <strong>otro jugador puede robar</strong> la pregunta: si acierta gana los puntos, si falla los pierde. Nunca se dice la respuesta correcta.</li>
-            <li>El primer turno se sortea y luego se sigue <strong>hacia la derecha</strong>. Se juegan <strong>3 rondas</strong> y gana quien tenga más puntos.</li>
-          </ul>
-        </section>
+        <div class="sf-below">
+          <section class="sf-log" aria-labelledby="log-title">
+            <h2 id="log-title">Bitácora de la partida</h2>
+            <ol id="log" aria-live="polite"></ol>
+          </section>
+          <section class="sf-help" aria-labelledby="help-title">
+            <h2 id="help-title">Cómo se juega</h2>
+            <ul>
+              <li>Al empezar cada ronda, <strong>todas las cartas de figuras quedan boca arriba</strong> unos segundos (10 por carta). Memoriza todo lo que puedas.</li>
+              <li>Con 2 o 3 jugadores cada uno recibe <strong>2 cartas</strong>; con 4, 5 o 6, <strong>1 carta</strong>.</li>
+              <li>Luego se voltean: <strong>solo ves las tuyas</strong>.</li>
+              <li>En tu turno <strong>elige una pila</strong>: fácil (1 punto), media (2) o difícil (3), y responde la pregunta en 30 segundos.</li>
+              <li>Si alguien falla, el primero que toque <strong>«¡Robar!»</strong> responde: si acierta gana los puntos, si falla los pierde. Nunca se dice la respuesta correcta.</li>
+              <li>El primer turno se sortea y luego se sigue <strong>hacia la derecha</strong>. Se juegan <strong>3 rondas</strong> y gana quien tenga más puntos.</li>
+            </ul>
+          </section>
+        </div>
       </div>
+      <noscript><p>Este juego necesita JavaScript activado para funcionar.</p></noscript>
     </main>
 
     <footer class="sf-footer">
