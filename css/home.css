@@ -924,7 +924,7 @@ html { scroll-behavior: smooth; }
   font-weight: 800;
 }
 
-/* The memory table: figure cards that flip, question and Veredicto cards, a brain, loose shapes */
+/* The memory table: figure cards (face up), question and Veredicto cards, a brain, loose shapes */
 .h-sf__table { position: relative; justify-self: center; width: min(100%, 32rem); aspect-ratio: 1 / 0.95; }
 .h-sf__table img { display: block; height: auto; border-radius: 7%/5%; }
 .h-sf__card, .h-sf__flip { position: absolute; width: 22%; aspect-ratio: 480 / 672; }
@@ -940,7 +940,7 @@ html { scroll-behavior: smooth; }
 .h-sf__flip--2 { left: 26%; top: 1%; --r: -3deg; --d: 0.07s; }
 .h-sf__flip--3 { left: 50%; top: 2%; --r: 4deg; --d: 0.14s; }
 .h-sf__flip--4 { left: 74%; top: 7%; --r: 11deg; --d: 0.21s; }
-.h-sf:hover .h-sf__flip, .h-sf:focus-visible .h-sf__flip { transform: rotate(var(--r)) rotateY(180deg); }
+/* Owner prefers the cards face up: no flip on hover (the backs stay in the markup if it comes back) */
 
 .h-sf__card--back1 { left: 0;    bottom: 6%; transform: rotate(-18deg); }
 .h-sf__card--q     { left: 12%;  bottom: 1%; transform: rotate(-6deg); }

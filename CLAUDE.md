@@ -109,11 +109,14 @@ comments just to translate them — only translate what you are already touching
 │       ├── modos/temporada/ Modo Temporada scorekeeper (see "PINTO season scorekeeper" below). index.html (shell) +
 │       │                    temporada.js (whole app). Linked from the Temporada mode card on the PINTO page and instrucciones/
 │   └── sentido-figurado/    Second game (memory card game). INTERNAL: unlisted (not linked from any page), `noindex, nofollow`
-│       ├── index.html       Landing page draft ("if it were published"), same structure as the PINTO page: hero (logo, tagline,
-│       │                    facts with shape icons, "Probar en línea" → demo/, 3D box using ../pinto/box3d.js), Acerca de, Cómo se
-│       │                    juega (Mira / Memoriza / Responde / Veredicto), 18 cartas de figuras (fan), 30 preguntas en tres niveles,
-│       │                    Veredicto + scoring table, Qué trae la caja, closing CTA (Instagram + light seal). CSS: styles.css +
-│       │                    sentido-figurado.css. Keep it noindex and unlinked until the owner decides to publish
+│       ├── index.html       Landing page draft ("if it were published"), same structure as the PINTO page: nav Inicio / Instrucciones,
+│       │                    hero (logo, tagline, facts with shape icons, "Ver instrucciones" + "Cómo se juega", 3D box using
+│       │                    ../pinto/box3d.js), Acerca de, Cómo se juega (4 one-line steps + "Ver instrucciones"; owner: don't spell
+│       │                    out the rules here), 18 cartas de figuras (fan), 30 preguntas en tres niveles, Veredicto (no scoring
+│       │                    table), Qué trae la caja, closing CTA (Instagram + light seal). NEVER link the demo: it is not public.
+│       │                    CSS: styles.css + sentido-figurado.css. Keep it noindex and unlinked until the owner decides to publish
+│       ├── instrucciones/index.html  Simple rules page (from the official rules text, tú form): Preparación, Un turno, Puntos (table),
+│       │                    Fin de la partida, Las cartas (glossary + corner rule). Section chips at the top. Likely QR target later
 │       ├── img/             cartas/figura-01…18.webp (the 18 base figure cards, style "E" with corner indices, no white border),
 │       │                    cartas/reverso-{figuras,facil,media,dificil}.webp, cabecera-{facil,media,dificil}.webp (question-card
 │       │                    header pattern), pregunta-{facil,media,dificil}.webp, veredicto.webp + reverso-veredicto.webp (landing), caja-{frente,reverso,lado-izq,lado-der,arriba,abajo}.webp (box faces cut from the print box art; die 758 × 1058 × 266),
@@ -156,7 +159,7 @@ comments just to translate them — only translate what you are already touching
 4. `section#juegos.h-games` — "Nuestros juegos": released/upcoming games (PINTO card with a cream "Ver el juego" pill). On the
    `feat/sentido-figurado-landing` branch only: a Sentido Figurado card `.h-sf` with its OWN layout (owner: each game
    has a unique style, not a PINTO copy): copy left (tilted "¡Próximamente!" sticker, logo, "Juego de memoria" pill, facts inside
-   the blue triangle / yellow square / red circle), a small "memory table" right (4 figure cards that flip face down on hover/focus,
+   the blue triangle / yellow square / red circle), a small "memory table" right (4 figure cards face up — owner prefers no flip,
    Fácil + Media question cards, Veredicto front + back, a brain drawn in the game style (`img/cerebro.svg`, ink outline + offset shadow)
    with a "¿Las recuerdas?" thought bubble, loose sticker shapes; no box here, owner wants the box only on the game page). White + pastel shapes, ink
    border with offset shadow, Outfit font.
@@ -258,8 +261,8 @@ container's real width (`drawChart`, redrawn on resize); colors are the player/t
 
 - **Cache busting:** CSS/JS/image links carry `?v=N`. When you change a file, bump its `N` **in every
   page that links it** (e.g. `home.css` is linked from `index.html` *and* `privacidad/index.html`).
-  Current: `styles.css?v=2`, `home.css?v=19` (index, privacidad and taller/pinto),
-  `pinto.css?v=38`, card images `?v=7` (also `VER` in `demo.js` and `multi.js`), `pinto-demo.css?v=18`, `pinto-engine.js?v=14`, `demo.js?v=21`, `multi.js?v=5`, `legal.css?v=1`, `pinto-tutorial.css?v=16`, `tutorial-data.js?v=21`, `tutorial.js?v=23`, `pinto-temporada.css?v=13`, `temporada.js?v=13`, `sf-demo.css?v=4`, `sf-engine.js?v=4`, `sf-online.js?v=3`, `sentido-figurado.css?v=1`, landing-only images and the light seal `?v=1`, Sentido Figurado images `?v=2` (`VER` in `sf-online.js`, `logo.svg` in the demo page), PINTO favicons `?v=1`, `menu.js?v=1`, `box3d.js?v=2`, `favicon.svg?v=2`, `sello-hecho-en-costa-rica.svg?v=3`, box faces `?v=3` (caja-reverso `?v=4`, re-cut from the owner's Pinto_caja_ARTE.svg: back panel x 1282, y 430, 757×1057 at 1 unit = 1 px).
+  Current: `styles.css?v=2`, `home.css?v=20` (index, privacidad and taller/pinto),
+  `pinto.css?v=38`, card images `?v=7` (also `VER` in `demo.js` and `multi.js`), `pinto-demo.css?v=18`, `pinto-engine.js?v=14`, `demo.js?v=21`, `multi.js?v=5`, `legal.css?v=1`, `pinto-tutorial.css?v=16`, `tutorial-data.js?v=21`, `tutorial.js?v=23`, `pinto-temporada.css?v=13`, `temporada.js?v=13`, `sf-demo.css?v=4`, `sf-engine.js?v=4`, `sf-online.js?v=3`, `sentido-figurado.css?v=2`, landing-only images and the light seal `?v=1`, Sentido Figurado images `?v=2` (`VER` in `sf-online.js`, `logo.svg` in the demo page), PINTO favicons `?v=1`, `menu.js?v=1`, `box3d.js?v=2`, `favicon.svg?v=2`, `sello-hecho-en-costa-rica.svg?v=3`, box faces `?v=3` (caja-reverso `?v=4`, re-cut from the owner's Pinto_caja_ARTE.svg: back panel x 1282, y 430, 757×1057 at 1 unit = 1 px).
 - **Relative paths everywhere** (`../../css/…`). Pages live in folders as `index.html` so URLs are clean
   (`/juegos/pinto/`). New pages: create `folder/index.html`, copy the head/header/footer of a sibling page.
 - **Sender (newsletter):** removed from the site in Nov 2026 (no script, no form). The account and form `dNk3wL` still exist in Sender; the old markup is in git history.

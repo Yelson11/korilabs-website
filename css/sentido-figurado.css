@@ -582,3 +582,40 @@
   .sfp-button, .sfp-fan li { transition: none; }
   .no-js .box3d { animation: none; }
 }
+
+/* --- Landing: button under the steps ----------------------------------- */
+.sfp-steps__cta { margin-top: 1.8rem; }
+
+/* --- Instructions page (instrucciones/) -------------------------------- */
+.sfp-rules { max-width: 52rem; margin-inline: auto; width: 100%; padding-bottom: 3rem; }
+.sfp-h1 { margin: 0; font-size: clamp(2.4rem, 7vw, 3.6rem); font-weight: 900; line-height: 1; }
+.sfp-rules__intro { padding-block: clamp(1.5rem, 5vw, 3rem) 1rem; }
+.sfp-toc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.sfp-toc a { padding: 0.45rem 0.9rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+.sfp-toc a:hover { background: var(--yellow); }
+.sfp-rules__block { margin-top: 1.5rem; padding: clamp(1.25rem, 4vw, 2rem); border: var(--sticker); border-radius: 22px; background: var(--paper); box-shadow: var(--lift); scroll-margin-top: 1rem; }
+.sfp-rules__block .sfp-h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); }
+.sfp-list { margin: 1rem 0 0; padding-left: 1.4rem; font-size: 1.05rem; line-height: 1.55; }
+.sfp-list li + li { margin-top: 0.5rem; }
+.sfp-list li::marker { font-weight: 900; color: var(--blue); }
+.sfp-deal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin-top: 1.2rem; }
+.sfp-deal div { display: grid; gap: 0.1rem; padding: 1rem; border: 2px solid var(--line); border-top: 6px solid var(--yellow); border-radius: 14px; }
+.sfp-deal strong { font-size: 1.6rem; font-weight: 900; line-height: 1; }
+.sfp-deal span { color: var(--ink-soft); font-weight: 600; }
+.sfp-deal em { margin-top: 0.4rem; font-style: normal; font-weight: 700; }
+.sfp-turn { display: grid; gap: 1rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.sfp-turn li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
+.sfp-turn h3 { margin: 0.2rem 0 0.25rem; font-size: 1.25rem; font-weight: 900; }
+.sfp-turn p { margin: 0; color: var(--ink-soft); line-height: 1.5; }
+.sfp-turn p strong { color: var(--ink); }
+.sfp-anatomy { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: center; margin-top: 1.2rem; }
+.sfp-anatomy img { width: 100%; height: auto; border-radius: 7%/5%; box-shadow: 0 6px 16px rgb(30 36 51 / 0.18); transform: rotate(-4deg); }
+.sfp-anatomy dl { display: grid; gap: 0.7rem; margin: 0; }
+.sfp-anatomy dt { font-weight: 900; }
+.sfp-anatomy dd { margin: 0; color: var(--ink-soft); }
+.sfp-rules__back { margin: 2.5rem 0 0; text-align: center; }
+@media (max-width: 34rem) {
+  .sfp-deal { grid-template-columns: 1fr; }
+  .sfp-anatomy { grid-template-columns: 1fr; justify-items: center; }
+  .sfp-anatomy img { width: 9rem; }
+}
