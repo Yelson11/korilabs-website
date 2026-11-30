@@ -60,9 +60,9 @@
     media: [
       ['¿Quién tiene más figuras blancas?', 'whoAny', function (t) { return whoBest(t, function (c) { return c.n; }, 1); }],
       ['¿Quién tiene menos figuras blancas?', 'whoAny', function (t) { return whoBest(t, function (c) { return c.n; }, -1); }],
-      ['¿Cuántos círculos blancos hay en total?', 'number', function (t) { return sum(t, function (c) { return c.kind === 'Círculo' ? c.n : 0; }); }],
-      ['¿Cuántos cuadrados blancos hay en total?', 'number', function (t) { return sum(t, function (c) { return c.kind === 'Cuadrado' ? c.n : 0; }); }],
-      ['¿Cuántos triángulos blancos hay en total?', 'number', function (t) { return sum(t, function (c) { return c.kind === 'Triángulo' ? c.n : 0; }); }],
+      ['¿Cuántas figuras blancas hay dentro de las cartas rojas?', 'number', function (t) { return sum(t, function (c) { return c.color === 'Rojo' ? c.n : 0; }); }],
+      ['¿Cuántas figuras blancas hay dentro de las cartas azules?', 'number', function (t) { return sum(t, function (c) { return c.color === 'Azul' ? c.n : 0; }); }],
+      ['¿Cuántas figuras blancas hay dentro de las cartas amarillas?', 'number', function (t) { return sum(t, function (c) { return c.color === 'Amarillo' ? c.n : 0; }); }],
       ['¿Quién tiene una carta con exactamente 3 figuras blancas?', 'who', function (t) { return who(t, function (c) { return c.n === 3; }); }],
       ['¿Quién tiene una carta con una sola figura blanca?', 'who', function (t) { return who(t, function (c) { return c.n === 1; }); }],
       ['¿Qué color se repite más en la mesa?', 'colorAny', function (t) {
@@ -82,11 +82,11 @@
       ['¿Cuántos círculos hay en total?', 'number', function (t) { return sum(t, shapeTotal('Círculo')); }],
       ['¿Cuántos cuadrados hay en total?', 'number', function (t) { return sum(t, shapeTotal('Cuadrado')); }],
       ['¿Cuántos triángulos hay en total?', 'number', function (t) { return sum(t, shapeTotal('Triángulo')); }],
-      ['¿Quién tiene más figuras en total?', 'whoAny', function (t) { return whoBest(t, function (c) { return 1 + c.n; }, 1); }],
-      ['¿Quién tiene menos figuras en total?', 'whoAny', function (t) { return whoBest(t, function (c) { return 1 + c.n; }, -1); }],
-      ['¿Cuántas figuras blancas hay dentro de las cartas rojas?', 'number', function (t) { return sum(t, function (c) { return c.color === 'Rojo' ? c.n : 0; }); }],
-      ['¿Cuántas figuras blancas hay dentro de las cartas azules?', 'number', function (t) { return sum(t, function (c) { return c.color === 'Azul' ? c.n : 0; }); }],
-      ['¿Cuántas figuras blancas hay dentro de las cartas amarillas?', 'number', function (t) { return sum(t, function (c) { return c.color === 'Amarillo' ? c.n : 0; }); }],
+      ['¿Cuántos círculos blancos hay en total?', 'number', function (t) { return sum(t, function (c) { return c.kind === 'Círculo' ? c.n : 0; }); }],
+      ['¿Cuántos cuadrados blancos hay en total?', 'number', function (t) { return sum(t, function (c) { return c.kind === 'Cuadrado' ? c.n : 0; }); }],
+      ['¿Cuántos triángulos blancos hay en total?', 'number', function (t) { return sum(t, function (c) { return c.kind === 'Triángulo' ? c.n : 0; }); }],
+      ['¿Cuántas figuras blancas hay dentro de los círculos grandes?', 'number', function (t) { return sum(t, function (c) { return c.big === 'Círculo' ? c.n : 0; }); }],
+      ['¿Cuántas figuras blancas hay dentro de los cuadrados grandes?', 'number', function (t) { return sum(t, function (c) { return c.big === 'Cuadrado' ? c.n : 0; }); }],
       ['¿Cuántas figuras blancas hay dentro de los triángulos grandes?', 'number', function (t) { return sum(t, function (c) { return c.big === 'Triángulo' ? c.n : 0; }); }]
     ]
   };
