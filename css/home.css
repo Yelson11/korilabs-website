@@ -844,7 +844,8 @@ html { scroll-behavior: smooth; }
 
 /* --- Sentido Figurado: its own card in Juegos (not a PINTO copy) + Taller item ---
    Copy on the left, a small "memory table" on the right: three figure cards that turn
-   face down on hover/focus, the Media question card and the box. Sticker look from the box. */
+   face down on hover/focus, the Media question card, a Veredicto card and loose shapes (no box here:
+   the box lives on the game page). Sticker look from the box. */
 .h-sf {
   --ink: #1e2433;
   position: relative;
@@ -943,7 +944,12 @@ html { scroll-behavior: smooth; }
 .h-sf:hover .h-sf__flip, .h-sf:focus-visible .h-sf__flip { transform: rotate(var(--r)) rotateY(180deg); }
 
 .h-sf__q { position: absolute; left: 12%; bottom: 0; width: 27% !important; transform: rotate(-6deg); box-shadow: 0 0.5rem 1.2rem rgb(30 36 51 / 0.22); }
-.h-sf__box { position: absolute; right: 10%; bottom: -1%; width: 31% !important; border-radius: 0 !important; filter: drop-shadow(0 1rem 1rem rgb(30 36 51 / 0.3)); transform: rotate(4deg); }
+.h-sf__v { position: absolute; right: 12%; bottom: 0; width: 27% !important; transform: rotate(7deg); box-shadow: 0 0.5rem 1.2rem rgb(30 36 51 / 0.22); }
+/* Loose game shapes between the cards, sticker style */
+.h-sf__deco { position: absolute; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.h-sf__deco--ci { left: 44%; bottom: 6%; width: 11%; aspect-ratio: 1; border-radius: 50%; background: #f03e3e; }
+.h-sf__deco--sq { right: 1%; bottom: 40%; width: 9%; aspect-ratio: 1; border-radius: 18%; background: #ffc21a; transform: rotate(14deg); }
+.h-sf__deco--tri { left: 0; bottom: 34%; width: 12%; aspect-ratio: 1 / 0.9; border: 0; box-shadow: none; background: #0e67af; clip-path: polygon(50% 0, 100% 100%, 0 100%); transform: rotate(-12deg); filter: drop-shadow(3px 3px 0 var(--ink)); }
 .h-sf__hint {
   position: absolute;
   left: 52%;

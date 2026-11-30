@@ -57,7 +57,7 @@ comments just to translate them — only translate what you are already touching
 │   ├── pattern.svg          Diamond/cat background pattern
 │   ├── og-korilabs.jpg      1200×630 share preview for the home page
 │   ├── pinto-caja.webp      PINTO box used on the home game card
-│   ├── sentido-figurado-caja.webp  Sentido Figurado box render (560×798, same framing as pinto-caja) for the home card
+│   ├── sentido-figurado-caja.webp  Sentido Figurado box render (560×798, same framing as pinto-caja); currently unused (kept for later)
 │   ├── sello-hecho-en-costa-rica.svg  "Hecho en Costa Rica · Kori Labs" seal (PINTO hero, under the fact chips)
 │   ├── sello-hecho-en-costa-rica-claro.svg  Light version of the seal (dark text, 350×140), for light pages (Sentido Figurado landing)
 │   └── taller/              Logos for the home "Taller" carousel (last-of-the-wilds.webp, pinto-logo.webp) and
@@ -157,7 +157,7 @@ comments just to translate them — only translate what you are already touching
    `feat/sentido-figurado-landing` branch only: a Sentido Figurado card `.h-sf` with its OWN layout (owner: each game
    has a unique style, not a PINTO copy): copy left (tilted "¡Próximamente!" sticker, logo, "Juego de memoria" pill, facts inside
    the blue triangle / yellow square / red circle), a small "memory table" right (3 figure cards that flip face down on hover/focus,
-   the Media question card, box render `assets/sentido-figurado-caja.webp`, "¿Las recuerdas?" hint). White + pastel shapes, ink
+   the Media question card, a Veredicto card and loose sticker shapes, "¿Las recuerdas?" hint; no box here, owner wants the box only on the game page). White + pastel shapes, ink
    border with offset shadow, Outfit font.
 5. `section#taller.h-lab` — "Otros proyectos / Taller": horizontal scroll-snap carousel (`.h-lab__track`, arrow
    buttons via inline script, hidden when nothing overflows). Cards: `.h-lab__item` with logo + name + type line
@@ -257,7 +257,7 @@ container's real width (`drawChart`, redrawn on resize); colors are the player/t
 
 - **Cache busting:** CSS/JS/image links carry `?v=N`. When you change a file, bump its `N` **in every
   page that links it** (e.g. `home.css` is linked from `index.html` *and* `privacidad/index.html`).
-  Current: `styles.css?v=2`, `home.css?v=17` (index, privacidad and taller/pinto),
+  Current: `styles.css?v=2`, `home.css?v=18` (index, privacidad and taller/pinto),
   `pinto.css?v=38`, card images `?v=7` (also `VER` in `demo.js` and `multi.js`), `pinto-demo.css?v=18`, `pinto-engine.js?v=14`, `demo.js?v=21`, `multi.js?v=5`, `legal.css?v=1`, `pinto-tutorial.css?v=16`, `tutorial-data.js?v=21`, `tutorial.js?v=23`, `pinto-temporada.css?v=13`, `temporada.js?v=13`, `sf-demo.css?v=4`, `sf-engine.js?v=4`, `sf-online.js?v=3`, `sentido-figurado.css?v=1`, landing-only images and the light seal `?v=1`, Sentido Figurado images `?v=2` (`VER` in `sf-online.js`, `logo.svg` in the demo page), PINTO favicons `?v=1`, `menu.js?v=1`, `box3d.js?v=2`, `favicon.svg?v=2`, `sello-hecho-en-costa-rica.svg?v=3`, box faces `?v=3` (caja-reverso `?v=4`, re-cut from the owner's Pinto_caja_ARTE.svg: back panel x 1282, y 430, 757×1057 at 1 unit = 1 px).
 - **Relative paths everywhere** (`../../css/…`). Pages live in folders as `index.html` so URLs are clean
   (`/juegos/pinto/`). New pages: create `folder/index.html`, copy the head/header/footer of a sibling page.
