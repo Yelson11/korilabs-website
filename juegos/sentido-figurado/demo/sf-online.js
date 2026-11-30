@@ -12,7 +12,7 @@
   var IMG = board.dataset.img, VER = '?v=2';
   var ID_PREFIX = 'korilabs-sf-';
   var CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-  var MAX_PLAYERS = 6, TURNS_EACH = 3, MEMO_PER_CARD = 10, ANSWER_S = 30, VOTE_S = 20, PICK_S = 30;
+  var MAX_PLAYERS = 6, TURNS_EACH = 3, MEMO_PER_CARD = 5, ANSWER_S = 30, VOTE_S = 20, PICK_S = 30;
   var SIDES = { 1: ['top'], 2: ['right', 'left'], 3: ['right', 'top', 'left'], 4: ['right', 'tr', 'tl', 'left'], 5: ['right', 'tr', 'top', 'tl', 'left'] };
   var LEVEL_COLOR = { facil: '#10b9a0', media: '#f08c00', dificil: '#f43f5e' };
   var params = new URLSearchParams(location.search);

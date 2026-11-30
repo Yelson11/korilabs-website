@@ -117,7 +117,7 @@ comments just to translate them — only translate what you are already touching
 │                            face down) via PeerJS 1.5.4 from jsDelivr (peer id `korilabs-sf-<code>`; same approved library as
 │                            Modo Temporada). `?transporte=local` = multi-tab test mode (BroadcastChannel). A dropped player can
 │                            rejoin their seat with the same name; while away their turns are skipped. Rules (Nov 2026 "Veredicto"
-│                            version): every turn the figure cards are dealt (2–3 players: 2 each, 4–6: 1), memorized 10 s per card
+│                            version): every turn the figure cards are dealt (2–3 players: 2 each, 4–6: 1), memorized 5 s per card
 │                            (ends early when everyone taps "Ya memoricé") and turned face down; the owner picks a pile — each player
 │                            plays one fácil, one media and one difícil over the game — and answers in 30 s; everyone else must vote
 │                            Correcto / Incorrecto in secret (20 s); votes and figures are revealed together. Scoring: owner right =
@@ -245,7 +245,7 @@ container's real width (`drawChart`, redrawn on resize); colors are the player/t
 - **Cache busting:** CSS/JS/image links carry `?v=N`. When you change a file, bump its `N` **in every
   page that links it** (e.g. `home.css` is linked from `index.html` *and* `privacidad/index.html`).
   Current: `styles.css?v=2`, `home.css?v=15` (index, privacidad and taller/pinto),
-  `pinto.css?v=38`, card images `?v=7` (also `VER` in `demo.js` and `multi.js`), `pinto-demo.css?v=18`, `pinto-engine.js?v=14`, `demo.js?v=21`, `multi.js?v=5`, `legal.css?v=1`, `pinto-tutorial.css?v=16`, `tutorial-data.js?v=21`, `tutorial.js?v=23`, `pinto-temporada.css?v=13`, `temporada.js?v=13`, `sf-demo.css?v=4`, `sf-engine.js?v=4`, `sf-online.js?v=3`, Sentido Figurado images `?v=2` (`VER` in `sf-online.js`, `logo.svg` in the demo page), PINTO favicons `?v=1`, `menu.js?v=1`, `box3d.js?v=2`, `favicon.svg?v=2`, `sello-hecho-en-costa-rica.svg?v=3`, box faces `?v=3` (caja-reverso `?v=4`, re-cut from the owner's Pinto_caja_ARTE.svg: back panel x 1282, y 430, 757×1057 at 1 unit = 1 px).
+  `pinto.css?v=38`, card images `?v=7` (also `VER` in `demo.js` and `multi.js`), `pinto-demo.css?v=18`, `pinto-engine.js?v=14`, `demo.js?v=21`, `multi.js?v=5`, `legal.css?v=1`, `pinto-tutorial.css?v=16`, `tutorial-data.js?v=21`, `tutorial.js?v=23`, `pinto-temporada.css?v=13`, `temporada.js?v=13`, `sf-demo.css?v=4`, `sf-engine.js?v=4`, `sf-online.js?v=4`, Sentido Figurado images `?v=2` (`VER` in `sf-online.js`, `logo.svg` in the demo page), PINTO favicons `?v=1`, `menu.js?v=1`, `box3d.js?v=2`, `favicon.svg?v=2`, `sello-hecho-en-costa-rica.svg?v=3`, box faces `?v=3` (caja-reverso `?v=4`, re-cut from the owner's Pinto_caja_ARTE.svg: back panel x 1282, y 430, 757×1057 at 1 unit = 1 px).
 - **Relative paths everywhere** (`../../css/…`). Pages live in folders as `index.html` so URLs are clean
   (`/juegos/pinto/`). New pages: create `folder/index.html`, copy the head/header/footer of a sibling page.
 - **Sender (newsletter):** removed from the site in Nov 2026 (no script, no form). The account and form `dNk3wL` still exist in Sender; the old markup is in git history.
