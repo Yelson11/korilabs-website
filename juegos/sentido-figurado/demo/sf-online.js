@@ -12,7 +12,7 @@
   var IMG = board.dataset.img, VER = '?v=1';
   var ID_PREFIX = 'korilabs-sf-';
   var CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-  var MAX_PLAYERS = 6, ROUNDS = 3, MEMO_PER_CARD = 10, ANSWER_S = 30, STEAL_S = 5, STEAL_ANSWER_S = 20, PICK_S = 30;
+  var MAX_PLAYERS = 6, TURNS_EACH = 3, MEMO_PER_CARD = 10, ANSWER_S = 30, VOTE_S = 20, PICK_S = 30;
   var SIDES = { 1: ['top'], 2: ['right', 'left'], 3: ['right', 'top', 'left'], 4: ['right', 'tr', 'tl', 'left'], 5: ['right', 'tr', 'top', 'tl', 'left'] };
   var LEVEL_COLOR = { facil: '#10b9a0', media: '#f08c00', dificil: '#f43f5e' };
   var params = new URLSearchParams(location.search);
@@ -263,7 +263,12 @@
         mode: ui.mode, actor: ui.actor, asker: ui.asker, status: ui.status, bubbles: ui.bubbles, ready: ui.ready,
         question: q ? { id: q.id, level: q.level, text: q.text, type: q.type } : null,
         timerLeft: ui.timerEnd ? Math.max(0, ui.timerEnd - now) : 0, timerTotal: ui.timerTotal || 0,
-        canSteal: ui.mode === 'steal' && i !== ui.asker && G.active.indexOf(i) >= 0,
+        voter: ui.mode === 'vote' && i !== ui.actor && G.active.indexOf(i) >= 0 && roster[i].connected,
+        myVote: ui.votes && ui.votes[i] !== undefined ? ui.votes[i] : null,
+        voted: ui.votes ? Object.keys(ui.votes).map(Number) : [],
+        votes: ui.mode === 'reveal' || ui.mode === 'end' ? ui.votes : null,
+        answer: ui.answerText || null,
+        allowed: ui.mode === 'pick' && ui.actor === i ? ui.allowed : null,
         options: q && ui.mode === 'answer' && ui.actor === i ? E.options(q, table()) : null,
         overlay: ui.overlay
       },
@@ -284,7 +289,7 @@
     token++;
     var t = token;
     G = { cards: roster.map(function () { return []; }), score: roster.map(function () { return 0; }), active: roster.map(function (r, i) { return i; }),
-          piles: E.newPiles(), face: 'down', log: [], ui: { mode: 'idle', bubbles: {}, ready: [] } };
+          piles: E.newPiles(), used: roster.map(function () { return []; }), face: 'down', log: [], ui: { mode: 'idle', bubbles: {}, ready: [] } };
     roster.forEach(function (r, i) { if (i > 0 && r.send) r.send({ t: 'start' }); });
     showGame();
     play(t).catch(function (e) { if (!(e instanceof Stop)) throw e; });
@@ -299,7 +304,7 @@
   async function memorize(t, label) {
     G.face = 'up';
     var secs = MEMO_PER_CARD * cardsOnTable();
-    G.ui.ready = [];
+    G.ui.ready = []; G.ui.votes = null; G.ui.answerText = null;
     setUI({ mode: 'memorize', actor: -1, question: null, bubbles: {}, status: label + ': memoricen las cartas.', timer: secs, timerTotal: secs });
     await waitFor(function (i, m) {
       if (m.t === 'ready' && G.ui.ready.indexOf(i) < 0) { G.ui.ready.push(i); push(); }
@@ -307,22 +312,34 @@
       return everyone ? true : undefined;
     }, secs * 1000, t);
     G.face = 'down';
-    log('Se voltearon las cartas.');
     setUI({ mode: 'idle', status: '', timer: 0 });
   }
 
+  // Piles this player may still choose (one question of each difficulty per player)
+  function allowedPiles(p, forced) {
+    if (forced) return [forced];
+    var left = ['facil', 'media', 'dificil'].filter(function (l) { return G.used[p].indexOf(l) < 0 && G.piles[l].length; });
+    return left.length ? left : ['facil', 'media', 'dificil'].filter(function (l) { return G.piles[l].length; });
+  }
+
+  // One turn: deal, memorize, the owner picks and answers aloud, the others vote in secret, everything is revealed
   async function turn(p, t, opts) {
     opts = opts || {};
+    dealTo(G.active);
+    await memorize(t, 'Turno de ' + nameOf(p));
     G.ui.bubbles = {};
-    var level = opts.level;
+    var allowed = allowedPiles(p, opts.level);
+    var level = allowed.length === 1 ? allowed[0] : null;
     if (!level) {
+      G.ui.allowed = allowed;
       setUI({ mode: 'pick', actor: p, question: null, status: nameOf(p) + ' está eligiendo una pila…', timer: PICK_S, timerTotal: PICK_S });
       level = await waitFor(function (i, m) {
-        if (i === p && m.t === 'pile' && G.piles[m.level] && G.piles[m.level].length) return m.level;
+        if (i === p && m.t === 'pile' && allowed.indexOf(m.level) >= 0) return m.level;
         if (i === p && m.t === '_left') return null;
       }, PICK_S * 1000, t);
-      if (!level) level = ['media', 'facil', 'dificil'].filter(function (l) { return G.piles[l].length; })[0];
+      if (!level) level = allowed[0];
     }
+    if (!opts.level) G.used[p].push(level);
     var q = E.draw(G.piles, level);
     if (!q) return { ok: false };
     G.ui.question = q;
@@ -334,48 +351,42 @@
         if (i === p && m.t === '_left') return null;
       }, ANSWER_S * 1000, t);
     }
+    G.ui.answerText = fmt(q, resp);
+    bubble(p, G.ui.answerText);
     var ok = resp != null && safeCheck(q, 'p' + p, resp);
-    bubble(p, fmt(q, resp), ok ? 'is-ok' : 'is-bad');
     var gain = E.POINTS[q.level];
-    if (ok) {
-      G.score[p] += gain;
-      log('<strong>' + esc(nameOf(p)) + '</strong> acertó una ' + E.LEVEL_NAME[q.level].toLowerCase() + ' (+' + gain + ').', 'is-ok');
-      setUI({ mode: 'result', status: '¡Correcto! ' + nameOf(p) + ' gana ' + pts(gain) + '.', timer: 0 });
-      await sleep(2200, t);
-      return { ok: true };
+
+    // Secret vote (everyone but the owner must vote)
+    var voters = opts.noVote ? [] : G.active.filter(function (i) { return i !== p && roster[i].connected; });
+    G.ui.votes = {};
+    if (voters.length) {
+      setUI({ mode: 'vote', actor: p, status: nameOf(p) + ' respondió «' + G.ui.answerText + '». ¿Es correcto?', timer: VOTE_S, timerTotal: VOTE_S });
+      await waitFor(function (i, m) {
+        if (m.t === 'vote' && voters.indexOf(i) >= 0 && G.ui.votes[i] === undefined && (m.v === 'ok' || m.v === 'no')) { G.ui.votes[i] = m.v; push(); }
+        if (m.t === '_left') voters = voters.filter(function (j) { return roster[j].connected; });
+        return voters.every(function (j) { return G.ui.votes[j] !== undefined; }) ? true : undefined;
+      }, VOTE_S * 1000, t);
     }
-    log('<strong>' + esc(nameOf(p)) + '</strong> falló: «' + esc(q.text) + '».', 'is-bad');
-    setUI({ mode: 'result', status: resp == null ? 'Se acabó el tiempo.' : 'Incorrecto.', timer: 0 });
-    await sleep(1400, t);
-    if (!opts.noSteal) await steal(q, p, t);
-    return { ok: false };
+
+    // Reveal votes and figures at the same time, then score
+    G.face = 'up';
+    if (ok) G.score[p] += gain;
+    var lines = [];
+    voters.forEach(function (i) {
+      var v = G.ui.votes[i];
+      var d = v === 'ok' ? (ok ? 1 : 0) : v === 'no' ? (ok ? -1 : 1) : 0;
+      G.score[i] += d;
+      bubble(i, (v === 'ok' ? '✓ Correcto' : v === 'no' ? '✗ Incorrecto' : 'Sin voto') + (d ? ' (' + (d > 0 ? '+' : '−') + Math.abs(d) + ')' : ''), d > 0 ? 'is-ok' : d < 0 ? 'is-bad' : '');
+      lines.push(esc(nameOf(i)) + ' ' + (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d));
+    });
+    bubble(p, G.ui.answerText + (ok ? ' (+' + gain + ')' : ''), ok ? 'is-ok' : 'is-bad');
+    log('<strong>' + esc(nameOf(p)) + '</strong> ' + (ok ? 'acertó' : 'falló') + ' una ' + E.LEVEL_NAME[q.level].toLowerCase() + (ok ? ' (+' + gain + ')' : '') + ': «' + esc(q.text) + '»' + (lines.length ? ' · Votos: ' + lines.join(', ') : ''), ok ? 'is-ok' : 'is-bad');
+    setUI({ mode: 'reveal', status: ok ? '¡Correcto! ' + nameOf(p) + ' gana ' + pts(gain) + '.' : 'Incorrecto. ' + nameOf(p) + ' no suma.', timer: 0 });
+    await sleep(5000, t);
+    G.face = 'down'; G.ui.votes = null; G.ui.answerText = null;
+    return { ok: ok };
   }
   function safeCheck(q, asker, resp) { try { return E.check(q, table(), asker, resp); } catch (e) { return false; } }
-
-  async function steal(q, asker, t) {
-    var gain = E.POINTS[q.level];
-    var eligible = G.active.filter(function (i) { return i !== asker && roster[i].connected; });
-    if (!eligible.length) return;
-    setUI({ mode: 'steal', asker: asker, actor: -1, status: '¿Alguien quiere robar?', timer: STEAL_S, timerTotal: STEAL_S });
-    var thief = await waitFor(function (i, m) { if (m.t === 'steal' && eligible.indexOf(i) >= 0) return i; }, STEAL_S * 1000, t);
-    if (thief == null) {
-      log('Nadie robó la pregunta.');
-      setUI({ mode: 'result', status: 'Nadie robó. La carta se descarta.', timer: 0 });
-      await sleep(1800, t); return;
-    }
-    bubble(thief, '✋ ¡Robo!');
-    setUI({ mode: 'answer', actor: thief, status: nameOf(thief) + ' levantó la mano.', timer: STEAL_ANSWER_S, timerTotal: STEAL_ANSWER_S });
-    var resp = await waitFor(function (i, m) {
-      if (i === thief && m.t === 'answer') return m.resp === undefined ? null : m.resp;
-      if (i === thief && m.t === '_left') return null;
-    }, STEAL_ANSWER_S * 1000, t);
-    var ok = resp != null && safeCheck(q, 'p' + asker, resp);
-    bubble(thief, fmt(q, resp), ok ? 'is-ok' : 'is-bad');
-    G.score[thief] += ok ? gain : -gain;
-    log('<strong>' + esc(nameOf(thief)) + '</strong> robó y ' + (ok ? 'acertó (+' + gain + ')' : 'falló (−' + gain + ')') + '.', ok ? 'is-ok' : 'is-bad');
-    setUI({ mode: 'result', status: ok ? '¡Robo exitoso! ' + nameOf(thief) + ' gana ' + pts(gain) + '.' : 'Robo fallido: ' + nameOf(thief) + ' pierde ' + pts(gain) + '.', timer: 0 });
-    await sleep(2400, t);
-  }
 
   async function hostButton(t, ui) {
     setUI({ mode: 'overlay', overlay: ui, timer: 0, question: null });
@@ -387,19 +398,10 @@
     var n = roster.length;
     var ptr = Math.floor(Math.random() * n);
     log('Se sorteó quién empieza: <strong>' + esc(nameOf(ptr)) + '</strong>.');
-    for (var r = 1; r <= ROUNDS; r++) {
-      dealTo(G.active);
-      var k = E.cardsPerPlayer(n);
-      log('Ronda ' + r + ': ' + k + (k > 1 ? ' cartas' : ' carta') + ' por jugador.');
-      await memorize(t, 'Ronda ' + r + ' de ' + ROUNDS);
-      for (var s = 0; s < n; s++) {
-        if (roster[ptr].connected) await turn(ptr, t);
-        else log(esc(nameOf(ptr)) + ' está desconectado: pierde su turno.');
-        ptr = (ptr + 1) % n;
-      }
-      G.face = 'up'; G.ui.bubbles = {};
-      log('Fin de la ronda ' + r + '.');
-      await hostButton(t, { title: 'Fin de la ronda ' + r, text: 'Las cartas quedan boca arriba por si quieren verificar.', button: r < ROUNDS ? 'Siguiente ronda' : 'Ver resultado' });
+    for (var k = 0; k < n * TURNS_EACH; k++) {
+      if (roster[ptr].connected) await turn(ptr, t);
+      else log(esc(nameOf(ptr)) + ' está desconectado: pierde su turno.');
+      ptr = (ptr + 1) % n;
     }
     var best = Math.max.apply(null, G.score);
     var tied = G.active.filter(function (i) { return G.score[i] === best; });
@@ -408,21 +410,21 @@
     var title = winner == null ? 'Empate' : 'Ganó ' + nameOf(winner);
     log('<strong>' + esc(title) + '</strong>');
     G.active = roster.map(function (r, i) { return i; });
+    G.face = 'up';
     setUI({ mode: 'end', overlay: { title: title, rank: rank, button: 'Jugar otra vez' }, timer: 0, question: null });
     await waitFor(function (i, m) { if (i === 0 && m.t === 'next') return true; }, 0, t);
     startGame();
   }
 
   async function tiebreak(tied, t) {
-    await hostButton(t, { title: '¡Empate!', text: 'Desempate a muerte súbita entre ' + tied.map(nameOf).join(', ') + ': cada uno responde una pregunta difícil, sin robo. Si solo uno acierta, gana.', button: 'Empezar desempate' });
+    await hostButton(t, { title: '¡Empate!', text: 'Desempate a muerte súbita entre ' + tied.map(nameOf).join(', ') + ': cada uno responde una pregunta difícil y nadie vota. Si solo uno acierta, gana.', button: 'Empezar desempate' });
     G.active = tied.slice();
-    dealTo(tied);
-    await memorize(t, 'Desempate');
     for (var v = 1; v <= 6; v++) {
       var right = [];
       for (var i = 0; i < tied.length; i++) {
         if (!roster[tied[i]].connected) continue;
-        var res = await turn(tied[i], t, { level: G.piles.dificil.length ? 'dificil' : 'media', noSteal: true });
+        var lvl = G.piles.dificil.length ? 'dificil' : G.piles.media.length ? 'media' : 'facil';
+        var res = await turn(tied[i], t, { level: lvl, noVote: true });
         if (res.ok) right.push(tied[i]);
       }
       if (right.length === 1) return right[0];
@@ -465,7 +467,7 @@
   }
   function drawSeat(s, v, j, isMe) {
     var p = v.players[j];
-    var turnOn = v.ui.actor === j && (v.ui.mode === 'pick' || v.ui.mode === 'answer');
+    var turnOn = v.ui.actor === j && (v.ui.mode === 'pick' || v.ui.mode === 'answer' || v.ui.mode === 'vote' || v.ui.mode === 'reveal');
     s.classList.toggle('is-turn', turnOn);
     s.classList.toggle('is-out', p.out);
     var html = '<p class="sf-label"><strong>' + esc(isMe ? p.name + ' (tú)' : p.name) + '</strong><span>' + pts(p.score) + (p.connected ? '' : ' · desconectado') + '</span></p><div class="sf-cards">';
@@ -475,6 +477,7 @@
     });
     html += '</div>';
     var b = v.ui.bubbles && v.ui.bubbles[j];
+    if (!b && v.ui.mode === 'vote' && v.ui.voted && v.ui.voted.indexOf(j) >= 0) b = { text: 'Ya votó', cls: '' };
     if (b) html += '<div class="sf-bubble ' + b.cls + '">' + esc(b.text) + '</div>';
     s.innerHTML = html;
   }
@@ -491,7 +494,7 @@
     else {
       var piles = el('div', 'sf-piles');
       ['facil', 'media', 'dificil'].forEach(function (lvl) {
-        var mine = ui.mode === 'pick' && ui.actor === me;
+        var mine = ui.mode === 'pick' && ui.actor === me && (!ui.allowed || ui.allowed.indexOf(lvl) >= 0);
         var b = el('button', 'sf-pile' + (mine ? ' is-pickable' : ''));
         b.type = 'button';
         b.innerHTML = '<img class="sf-card" src="' + IMG + 'cartas/reverso-' + lvl + '.webp' + VER + '" width="240" height="336" alt=""><span>' + E.LEVEL_NAME[lvl] + ' · ' + E.POINTS[lvl] + '</span><small>' + v.piles[lvl] + ' cartas</small>';
@@ -502,7 +505,7 @@
       center.appendChild(piles);
     }
     var status = ui.status || '';
-    if (ui.mode === 'pick' && ui.actor === me) status = 'Tu turno: elige una pila de preguntas.';
+    if (ui.mode === 'pick' && ui.actor === me) status = 'Tu turno: elige una pila (te falta: ' + ui.allowed.map(function (l) { return E.LEVEL_NAME[l].toLowerCase(); }).join(', ') + ').';
     if (ui.mode === 'answer' && ui.actor === me) status = 'Responde: tienes ' + Math.ceil(ui.timerLeft / 1000) + ' segundos.';
     var st = el('p', 'sf-status', esc(status)); st.setAttribute('aria-live', 'polite');
     center.appendChild(st);
@@ -521,11 +524,20 @@
       b.addEventListener('click', function () { send({ t: 'ready' }); });
       box.appendChild(b);
     }
-    if (ui.mode === 'steal' && ui.canSteal) {
-      var sb = el('button', 'sf-btn sf-btn--steal', '✋ ¡Robar!'); sb.type = 'button';
-      sb.addEventListener('click', function () { sb.disabled = true; send({ t: 'steal' }); });
-      box.appendChild(sb);
+    if (ui.mode === 'vote' && ui.voter) {
+      if (ui.myVote) box.appendChild(el('p', 'sf-hint', 'Votaste «' + (ui.myVote === 'ok' ? 'Correcto' : 'Incorrecto') + '». Esperando a los demás…'));
+      else {
+        var row = el('div', 'sf-votes');
+        [['ok', '✓ Correcto'], ['no', '✗ Incorrecto']].forEach(function (o) {
+          var vb = el('button', 'sf-vote sf-vote--' + o[0], o[1]); vb.type = 'button';
+          vb.addEventListener('click', function () { send({ t: 'vote', v: o[0] }); });
+          row.appendChild(vb);
+        });
+        box.appendChild(row);
+        box.appendChild(el('p', 'sf-hint', 'Tu voto es secreto hasta que todos voten.'));
+      }
     }
+    if (ui.mode === 'vote' && ui.actor === me) box.appendChild(el('p', 'sf-hint', 'Los demás están votando (' + ui.voted.length + ' listos)…'));
     if (ui.mode === 'answer' && ui.actor === me && ui.question) answerControls(box, ui.question, ui.options, v);
   }
 

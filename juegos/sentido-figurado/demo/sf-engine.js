@@ -1,9 +1,9 @@
 /* Sentido Figurado · pure rules engine (no DOM; also runs in Node).
-   Cards and questions are the base game (18 figure cards, 36 questions: 14 / 12 / 10).
-   Rules: 3 rounds; every round each player gets figure cards (2–3 players: 2 each,
-   4–6 players: 1), everyone memorizes them, they are turned face down and each player answers
-   one question from the pile they choose. Right answer = the card's points. Wrong answer: one
-   other player may steal; a right steal wins the points, a wrong steal loses them. */
+   Base game: 18 figure cards, 30 questions (10 / 10 / 10) and 6 Veredicto cards.
+   Every turn the figure cards are dealt (2–3 players: 2 each, 4–6 players: 1), memorized and
+   turned face down; the owner of the turn picks a question (one of each difficulty per player
+   over the game) and answers aloud; the others vote Correcto / Incorrecto in secret; votes and
+   figures are revealed together. Scoring lives in sf-online.js. */
 (function (root) {
   'use strict';
 
@@ -90,9 +90,12 @@
       ['¿Cuántas figuras blancas hay dentro de los triángulos grandes?', 'number', function (t) { return sum(t, function (c) { return c.big === 'Triángulo' ? c.n : 0; }); }]
     ]
   };
+  // Official list: 30 questions (10 per pile). These original numbers were dropped (repeats / left-right mirrors).
+  var DROPPED = { facil: [5, 8, 13, 14], media: [7, 12], dificil: [] };
   var QUESTIONS = {};
   Object.keys(Q).forEach(function (lvl) {
-    QUESTIONS[lvl] = Q[lvl].map(function (q, i) { return { id: lvl + '-' + (i + 1), level: lvl, text: q[0], type: q[1], solve: q[2] }; });
+    QUESTIONS[lvl] = Q[lvl].map(function (q, i) { return { id: lvl + '-' + (i + 1), level: lvl, text: q[0], type: q[1], solve: q[2] }; })
+      .filter(function (q, i) { return DROPPED[lvl].indexOf(i + 1) < 0; });
   });
 
   function shuffle(a, rnd) {

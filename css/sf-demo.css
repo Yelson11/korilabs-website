@@ -177,7 +177,14 @@ body.sf { margin: 0; min-height: 100svh; background: var(--paper); color: var(--
 .sf-footer { padding-block: 1rem 2rem; border-top: 2px solid var(--ink); font-size: 0.9rem; }
 .sf-footer a { color: var(--ink); font-weight: 700; }
 
-/* 2 players: a single bot on top, centered */
+/* Secret vote buttons */
+.sf-votes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.sf-vote { min-height: 3rem; padding: 0.4rem 1.3rem; border: 3px solid var(--ink); border-radius: 999px; color: var(--white); font-weight: 800; font-size: 1.05rem; cursor: pointer; box-shadow: 3px 4px 0 #0c0f17; }
+.sf-vote--ok { background: var(--facil); }
+.sf-vote--no { background: var(--dificil); }
+.sf-vote:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 #0c0f17; }
+
+/* 2 players: one opponent on top, centered */
 .sf-board--duo { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "center" "me"; justify-items: center; }
 .sf-board--duo .sf-me { width: 100%; }
 
