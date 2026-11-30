@@ -924,46 +924,56 @@ html { scroll-behavior: smooth; }
   font-weight: 800;
 }
 
-/* The memory table */
-.h-sf__table { position: relative; justify-self: center; width: min(100%, 30rem); aspect-ratio: 1 / 0.92; }
-.h-sf__table img { display: block; width: 100%; height: auto; border-radius: 7%/5%; }
+/* The memory table: figure cards that flip, question and Veredicto cards, a brain, loose shapes */
+.h-sf__table { position: relative; justify-self: center; width: min(100%, 32rem); aspect-ratio: 1 / 0.95; }
+.h-sf__table img { display: block; height: auto; border-radius: 7%/5%; }
+.h-sf__card, .h-sf__flip { position: absolute; width: 22%; aspect-ratio: 480 / 672; }
+.h-sf__card { box-shadow: 0 0.4rem 1rem rgb(30 36 51 / 0.2); }
 .h-sf__flip {
-  position: absolute;
-  top: 2%;
-  width: 27%;
-  aspect-ratio: 480 / 672;
   transform-style: preserve-3d;
   transform: rotate(var(--r)) rotateY(0);
   transition: transform 0.6s cubic-bezier(.3,.7,.3,1.2) var(--d, 0s);
 }
-.h-sf__flip img { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 0.4rem 1rem rgb(30 36 51 / 0.2); }
+.h-sf__flip img { position: absolute; inset: 0; width: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 0.4rem 1rem rgb(30 36 51 / 0.2); }
 .h-sf__flip img + img { transform: rotateY(180deg); }
-.h-sf__flip--1 { left: 1%; --r: -8deg; }
-.h-sf__flip--2 { left: 36%; top: 0; --r: 1deg; --d: 0.08s; }
-.h-sf__flip--3 { left: 72%; --r: 9deg; --d: 0.16s; }
+.h-sf__flip--1 { left: 2%;  top: 6%; --r: -10deg; }
+.h-sf__flip--2 { left: 26%; top: 1%; --r: -3deg; --d: 0.07s; }
+.h-sf__flip--3 { left: 50%; top: 2%; --r: 4deg; --d: 0.14s; }
+.h-sf__flip--4 { left: 74%; top: 7%; --r: 11deg; --d: 0.21s; }
 .h-sf:hover .h-sf__flip, .h-sf:focus-visible .h-sf__flip { transform: rotate(var(--r)) rotateY(180deg); }
 
-.h-sf__q { position: absolute; left: 12%; bottom: 0; width: 27% !important; transform: rotate(-6deg); box-shadow: 0 0.5rem 1.2rem rgb(30 36 51 / 0.22); }
-.h-sf__v { position: absolute; right: 12%; bottom: 0; width: 27% !important; transform: rotate(7deg); box-shadow: 0 0.5rem 1.2rem rgb(30 36 51 / 0.22); }
-/* Loose game shapes between the cards, sticker style */
+.h-sf__card--back1 { left: 0;    bottom: 6%; transform: rotate(-18deg); }
+.h-sf__card--q     { left: 12%;  bottom: 1%; transform: rotate(-6deg); }
+.h-sf__card--back2 { right: 0;   bottom: 6%; transform: rotate(18deg); }
+.h-sf__card--v     { right: 12%; bottom: 1%; transform: rotate(7deg); }
+.h-sf__brain { position: absolute; left: 33%; bottom: 4%; width: 34%; transition: transform 0.4s ease; }
+.h-sf:hover .h-sf__brain { transform: rotate(-4deg) scale(1.05); }
+
+/* Loose game shapes, sticker style */
 .h-sf__deco { position: absolute; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
-.h-sf__deco--ci { left: 44%; bottom: 6%; width: 11%; aspect-ratio: 1; border-radius: 50%; background: #f03e3e; }
-.h-sf__deco--sq { right: 1%; bottom: 40%; width: 9%; aspect-ratio: 1; border-radius: 18%; background: #ffc21a; transform: rotate(14deg); }
-.h-sf__deco--tri { left: 0; bottom: 34%; width: 12%; aspect-ratio: 1 / 0.9; border: 0; box-shadow: none; background: #0e67af; clip-path: polygon(50% 0, 100% 100%, 0 100%); transform: rotate(-12deg); filter: drop-shadow(3px 3px 0 var(--ink)); }
+.h-sf__deco--ci  { left: 30%; bottom: 40%; width: 7%; aspect-ratio: 1; border-radius: 50%; background: #f03e3e; }
+.h-sf__deco--ci2 { right: 2%; top: 48%; width: 5%; aspect-ratio: 1; border-radius: 50%; background: #0e67af; }
+.h-sf__deco--sq  { right: 30%; bottom: 42%; width: 6.5%; aspect-ratio: 1; border-radius: 18%; background: #ffc21a; transform: rotate(14deg); }
+.h-sf__deco--sq2 { left: 1%; top: 47%; width: 5%; aspect-ratio: 1; border-radius: 18%; background: #f03e3e; transform: rotate(-10deg); }
+.h-sf__deco--tri, .h-sf__deco--tri2 { border: 0; box-shadow: none; clip-path: polygon(50% 0, 100% 100%, 0 100%); filter: drop-shadow(3px 3px 0 var(--ink)); }
+.h-sf__deco--tri  { left: 45%; top: 44%; width: 8%; aspect-ratio: 1 / 0.9; background: #0e67af; transform: rotate(-12deg); }
+.h-sf__deco--tri2 { right: 22%; top: 0; width: 6%; aspect-ratio: 1 / 0.9; background: #ffc21a; transform: rotate(20deg); }
+
+/* Thought bubble from the brain */
 .h-sf__hint {
   position: absolute;
-  left: 52%;
-  top: 50%;
-  padding: 0.3rem 0.8rem;
+  left: 50%;
+  bottom: 38%;
+  padding: 0.35rem 0.9rem;
   border: 2.5px solid var(--ink);
   border-radius: 999px;
   background: #fff;
   font-weight: 800;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   white-space: nowrap;
   opacity: 0;
   transform: translate(-50%, 0.4rem) rotate(-3deg);
-  transition: opacity 0.3s ease 0.35s, transform 0.3s ease 0.35s;
+  transition: opacity 0.3s ease 0.4s, transform 0.3s ease 0.4s;
 }
 .h-sf:hover .h-sf__hint, .h-sf:focus-visible .h-sf__hint { opacity: 1; transform: translate(-50%, 0) rotate(-3deg); }
 
@@ -972,7 +982,7 @@ html { scroll-behavior: smooth; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .h-sf, .h-sf__flip, .h-sf__hint { transition: none; }
+  .h-sf, .h-sf__flip, .h-sf__hint, .h-sf__brain { transition: none; }
   .h-sf:hover { transform: none; }
 }
 
