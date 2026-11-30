@@ -52,10 +52,10 @@
       ['¿Cuántas cartas tienen un cuadrado grande?', 'number', function (t) { return count(t, function (c) { return c.big === 'Cuadrado'; }); }],
       ['¿Cuántas cartas tienen un triángulo grande?', 'number', function (t) { return count(t, function (c) { return c.big === 'Triángulo'; }); }],
       ['¿Quién tiene un triángulo grande?', 'who', function (t) { return who(t, function (c) { return c.big === 'Triángulo'; }); }],
-      ['¿De qué color es la carta del jugador a su izquierda?', 'colors', function (t, a) { return setOf(neighbour(t, a, -1).cards.map(function (c) { return c.color; })); }],
-      ['¿Qué forma grande tiene la carta del jugador a su derecha?', 'shapes', function (t, a) { return setOf(neighbour(t, a, 1).cards.map(function (c) { return c.big; })); }],
-      ['¿De qué color es la carta del jugador a su derecha?', 'colors', function (t, a) { return setOf(neighbour(t, a, 1).cards.map(function (c) { return c.color; })); }],
-      ['¿Qué forma grande tiene la carta del jugador a su izquierda?', 'shapes', function (t, a) { return setOf(neighbour(t, a, -1).cards.map(function (c) { return c.big; })); }]
+      ['¿Qué colores tiene el jugador a su izquierda?', 'colors', function (t, a) { return setOf(neighbour(t, a, -1).cards.map(function (c) { return c.color; })); }],
+      ['¿Qué formas grandes tiene el jugador a su derecha?', 'shapes', function (t, a) { return setOf(neighbour(t, a, 1).cards.map(function (c) { return c.big; })); }],
+      ['¿Qué colores tiene el jugador a su derecha?', 'colors', function (t, a) { return setOf(neighbour(t, a, 1).cards.map(function (c) { return c.color; })); }],
+      ['¿Qué formas grandes tiene el jugador a su izquierda?', 'shapes', function (t, a) { return setOf(neighbour(t, a, -1).cards.map(function (c) { return c.big; })); }]
     ],
     media: [
       ['¿Quién tiene más figuras blancas?', 'whoAny', function (t) { return whoBest(t, function (c) { return c.n; }, 1); }],
