@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&amp;family=Outfit:wght@400;600;800&amp;display=swap">
 
   <link rel="stylesheet" href="css/styles.css?v=2">
-  <link rel="stylesheet" href="css/home.css?v=16">
+  <link rel="stylesheet" href="css/home.css?v=17">
 
 </head>
 <body class="home">
@@ -159,26 +159,30 @@
           <span class="h-game__rainbow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </a>
 
-        <!-- Sentido Figurado: light "sticker" card (same look as its landing page) -->
-        <a class="h-game h-game--sf" href="juegos/sentido-figurado/" aria-labelledby="sf-name">
-          <div class="h-game__art">
-            <img class="h-game__card h-game__card--a" src="juegos/sentido-figurado/img/cartas/pregunta-media.webp?v=1" width="480" height="672" alt="" loading="lazy">
-            <img class="h-game__card h-game__card--b" src="juegos/sentido-figurado/img/cartas/figura-04.webp?v=2" width="480" height="672" alt="" loading="lazy">
-            <img class="h-game__box" src="assets/sentido-figurado-caja.webp?v=1" width="560" height="798" alt="Caja del juego Sentido Figurado" loading="lazy">
-          </div>
-          <div class="h-game__copy">
-            <p class="h-game__status"><span class="h-soon">Próximamente</span> Juego de memoria</p>
-            <h3 class="h-game__name" id="sf-name">
+        <!-- Sentido Figurado: its own layout (copy left, a little memory table right). On hover/focus the
+             figure cards turn face down, like in the game. -->
+        <a class="h-sf" href="juegos/sentido-figurado/" aria-labelledby="sf-name">
+          <div class="h-sf__copy">
+            <p class="h-sf__soon">¡Próximamente!</p>
+            <h3 class="h-sf__name" id="sf-name">
               <img src="juegos/sentido-figurado/img/logo.svg?v=2" width="240" height="120" alt="Sentido Figurado">
             </h3>
-            <p class="h-game__tag"><span>Lleva tu memoria al siguiente nivel</span></p>
-            <p class="h-game__text">Mira las figuras, memorízalas y responde. Mientras tanto, los demás votan en secreto si tu respuesta es correcta.</p>
-            <ul class="h-game__facts" aria-label="Datos del juego">
-              <li><span class="h-sf-shape h-sf-shape--tri" aria-hidden="true"></span><span><strong>2–6</strong> jugadores</span></li>
-              <li><span class="h-sf-shape h-sf-shape--ci" aria-hidden="true"></span><span><strong>15–30</strong> min</span></li>
-              <li><span class="h-sf-shape h-sf-shape--sq" aria-hidden="true"></span><span><strong>8+</strong> años</span></li>
+            <p class="h-sf__kind">Juego de memoria</p>
+            <p class="h-sf__text">Mira las figuras, memorízalas y responde. Mientras tanto, los demás votan en secreto si tu respuesta es correcta.</p>
+            <ul class="h-sf__facts" aria-label="Datos del juego">
+              <li class="h-sf__fact h-sf__fact--tri"><strong>2–6</strong><span>jugadores</span></li>
+              <li class="h-sf__fact h-sf__fact--sq"><strong>8+</strong><span>años</span></li>
+              <li class="h-sf__fact h-sf__fact--ci"><strong>15–30</strong><span>minutos</span></li>
             </ul>
-            <span class="h-game__link">Ver el juego <span aria-hidden="true">→</span></span>
+            <span class="h-sf__link">Ver el juego <span aria-hidden="true">→</span></span>
+          </div>
+          <div class="h-sf__table" aria-hidden="true">
+            <span class="h-sf__flip h-sf__flip--1"><img src="juegos/sentido-figurado/img/cartas/figura-04.webp?v=2" width="480" height="672" alt="" loading="lazy"><img src="juegos/sentido-figurado/img/cartas/reverso-figuras.webp?v=2" width="480" height="672" alt="" loading="lazy"></span>
+            <span class="h-sf__flip h-sf__flip--2"><img src="juegos/sentido-figurado/img/cartas/figura-11.webp?v=2" width="480" height="672" alt="" loading="lazy"><img src="juegos/sentido-figurado/img/cartas/reverso-figuras.webp?v=2" width="480" height="672" alt="" loading="lazy"></span>
+            <span class="h-sf__flip h-sf__flip--3"><img src="juegos/sentido-figurado/img/cartas/figura-17.webp?v=2" width="480" height="672" alt="" loading="lazy"><img src="juegos/sentido-figurado/img/cartas/reverso-figuras.webp?v=2" width="480" height="672" alt="" loading="lazy"></span>
+            <img class="h-sf__q" src="juegos/sentido-figurado/img/cartas/pregunta-media.webp?v=1" width="480" height="672" alt="" loading="lazy">
+            <img class="h-sf__box" src="assets/sentido-figurado-caja.webp?v=1" width="560" height="798" alt="" loading="lazy">
+            <span class="h-sf__hint">¿Las recuerdas?</span>
           </div>
         </a>
 
