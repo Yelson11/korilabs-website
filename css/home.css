@@ -841,3 +841,150 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .pp-photo { transition: none; }
 }
+
+/* --- Sentido Figurado: its own card in Juegos (not a PINTO copy) + Taller item ---
+   Copy on the left, a small "memory table" on the right: three figure cards that turn
+   face down on hover/focus, the Media question card, a Veredicto card and loose shapes (no box here:
+   the box lives on the game page). Sticker look from the box. */
+.h-sf {
+  --ink: #1e2433;
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 2rem;
+  background: #fff url("../juegos/sentido-figurado/img/fondo.svg") repeat 0 0 / 640px 640px;
+  box-shadow: 7px 8px 0 var(--ink);
+  color: var(--ink);
+  font-family: "Outfit", var(--font);
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.h-sf:hover { transform: translate(-2px, -3px); box-shadow: 10px 12px 0 var(--ink); }
+.h-sf:focus-visible { outline: 3px solid var(--peach); outline-offset: 6px; }
+
+.h-sf__copy { min-width: 0; position: relative; z-index: 1; }
+.h-sf__soon {
+  display: inline-block;
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 0.6rem;
+  background: #f03e3e;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  transform: rotate(-4deg);
+}
+.h-sf__name { margin: 0.6rem 0 0; line-height: 0; }
+.h-sf__name img { width: min(100%, 21rem); height: auto; margin-left: -0.7rem; }
+.h-sf__kind {
+  display: inline-block;
+  margin: 0;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: #ffc21a;
+  font-weight: 800;
+  font-size: 1.05rem;
+  transform: rotate(-2deg);
+}
+.h-sf__text { max-width: 28rem; margin: 1rem 0 0; color: #4a5163; font-size: 1.05rem; line-height: 1.5; }
+
+/* Facts inside the three game shapes, like the box */
+.h-sf__facts { display: flex; gap: 1.1rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.h-sf__fact { display: grid; justify-items: center; gap: 0.35rem; font-size: 0.78rem; font-weight: 700; color: #4a5163; text-transform: uppercase; letter-spacing: 0.06em; }
+.h-sf__fact strong {
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+.h-sf__fact--tri strong { background: #0e67af; clip-path: polygon(50% 4%, 100% 96%, 0 96%); padding-top: 1.2rem; font-size: 0.95rem; }
+.h-sf__fact--sq strong { background: #ffc21a; color: var(--ink); border-radius: 0.7rem; width: 3.2rem; height: 3.2rem; margin-block: 0.2rem; }
+.h-sf__fact--ci strong { background: #f03e3e; border-radius: 50%; font-size: 0.95rem; }
+
+.h-sf__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.6rem;
+  padding: 0.7rem 1.4rem;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: #0e67af;
+  box-shadow: 3px 4px 0 var(--ink);
+  color: #fff;
+  font-weight: 800;
+}
+
+/* The memory table: figure cards (face up), question and Veredicto cards, a brain, loose shapes */
+.h-sf__table { position: relative; justify-self: center; width: min(100%, 32rem); aspect-ratio: 1 / 0.95; }
+.h-sf__table img { display: block; height: auto; border-radius: 7%/5%; }
+.h-sf__card, .h-sf__flip { position: absolute; width: 22%; aspect-ratio: 480 / 672; }
+.h-sf__card { box-shadow: 0 0.4rem 1rem rgb(30 36 51 / 0.2); }
+.h-sf__flip {
+  transform-style: preserve-3d;
+  transform: rotate(var(--r)) rotateY(0);
+  transition: transform 0.6s cubic-bezier(.3,.7,.3,1.2) var(--d, 0s);
+}
+.h-sf__flip img { position: absolute; inset: 0; width: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 0.4rem 1rem rgb(30 36 51 / 0.2); }
+.h-sf__flip img + img { transform: rotateY(180deg); }
+.h-sf__flip--1 { left: 2%;  top: 6%; --r: -10deg; }
+.h-sf__flip--2 { left: 26%; top: 1%; --r: -3deg; --d: 0.07s; }
+.h-sf__flip--3 { left: 50%; top: 2%; --r: 4deg; --d: 0.14s; }
+.h-sf__flip--4 { left: 74%; top: 7%; --r: 11deg; --d: 0.21s; }
+/* Owner prefers the cards face up: no flip on hover (the backs stay in the markup if it comes back) */
+
+.h-sf__card--back1 { left: 0;    bottom: 6%; transform: rotate(-18deg); }
+.h-sf__card--q     { left: 12%;  bottom: 1%; transform: rotate(-6deg); }
+.h-sf__card--back2 { right: 0;   bottom: 6%; transform: rotate(18deg); }
+.h-sf__card--v     { right: 12%; bottom: 1%; transform: rotate(7deg); }
+.h-sf__brain { position: absolute; left: 33%; bottom: 4%; width: 34%; transition: transform 0.4s ease; }
+.h-sf:hover .h-sf__brain { transform: rotate(-4deg) scale(1.05); }
+
+/* Loose game shapes, sticker style */
+.h-sf__deco { position: absolute; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.h-sf__deco--ci  { left: 30%; bottom: 40%; width: 7%; aspect-ratio: 1; border-radius: 50%; background: #f03e3e; }
+.h-sf__deco--ci2 { right: 2%; top: 48%; width: 5%; aspect-ratio: 1; border-radius: 50%; background: #0e67af; }
+.h-sf__deco--sq  { right: 30%; bottom: 42%; width: 6.5%; aspect-ratio: 1; border-radius: 18%; background: #ffc21a; transform: rotate(14deg); }
+.h-sf__deco--sq2 { left: 1%; top: 47%; width: 5%; aspect-ratio: 1; border-radius: 18%; background: #f03e3e; transform: rotate(-10deg); }
+.h-sf__deco--tri, .h-sf__deco--tri2 { border: 0; box-shadow: none; clip-path: polygon(50% 0, 100% 100%, 0 100%); filter: drop-shadow(3px 3px 0 var(--ink)); }
+.h-sf__deco--tri  { left: 45%; top: 44%; width: 8%; aspect-ratio: 1 / 0.9; background: #0e67af; transform: rotate(-12deg); }
+.h-sf__deco--tri2 { right: 22%; top: 0; width: 6%; aspect-ratio: 1 / 0.9; background: #ffc21a; transform: rotate(20deg); }
+
+/* Thought bubble from the brain */
+.h-sf__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 38%;
+  padding: 0.35rem 0.9rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 0.4rem) rotate(-3deg);
+  transition: opacity 0.3s ease 0.4s, transform 0.3s ease 0.4s;
+}
+.h-sf:hover .h-sf__hint, .h-sf:focus-visible .h-sf__hint { opacity: 1; transform: translate(-50%, 0) rotate(-3deg); }
+
+@media (min-width: 48rem) {
+  .h-sf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 4vw, 3.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h-sf, .h-sf__flip, .h-sf__hint, .h-sf__brain { transition: none; }
+  .h-sf:hover { transform: none; }
+}
+
+.h-lab__art--sf { background: #fff url("../juegos/sentido-figurado/img/fondo.svg") repeat 0 0 / 420px 420px; }
+.h-lab__art--sf img { width: 74%; height: auto; }
