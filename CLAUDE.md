@@ -57,6 +57,7 @@ comments just to translate them — only translate what you are already touching
 │   ├── pattern.svg          Diamond/cat background pattern
 │   ├── og-korilabs.jpg      1200×630 share preview for the home page
 │   ├── pinto-caja.webp      PINTO box used on the home game card
+│   ├── sentido-figurado-caja.webp  Sentido Figurado box render (560×798, same framing as pinto-caja) for the home card
 │   ├── sello-hecho-en-costa-rica.svg  "Hecho en Costa Rica · Kori Labs" seal (PINTO hero, under the fact chips)
 │   ├── sello-hecho-en-costa-rica-claro.svg  Light version of the seal (dark text, 350×140), for light pages (Sentido Figurado landing)
 │   └── taller/              Logos for the home "Taller" carousel (last-of-the-wilds.webp, pinto-logo.webp) and
@@ -152,14 +153,16 @@ comments just to translate them — only translate what you are already touching
 2. `header.site-header` + `nav.site-nav` (shared pattern on every page; nav links are hard-coded per page).
    Home nav: Juegos / Taller / Contacto + Instagram icon (same links on /privacidad/ and /taller/pinto/). Under 30rem the Instagram icon is hidden and the links shrink so all three fit (≥320 px). The newsletter link and section were removed in Nov 2026.
 3. `section.h-hero` — `h1` "Estamos preparando la mesa…" (owner prefers this original copy), CTA to `#juegos`.
-4. `section#juegos.h-games` — "Nuestros juegos": released/upcoming games (PINTO card with a cream "Ver el juego" pill).
+4. `section#juegos.h-games` — "Nuestros juegos": released/upcoming games (PINTO card with a cream "Ver el juego" pill). On the
+   `feat/sentido-figurado-landing` branch only: a second, light card `.h-game--sf` for Sentido Figurado (white + pastel shapes,
+   ink border with offset shadow, Outfit font, box render `assets/sentido-figurado-caja.webp`, shape icons `.h-sf-shape`).
 5. `section#taller.h-lab` — "Otros proyectos / Taller": horizontal scroll-snap carousel (`.h-lab__track`, arrow
    buttons via inline script, hidden when nothing overflows). Cards: `.h-lab__item` with logo + name + type line
    (`.h-lab__type`), or `.h-lab__item--locked`. First card: PINTO (logo on the PINTO rhombus background, red
    "Próximamente" badge, no hover effect on the logo, no extra text) linking to `taller/pinto/`. Other cards: (striped dark art, corner lock, name "???"). Keep cards minimal:
    name and game type, plus an optional status tag (`.h-lab__status`, peach pill with a slowly turning gear —
    Last of the Wilds shows "En desarrollo"); no project numbers. To add a game, copy an item and put its
-   logo in `assets/taller/`.
+   logo in `assets/taller/`. (Branch only: a Sentido Figurado card `.h-lab__art--sf` after PINTO, linking to its landing page.)
 6. `section#contacto.h-contact` — "Contacto" (Nov 2026, replaced the Sender newsletter form): forest card, "Hablemos de juegos." + three tiles (Correo → mailto:info@korilabscr.com, WhatsApp → wa.me/50670206822 (+506 7020 6822, generic chat icon, not the WhatsApp logo), Instagram). The "Taller" note button "Escríbenos" → `#contacto`.
 7. `section.h-values` — Imaginar / Crear / Compartir.
 8. `footer.site-footer.h-footer` — includes link to `/privacidad/`.
@@ -251,7 +254,7 @@ container's real width (`drawChart`, redrawn on resize); colors are the player/t
 
 - **Cache busting:** CSS/JS/image links carry `?v=N`. When you change a file, bump its `N` **in every
   page that links it** (e.g. `home.css` is linked from `index.html` *and* `privacidad/index.html`).
-  Current: `styles.css?v=2`, `home.css?v=15` (index, privacidad and taller/pinto),
+  Current: `styles.css?v=2`, `home.css?v=16` (index, privacidad and taller/pinto),
   `pinto.css?v=38`, card images `?v=7` (also `VER` in `demo.js` and `multi.js`), `pinto-demo.css?v=18`, `pinto-engine.js?v=14`, `demo.js?v=21`, `multi.js?v=5`, `legal.css?v=1`, `pinto-tutorial.css?v=16`, `tutorial-data.js?v=21`, `tutorial.js?v=23`, `pinto-temporada.css?v=13`, `temporada.js?v=13`, `sf-demo.css?v=4`, `sf-engine.js?v=4`, `sf-online.js?v=3`, `sentido-figurado.css?v=1`, landing-only images and the light seal `?v=1`, Sentido Figurado images `?v=2` (`VER` in `sf-online.js`, `logo.svg` in the demo page), PINTO favicons `?v=1`, `menu.js?v=1`, `box3d.js?v=2`, `favicon.svg?v=2`, `sello-hecho-en-costa-rica.svg?v=3`, box faces `?v=3` (caja-reverso `?v=4`, re-cut from the owner's Pinto_caja_ARTE.svg: back panel x 1282, y 430, 757×1057 at 1 unit = 1 px).
 - **Relative paths everywhere** (`../../css/…`). Pages live in folders as `index.html` so URLs are clean
   (`/juegos/pinto/`). New pages: create `folder/index.html`, copy the head/header/footer of a sibling page.

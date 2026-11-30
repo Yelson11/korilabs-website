@@ -841,3 +841,30 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .pp-photo { transition: none; }
 }
+
+/* --- Sentido Figurado: light card in Juegos and Taller ------------------ */
+.h-game + .h-game { margin-top: 1.75rem; }
+.h-game--sf {
+  background: #fff url("../juegos/sentido-figurado/img/fondo.svg") repeat 0 0 / 640px 640px;
+  border: 3px solid #1e2433;
+  box-shadow: 6px 7px 0 #1e2433;
+  color: #1e2433;
+  font-family: "Outfit", var(--font);
+}
+.h-game--sf:hover { box-shadow: 8px 10px 0 #1e2433; }
+.h-game--sf .h-game__box { filter: drop-shadow(0 1.2rem 1.2rem rgb(30 36 51 / 0.28)); }
+.h-game--sf .h-game__card { border-radius: 7%/5%; box-shadow: 0 0.6rem 1.4rem rgb(30 36 51 / 0.25); }
+.h-game--sf .h-game__status { color: #4a5163; }
+.h-game--sf .h-game__name img { width: min(100%, 18rem); margin-left: -0.5rem; }
+.h-game--sf .h-game__tag { font-style: normal; text-transform: none; font-weight: 800; font-size: clamp(1.05rem, 0.9rem + 0.8vw, 1.3rem); }
+.h-game--sf .h-game__tag span { display: inline-block; padding: 0.4rem 1rem; border-radius: 999px; background: #ffc21a; color: #1e2433; transform: rotate(-2deg); }
+.h-game--sf .h-game__text { color: #4a5163; }
+.h-game--sf .h-game__facts li { border-color: #e6e8ec; background: #fff; }
+.h-game--sf .h-game__link { background: #0e67af; color: #fff; border: 3px solid #1e2433; box-shadow: 3px 4px 0 #1e2433; }
+.h-game--sf:hover .h-game__link { background: #0b5a99; }
+.h-sf-shape { flex: none; width: 1.15rem; height: 1.15rem; }
+.h-sf-shape--tri { background: #0e67af; clip-path: polygon(50% 6%, 98% 94%, 2% 94%); }
+.h-sf-shape--ci { background: #f03e3e; border-radius: 50%; }
+.h-sf-shape--sq { background: #ffc21a; border-radius: 3px; transform: scale(0.88); }
+.h-lab__art--sf { background: #fff url("../juegos/sentido-figurado/img/fondo.svg") repeat 0 0 / 420px 420px; }
+.h-lab__art--sf img { width: 74%; height: auto; }
