@@ -375,6 +375,7 @@
     voters.forEach(function (i) {
       var v = G.ui.votes[i];
       var d = v === 'ok' ? (ok ? 1 : 0) : v === 'no' ? (ok ? -1 : 1) : 0;
+      d = Math.max(0, G.score[i] + d) - G.score[i];   // scores never go below 0
       G.score[i] += d;
       bubble(i, (v === 'ok' ? '✓ Correcto' : v === 'no' ? '✗ Incorrecto' : 'Sin voto') + (d ? ' (' + (d > 0 ? '+' : '−') + Math.abs(d) + ')' : ''), d > 0 ? 'is-ok' : d < 0 ? 'is-bad' : '');
       lines.push(esc(nameOf(i)) + ' ' + (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d));
