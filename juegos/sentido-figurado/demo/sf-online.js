@@ -12,7 +12,7 @@
   var IMG = board.dataset.img, VER = '?v=2';
   var ID_PREFIX = 'korilabs-sf-';
   var CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-  var MAX_PLAYERS = 6, TURNS_EACH = 3, MEMO_PER_CARD = 5, ANSWER_S = 30, VOTE_S = 20, PICK_S = 30;
+  var MAX_PLAYERS = 6, TURNS_EACH = 3, MEMO_PER_CARD = 5, ANSWER_S = 10, VOTE_S = 20, PICK_S = 30;
   var SIDES = { 1: ['top'], 2: ['right', 'left'], 3: ['right', 'top', 'left'], 4: ['right', 'tr', 'tl', 'left'], 5: ['right', 'tr', 'top', 'tl', 'left'] };
   var LEVEL_COLOR = { facil: '#10b9a0', media: '#f08c00', dificil: '#f43f5e' };
   var params = new URLSearchParams(location.search);
@@ -246,7 +246,7 @@
     if (patch.timer === 0) G.ui.timerEnd = 0;
     push();
   }
-  function bubble(i, text, cls) { if (text) G.ui.bubbles[i] = { text: text, cls: cls || '' }; else delete G.ui.bubbles[i]; }
+  function bubble(i, text, cls, short) { if (text) G.ui.bubbles[i] = { text: text, cls: cls || '', short: short || '' }; else delete G.ui.bubbles[i]; }
 
   // What player i is allowed to see
   function viewFor(i) {
@@ -352,7 +352,7 @@
       }, ANSWER_S * 1000, t);
     }
     G.ui.answerText = fmt(q, resp);
-    bubble(p, G.ui.answerText);
+    bubble(p, 'Respondió: ' + G.ui.answerText, '', G.ui.answerText);
     var ok = resp != null && safeCheck(q, 'p' + p, resp);
     var gain = E.POINTS[q.level];
 
@@ -377,10 +377,12 @@
       var d = v === 'ok' ? (ok ? 1 : 0) : v === 'no' ? (ok ? -1 : 1) : 0;
       d = Math.max(0, G.score[i] + d) - G.score[i];   // scores never go below 0
       G.score[i] += d;
-      bubble(i, (v === 'ok' ? '✓ Correcto' : v === 'no' ? '✗ Incorrecto' : 'Sin voto') + (d ? ' (' + (d > 0 ? '+' : '−') + Math.abs(d) + ')' : ''), d > 0 ? 'is-ok' : d < 0 ? 'is-bad' : '');
+      var sd = d ? ' ' + (d > 0 ? '+' : '−') + Math.abs(d) : '';
+      bubble(i, (v === 'ok' ? '✓ Correcto' : v === 'no' ? '✗ Incorrecto' : 'Sin voto') + (d ? ' (' + (d > 0 ? '+' : '−') + Math.abs(d) + ')' : ''), d > 0 ? 'is-ok' : d < 0 ? 'is-bad' : '',
+        (v === 'ok' ? '✓' : v === 'no' ? '✗' : '–') + sd);
       lines.push(esc(nameOf(i)) + ' ' + (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d));
     });
-    bubble(p, G.ui.answerText + (ok ? ' (+' + gain + ')' : ''), ok ? 'is-ok' : 'is-bad');
+    bubble(p, 'Respondió: ' + G.ui.answerText + (ok ? ' (+' + gain + ')' : ''), ok ? 'is-ok' : 'is-bad', G.ui.answerText + (ok ? ' +' + gain : ''));
     log('<strong>' + esc(nameOf(p)) + '</strong> ' + (ok ? 'acertó' : 'falló') + ' una ' + E.LEVEL_NAME[q.level].toLowerCase() + (ok ? ' (+' + gain + ')' : '') + ': «' + esc(q.text) + '»' + (lines.length ? ' · Votos: ' + lines.join(', ') : ''), ok ? 'is-ok' : 'is-bad');
     setUI({ mode: 'reveal', status: ok ? '¡Correcto! ' + nameOf(p) + ' gana ' + pts(gain) + '.' : 'Incorrecto. ' + nameOf(p) + ' no suma.', timer: 0 });
     await sleep(5000, t);
@@ -388,6 +390,13 @@
     return { ok: ok };
   }
   function safeCheck(q, asker, resp) { try { return E.check(q, table(), asker, resp); } catch (e) { return false; } }
+
+  async function hostChoice(t, ui) {
+    setUI({ mode: 'overlay', overlay: ui, timer: 0, question: null });
+    var v = await waitFor(function (i, m) { if (i === 0 && m.t === 'next') return typeof m.pick === 'number' ? m.pick : -1; }, 0, t);
+    setUI({ overlay: null, mode: 'idle' });
+    return v;
+  }
 
   async function hostButton(t, ui) {
     setUI({ mode: 'overlay', overlay: ui, timer: 0, question: null });
@@ -397,8 +406,10 @@
 
   async function play(t) {
     var n = roster.length;
-    var ptr = Math.floor(Math.random() * n);
-    log('Se sorteó quién empieza: <strong>' + esc(nameOf(ptr)) + '</strong>.');
+    var pick = await hostChoice(t, { title: '¿Quién comienza?', text: 'Comienza el jugador de mayor edad o el que el grupo considere que tiene la peor memoria. Después el turno sigue hacia la derecha.',
+      choices: roster.map(function (r) { return r.name; }), random: 'Sortear' });
+    var ptr = pick == null || pick < 0 || pick >= n ? Math.floor(Math.random() * n) : pick;
+    log((pick == null || pick < 0 ? 'Se sorteó quién comienza: ' : 'Comienza ') + '<strong>' + esc(nameOf(ptr)) + '</strong>.');
     for (var k = 0; k < n * TURNS_EACH; k++) {
       if (roster[ptr].connected) await turn(ptr, t);
       else log(esc(nameOf(ptr)) + ' está desconectado: pierde su turno.');
@@ -408,7 +419,7 @@
     var tied = G.active.filter(function (i) { return G.score[i] === best; });
     var winner = tied.length === 1 ? tied[0] : await tiebreak(tied, t);
     var rank = roster.map(function (r, i) { return { name: r.name, score: G.score[i] }; }).sort(function (a, b) { return b.score - a.score; });
-    var title = winner == null ? 'Empate' : 'Ganó ' + nameOf(winner);
+    var title = winner == null ? 'Empate: comparten el primer lugar' : 'Ganó ' + nameOf(winner);
     log('<strong>' + esc(title) + '</strong>');
     G.active = roster.map(function (r, i) { return i; });
     G.face = 'up';
@@ -418,18 +429,22 @@
   }
 
   async function tiebreak(tied, t) {
-    await hostButton(t, { title: '¡Empate!', text: 'Desempate a muerte súbita entre ' + tied.map(nameOf).join(', ') + ': cada uno responde una pregunta difícil y nadie vota. Si solo uno acierta, gana.', button: 'Empezar desempate' });
-    G.active = tied.slice();
-    for (var v = 1; v <= 6; v++) {
-      var right = [];
-      for (var i = 0; i < tied.length; i++) {
-        if (!roster[tied[i]].connected) continue;
+    var all = G.active.slice();
+    for (var round = 1; round <= 5; round++) {
+      await hostButton(t, { title: round === 1 ? '¡Empate!' : 'Siguen empatados', text: tied.map(nameOf).join(' y ') + (round === 1 ? ' empatan en el primer lugar.' : ' siguen empatados.') +
+        ' Juegan una ronda entre ellos con las mismas reglas, pero solo con preguntas difíciles. Cada uno es dueño del turno una vez y votan los otros empatados.', button: 'Jugar el desempate' });
+      G.active = tied.slice();
+      log('<strong>Desempate' + (round > 1 ? ' (ronda ' + round + ')' : '') + '</strong> entre ' + tied.map(function (i) { return esc(nameOf(i)); }).join(' y ') + '.');
+      for (var k = 0; k < tied.length; k++) {
+        if (!roster[tied[k]].connected) continue;
         var lvl = G.piles.dificil.length ? 'dificil' : G.piles.media.length ? 'media' : 'facil';
-        var res = await turn(tied[i], t, { level: lvl, noVote: true });
-        if (res.ok) right.push(tied[i]);
+        await turn(tied[k], t, { level: lvl });
       }
-      if (right.length === 1) return right[0];
-      log('El desempate sigue.');
+      var best = Math.max.apply(null, tied.map(function (i) { return G.score[i]; }));
+      var still = tied.filter(function (i) { return G.score[i] === best; });
+      G.active = all;
+      if (still.length === 1) return still[0];
+      tied = still;
     }
     return null;
   }
@@ -473,13 +488,14 @@
     s.classList.toggle('is-out', p.out);
     var html = '<p class="sf-label"><strong>' + esc(isMe ? p.name + ' (tú)' : p.name) + '</strong><span>' + pts(p.score) + (p.connected ? '' : ' · desconectado') + '</span></p><div class="sf-cards">';
     p.cards.forEach(function (id) {
-      html += '<div class="sf-cardwrap"><img class="sf-card" src="' + figSrc(id) + '" width="240" height="336" alt="' + (id ? 'Carta de figuras' : 'Carta boca abajo') + '">' +
-        (isMe && v.face === 'down' ? '<span class="sf-private">Solo tú la ves</span>' : '') + '</div>';
+      html += '<div class="sf-cardwrap"><img class="sf-card" src="' + figSrc(id) + '" width="240" height="336" alt="' + (id ? 'Carta de figuras' : 'Carta boca abajo') + '"></div>';
     });
     html += '</div>';
+    if (isMe && v.face === 'down' && p.cards.length) html += '<p class="sf-private">Solo tú ves tus cartas</p>';
     var b = v.ui.bubbles && v.ui.bubbles[j];
-    if (!b && v.ui.mode === 'vote' && v.ui.voted && v.ui.voted.indexOf(j) >= 0) b = { text: 'Ya votó', cls: '' };
-    if (b) html += '<div class="sf-bubble ' + b.cls + '">' + esc(b.text) + '</div>';
+    if (!b && v.ui.mode === 'vote' && v.ui.voted && v.ui.voted.indexOf(j) >= 0) b = { text: 'Ya votó', cls: '', short: 'Votó' };
+    // the bubble always keeps its slot (hidden when empty) so the table never jumps
+    html += b ? '<div class="sf-bubble ' + b.cls + '">' + (b.short ? '<span class="sf-bubble__long">' + esc(b.text) + '</span><span class="sf-bubble__short" aria-hidden="true">' + esc(b.short) + '</span>' : esc(b.text)) + '</div>' : '<div class="sf-bubble is-empty" aria-hidden="true">·</div>';
     s.innerHTML = html;
   }
   function questionCard(q) {
@@ -548,11 +564,17 @@
     var submit = el('button', 'sf-btn sf-btn--small', 'Responder'); submit.type = 'button';
     function refresh() { submit.disabled = q.type !== 'number' && !sel.value.length && !sel.none; }
     if (q.type === 'number') {
-      var num = el('div', 'sf-num'), minus = el('button', '', '−'), plus = el('button', '', '+'), out = el('output', '', String(sel.value));
-      minus.type = plus.type = 'button'; minus.setAttribute('aria-label', 'Menos'); plus.setAttribute('aria-label', 'Más');
-      minus.addEventListener('click', function () { sel.value = Math.max(0, sel.value - 1); out.textContent = sel.value; });
-      plus.addEventListener('click', function () { sel.value = Math.min(opts.max, sel.value + 1); out.textContent = sel.value; });
-      num.appendChild(minus); num.appendChild(out); num.appendChild(plus); box.appendChild(num);
+      var pad = el('div', 'sf-numpad');
+      var nCards = v.players.reduce(function (s, p) { return s + (p.out ? 0 : p.cards.length); }, 0);
+      var max = Math.min(opts.max, /^¿Cuántas cartas/.test(q.text) ? nCards : nCards * 4);
+      for (var k = 0; k <= max; k++) (function (k) {
+        var b = el('button', 'sf-chip sf-chip--num', String(k)); b.type = 'button';
+        b.addEventListener('click', function () { pad.querySelectorAll('button').forEach(function (x) { x.disabled = true; }); send({ t: 'answer', resp: k }); });
+        pad.appendChild(b);
+      })(k);
+      box.appendChild(pad);
+      box.appendChild(el('p', 'sf-hint', 'Toca tu respuesta.'));
+      return;
     } else if (q.type === 'compare') {
       var row = el('div', 'sf-chips');
       opts.forEach(function (o) {
@@ -601,10 +623,16 @@
     if (!o) { overlay.hidden = true; overlay.innerHTML = ''; return; }
     var html = '<div class="sf-panel"><h2>' + esc(o.title) + '</h2>';
     if (o.text) html += '<p>' + esc(o.text) + '</p>';
-    if (o.rank) html += '<ol class="sf-rank">' + o.rank.map(function (r) { return '<li><span>' + esc(r.name) + '</span><span>' + pts(r.score) + '</span></li>'; }).join('') + '</ol>';
-    html += me === 0 ? '<button type="button" class="sf-btn" data-next>' + esc(o.button) + '</button>' : '<p class="sf-hint sf-hint--dark">Esperando a que ' + esc(v.host) + ' continúe…</p>';
+    if (o.rank) html += '<ol class="sf-rank">' + o.rank.map(function (r) { return '<li' + (r.score === o.rank[0].score ? ' class="is-top"' : '') + '><span>' + esc(r.name) + '</span><span>' + pts(r.score) + '</span></li>'; }).join('') + '</ol>';
+    if (o.choices) {
+      html += me === 0 ? '<div class="sf-choices">' + o.choices.map(function (c, k) { return '<button type="button" class="sf-btn sf-btn--small sf-btn--white" data-pick="' + k + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
+        '<button type="button" class="sf-btn sf-btn--small" data-pick="-1">' + esc(o.random) + '</button>' : '<p class="sf-hint sf-hint--dark">' + esc(v.host) + ' está eligiendo quién comienza…</p>';
+    } else html += me === 0 ? '<button type="button" class="sf-btn" data-next>' + esc(o.button) + '</button>' : '<p class="sf-hint sf-hint--dark">Esperando a que ' + esc(v.host) + ' continúe…</p>';
     html += '</div>';
     overlay.innerHTML = html; overlay.hidden = false;
+    overlay.querySelectorAll('[data-pick]').forEach(function (b) {
+      b.addEventListener('click', function () { overlay.querySelectorAll('[data-pick]').forEach(function (x) { x.disabled = true; }); send({ t: 'next', pick: +b.dataset.pick }); });
+    });
     var btn = overlay.querySelector('[data-next]');
     if (btn) btn.addEventListener('click', function () { btn.disabled = true; send({ t: 'next' }); });
   }
