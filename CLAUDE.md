@@ -116,8 +116,14 @@ comments just to translate them — only translate what you are already touching
 │       │                    out the rules here), 18 cartas de figuras (fan), 30 preguntas en tres niveles, Veredicto (no scoring
 │       │                    table), Qué trae la caja, closing CTA (Instagram + light seal). NEVER link the demo: it is not public.
 │       │                    CSS: styles.css + sentido-figurado.css. Live since 30 Nov 2026 (owner expects feedback); still noindex
-│       ├── instrucciones/index.html  Simple rules page (from the official rules text, tú form): Preparación, Un turno, Puntos (table),
-│       │                    Fin de la partida, Las cartas (glossary + corner rule). Section chips at the top. Likely QR target later
+│       ├── instrucciones/index.html  Simple rules page (Nov 30 2026 leaflet text, tú form): Preparación, Un turno (10 s to answer, no repeated
+│       │                    difficulty), Puntos (table; scores never go below 0), Fin de la partida (tie = round between the tied players,
+│       │                    hard questions only), Las cartas, Contador (link). TARGET OF THE LEAFLET QR — never move
+│       ├── contador/        Score counter (linked from nav + instrucciones/#contador; the leaflet points here). index.html shell + contador.js
+│       │                    (renders into #sfc-app, sfc-* classes in sentido-figurado.css). Names in seating order (2–6, unique), 3 turns each
+│       │                    (one fácil/media/difícil), per turn: difficulty → every other player's Veredicto → Acertó/Falló; floor at 0;
+│       │                    tie → round between the tied players, difícil only, they vote among themselves; undo replays the history.
+│       │                    Saved in localStorage `sf-contador`
 │       ├── img/             cartas/figura-01…18.webp (the 18 base figure cards, style "E" with corner indices, no white border),
 │       │                    cartas/reverso-{figuras,facil,media,dificil}.webp, cabecera-{facil,media,dificil}.webp (question-card
 │       │                    header pattern), pregunta-{facil,media,dificil}.webp, veredicto.webp + reverso-veredicto.webp (landing), caja-{frente,reverso,lado-izq,lado-der,arriba,abajo}.webp (box faces cut from the print box art; die 758 × 1058 × 266),
@@ -253,7 +259,7 @@ container's real width (`drawChart`, redrawn on resize); colors are the player/t
 - `css/pinto.css` redefines its own palette (`--asphalt*`, `--cream`, `--red`, `--display: Poppins`) and
   box dimensions `--bw/--bh/--bd` (box ratio 758 × 1057 × 244 — keep it if box images change).
 - Buttons are pills (`h-btn`, `p-button`, `p-button--cream`); don't use red-underlined text links as buttons.
-- Class prefixes: `h-` home, `sf-` Sentido Figurado demo, `sfp-` Sentido Figurado landing page, `p-` PINTO, `pd-` PINTO demo, `pt-` PINTO tutorial, `ps-` PINTO season scorekeeper, `legal__` privacy, BEM-ish (`block__elem--mod`).
+- Class prefixes: `h-` home, `sf-` Sentido Figurado demo, `sfp-` Sentido Figurado landing page, `sfc-` Sentido Figurado score counter, `p-` PINTO, `pd-` PINTO demo, `pt-` PINTO tutorial, `ps-` PINTO season scorekeeper, `legal__` privacy, BEM-ish (`block__elem--mod`).
   Utility: `.visually-hidden`, `.accent`.
 - Every CSS file has a `prefers-reduced-motion` block; keep animations behind it.
 
@@ -262,11 +268,11 @@ container's real width (`drawChart`, redrawn on resize); colors are the player/t
 - **Cache busting:** CSS/JS/image links carry `?v=N`. When you change a file, bump its `N` **in every
   page that links it** (e.g. `home.css` is linked from `index.html` *and* `privacidad/index.html`).
   Current: `styles.css?v=2`, `home.css?v=20` (index, privacidad and taller/pinto),
-  `pinto.css?v=38`, card images `?v=7` (also `VER` in `demo.js` and `multi.js`), `pinto-demo.css?v=18`, `pinto-engine.js?v=14`, `demo.js?v=21`, `multi.js?v=5`, `legal.css?v=1`, `pinto-tutorial.css?v=16`, `tutorial-data.js?v=21`, `tutorial.js?v=23`, `pinto-temporada.css?v=13`, `temporada.js?v=13`, `sf-demo.css?v=4`, `sf-engine.js?v=4`, `sf-online.js?v=4`, `sentido-figurado.css?v=2`, landing-only images and the light seal `?v=1`, Sentido Figurado images `?v=2` (`VER` in `sf-online.js`, `logo.svg` in the demo page), PINTO favicons `?v=1`, `menu.js?v=1`, `box3d.js?v=2`, `favicon.svg?v=2`, `sello-hecho-en-costa-rica.svg?v=3`, box faces `?v=3` (caja-reverso `?v=4`, re-cut from the owner's Pinto_caja_ARTE.svg: back panel x 1282, y 430, 757×1057 at 1 unit = 1 px).
+  `pinto.css?v=38`, card images `?v=7` (also `VER` in `demo.js` and `multi.js`), `pinto-demo.css?v=18`, `pinto-engine.js?v=14`, `demo.js?v=21`, `multi.js?v=5`, `legal.css?v=1`, `pinto-tutorial.css?v=16`, `tutorial-data.js?v=21`, `tutorial.js?v=23`, `pinto-temporada.css?v=13`, `temporada.js?v=13`, `sf-demo.css?v=4`, `sf-engine.js?v=4`, `sf-online.js?v=5`, `contador.js?v=1`, `sentido-figurado.css?v=3`, landing-only images and the light seal `?v=1`, Sentido Figurado images `?v=2` (`VER` in `sf-online.js`, `logo.svg` in the demo page), PINTO favicons `?v=1`, `menu.js?v=1`, `box3d.js?v=2`, `favicon.svg?v=2`, `sello-hecho-en-costa-rica.svg?v=3`, box faces `?v=3` (caja-reverso `?v=4`, re-cut from the owner's Pinto_caja_ARTE.svg: back panel x 1282, y 430, 757×1057 at 1 unit = 1 px).
 - **Relative paths everywhere** (`../../css/…`). Pages live in folders as `index.html` so URLs are clean
   (`/juegos/pinto/`). New pages: create `folder/index.html`, copy the head/header/footer of a sibling page.
 - **Sender (newsletter):** removed from the site in Nov 2026 (no script, no form). The account and form `dNk3wL` still exist in Sender; the old markup is in git history.
-- **Never break public URLs:** `/juegos/pinto/instrucciones/` (printed QR), `/juegos/pinto/modos/temporada/` (season codes live in its URL hash), `/pinto/reglas/`,
+- **Never break public URLs:** `/juegos/pinto/instrucciones/` (printed QR), `/juegos/sentido-figurado/instrucciones/` (leaflet QR), `/juegos/sentido-figurado/contador/` (printed in the leaflet), `/juegos/pinto/modos/temporada/` (season codes live in its URL hash), `/pinto/reglas/`,
   `/regalos/pinto-modo-temporada.pdf` (sent in emails), `/privacidad/`. `reglamento.pdf` is only reached
   through the instructions page, so it may move — just update the "Reglamento" card there.
 - **Share previews:** `og-korilabs.jpg` / `og-pinto.jpg` are 1200×630; regenerate if headlines change.

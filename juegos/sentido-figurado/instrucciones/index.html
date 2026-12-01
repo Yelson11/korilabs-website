@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;display=swap">
 
   <link rel="stylesheet" href="../../../css/styles.css?v=2">
-  <link rel="stylesheet" href="../../../css/sentido-figurado.css?v=2">
+  <link rel="stylesheet" href="../../../css/sentido-figurado.css?v=3">
 </head>
 <body class="sfp">
   <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
@@ -39,6 +39,7 @@
       <nav class="site-nav sfp-nav" aria-label="Sentido Figurado">
         <a class="sfp-nav__link" href="../">Inicio</a>
         <a class="sfp-nav__link" href="./" aria-current="page">Instrucciones</a>
+        <a class="sfp-nav__link" href="../contador/">Contador</a>
         <a class="sfp-kori" href="../../../"><svg class="sfp-kori__cat" viewBox="22 17 266 266" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M57.1611 206.162C37.0604 206.162 25 192.091 25 174.001C25 159.93 28.0151 147.87 33.0403 137.82L41.0806 97.6181C42.4206 93.598 45.1007 92.928 49.1208 95.6081L69.2215 111.689C73.2417 109.679 77.2618 109.679 81.282 111.689L101.383 95.6081C105.403 92.928 108.083 94.268 109.423 99.6282L123.493 123.749C139.574 111.689 161.685 105.658 183.796 109.679C215.957 113.699 244.098 141.84 244.098 174.001C244.098 192.091 236.057 206.162 221.987 206.162H57.1611ZM43.0906 161.94C51.1309 171.321 59.1712 171.321 67.2115 161.94C59.1712 165.29 51.1309 165.29 43.0906 161.94ZM83.292 161.94C91.3323 171.321 99.3726 171.321 107.413 161.94C99.3726 165.29 91.3323 165.29 83.292 161.94ZM71.2316 176.011H79.2719C79.2719 178.356 77.9318 180.198 75.2517 181.539C72.5717 180.198 71.2316 178.356 71.2316 176.011Z"/><path d="M236.06 192.092C266.211 194.102 278.271 174.001 274.251 153.901C272.241 141.84 262.19 135.81 254.15 139.83" fill="none" stroke="currentColor" stroke-width="20.1007" stroke-linecap="round"/></svg><span>Kori Labs</span></a>
       </nav>
     </header>
@@ -53,17 +54,17 @@
           <li><span class="sfp-shape sfp-shape--ci" aria-hidden="true"></span><span><strong>15–30</strong> min</span></li>
         </ul>
         <nav class="sfp-toc" aria-label="Secciones">
-          <a href="#preparacion">Preparación</a><a href="#turno">Un turno</a><a href="#puntos">Puntos</a><a href="#final">Fin de la partida</a><a href="#cartas">Las cartas</a>
+          <a href="#preparacion">Preparación</a><a href="#turno">Un turno</a><a href="#puntos">Puntos</a><a href="#final">Fin de la partida</a><a href="#contador">Contador</a><a href="#cartas">Las cartas</a>
         </nav>
       </section>
 
       <section class="sfp-rules__block" id="preparacion" aria-labelledby="prep-title">
         <h2 class="sfp-h2" id="prep-title">Preparación</h2>
         <ol class="sfp-list">
-          <li>Separa las cartas de preguntas en 3 pilas boca abajo: fácil, media y difícil.</li>
-          <li>Baraja las 18 cartas de figuras.</li>
-          <li>Cada jugador toma una carta de Veredicto.</li>
-          <li>Sorteen quién empieza. Los turnos siguen hacia la derecha.</li>
+          <li>Separa las cartas de preguntas según su dificultad, baraja cada grupo y coloca las 3 pilas boca abajo en el centro de la mesa.</li>
+          <li>Baraja las 18 cartas de figuras y forma un mazo boca abajo.</li>
+          <li>Entrega una carta de Veredicto a cada jugador.</li>
+          <li>Comienza el jugador de mayor edad o el que el grupo considere que tiene la peor memoria. El turno avanza siempre hacia la derecha.</li>
         </ol>
         <div class="sfp-deal">
           <div><strong>2 o 3</strong><span>jugadores</span><em>2 cartas de figuras cada uno</em></div>
@@ -74,10 +75,10 @@
       <section class="sfp-rules__block" id="turno" aria-labelledby="turno-title">
         <h2 class="sfp-h2" id="turno-title">Un turno</h2>
         <ol class="sfp-turn">
-          <li style="--c: var(--blue)"><span class="sfp-step__n sfp-step__n--ci">1</span><div><h3>Mira y memoriza</h3><p>Reparte las cartas de figuras boca arriba. Todos las memorizan <strong>5 segundos por cada carta</strong> en la mesa y se voltean.</p></div></li>
-          <li style="--c: var(--red)"><span class="sfp-step__n sfp-step__n--sq">2</span><div><h3>Responde</h3><p>El dueño del turno elige una pila, lee la pregunta en voz alta, piensa hasta 30 segundos y responde.</p></div></li>
+          <li style="--c: var(--blue)"><span class="sfp-step__n sfp-step__n--ci">1</span><div><h3>Mira y memoriza</h3><p>El dueño del turno reparte las cartas de figuras boca abajo, incluida la suya. A la señal, todos las voltean y las memorizan <strong>5 segundos por cada carta</strong> en la mesa. Luego se voltean boca abajo y cada quien solo puede mirar las suyas.</p></div></li>
+          <li style="--c: var(--red)"><span class="sfp-step__n sfp-step__n--sq">2</span><div><h3>Responde</h3><p>El dueño del turno toma una carta de cualquier dificultad, la lee en voz alta, piensa hasta <strong>10 segundos</strong> y responde. No puede repetir dificultad: en sus 3 turnos juega una fácil, una media y una difícil.</p></div></li>
           <li style="--c: var(--yellow)"><span class="sfp-step__n sfp-step__n--tri">3</span><div><h3>Vota</h3><p>Los demás ponen su carta de Veredicto boca abajo. El voto es la mitad que apunta al centro de la mesa: <strong>Correcto</strong> o <strong>Incorrecto</strong>. Nadie se puede abstener.</p></div></li>
-          <li style="--c: var(--green)"><span class="sfp-step__n sfp-step__n--check" aria-hidden="true"></span><div><h3>Revela</h3><p>A la cuenta de 3 se voltean los votos y las figuras. Voltea tu Veredicto <strong>de lado, como abriendo un libro</strong>; si lo volteas de arriba abajo, se lee al revés.</p></div></li>
+          <li style="--c: var(--green)"><span class="sfp-step__n sfp-step__n--check" aria-hidden="true"></span><div><h3>Revela</h3><p>Se revelan a la vez los votos y las figuras, y se comprueba la respuesta. Voltea tu Veredicto <strong>de lado, como abriendo un libro</strong>; si lo volteas de arriba abajo, se lee al revés.</p></div></li>
         </ol>
       </section>
 
@@ -93,16 +94,16 @@
             <tr><th scope="row">Votaste «Incorrecto»</th><td class="is-minus">−1</td><td class="is-plus">+1</td></tr>
           </tbody>
         </table>
-        <p class="sfp-note">Fácil vale 1 punto, media 2 y difícil 3. Los puntos pueden quedar en negativo.</p>
+        <p class="sfp-note">Fácil vale 1 punto, media 2 y difícil 3. Se pueden perder puntos, pero <strong>nadie baja de 0</strong>: si tienes 0 y te toca perder 1, te quedas en 0.</p>
       </section>
 
       <section class="sfp-rules__block" id="final" aria-labelledby="final-title">
         <h2 class="sfp-h2" id="final-title">Fin de la partida</h2>
         <ul class="sfp-list sfp-list--dots">
           <li>Cada jugador es dueño del turno <strong>3 veces</strong>: una pregunta fácil, una media y una difícil, en el orden que quiera.</li>
-          <li>Después de cada turno, las figuras se barajan de nuevo y la pregunta se descarta. Si una pila se acaba, saca de otra.</li>
+          <li>Después de cada turno se descarta la pregunta y el turno pasa al jugador de la derecha. Las figuras se pueden barajar de nuevo o seguir con las que quedan en el mazo.</li>
           <li>Gana quien tenga más puntos.</li>
-          <li><strong>Empate:</strong> los empatados juegan vueltas extra con preguntas difíciles, sin votos. Si en una vuelta solo uno acierta, gana.</li>
+          <li><strong>Empate:</strong> los empatados juegan una ronda entre ellos con las mismas reglas, pero solo con preguntas difíciles.</li>
         </ul>
       </section>
 
@@ -119,6 +120,14 @@
           </dl>
         </div>
         <p class="sfp-note">«Nadie», «todos» y «ninguno» son respuestas válidas. Si hay empate en «¿quién tiene más…?», basta con nombrar a uno.</p>
+      </section>
+
+      <section class="sfp-rules__block" id="contador" aria-labelledby="contador-title">
+        <h2 class="sfp-h2" id="contador-title">Contador de puntos</h2>
+        <div class="sfp-counter">
+          <p>Lleva los puntos con el método que quieras, o usa nuestro contador: escriban sus nombres y en cada turno marquen la dificultad, los votos y si el dueño acertó.</p>
+          <a class="sfp-button sfp-button--yellow" href="../contador/">Abrir el contador <span aria-hidden="true">→</span></a>
+        </div>
       </section>
 
       <p class="sfp-rules__back"><a class="sfp-button" href="../">← Volver a Sentido Figurado</a></p>
