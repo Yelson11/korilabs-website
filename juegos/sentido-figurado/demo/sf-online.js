@@ -9,7 +9,7 @@
   var board = document.getElementById('board');
   if (!E || !board) return;
 
-  var IMG = board.dataset.img, VER = '?v=2';
+  var IMG = board.dataset.img, VER = '?v=3';
   var ID_PREFIX = 'korilabs-sf-';
   var CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   var MAX_PLAYERS = 6, TURNS_EACH = 3, MEMO_PER_CARD = 5, ANSWER_S = 10, VOTE_S = 20, PICK_S = 30;
