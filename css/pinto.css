@@ -1642,12 +1642,8 @@ a.p-soon:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
   70%, 100% { box-shadow: 0 0 0 0.9rem rgb(229 70 59 / 0), 0 10px 26px rgb(229 70 59 / 0.35); }
 }
 
-.p-buy {
-  padding: 1.1rem 1.2rem 1.25rem;
-  border: 2px solid var(--red);
-  border-radius: 1.25rem;
-  background: rgb(229 70 59 / 0.09);
-}
+.p-buy { margin-top: 1.5rem; }
+.p-season-cta[hidden] { display: none; }
 
 /* Price sticker printed on the box front: it lives inside .box3d__face--front so it turns,
    floats and gets shaded with the box, like a real sticker on the package */
@@ -1672,9 +1668,6 @@ a.p-soon:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 .p-stamp__top { font: 700 0.72em/1.3 var(--label-font); letter-spacing: 0.12em; text-transform: uppercase; }
 .p-stamp__price { font: italic 900 1.4em/1.05 var(--display); }
 
-@media (min-width: 56rem) {
-  .p-buy { display: inline-block; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .p-presale, .p-presale__dot { animation: none; }
