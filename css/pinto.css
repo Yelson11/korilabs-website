@@ -1421,3 +1421,164 @@
 @media (forced-colors: active) {
   .p-steps li, .p-card, .p-facts li, .p-mode, .p-rules li, .p-rcard, .p-gnav a, .p-toc a, .p-start__card { border-color: CanvasText; }
 }
+
+/* --- Preventa (Dec 2026) --------------------------------------------------
+   Hero price block (.p-buy) and the #preventa section (.p-pre). Copy mirrors the
+   Instagram preorder posts only; payment details are sent by DM/WhatsApp. */
+a.p-soon { text-decoration: none; }
+a.p-soon:hover { background: #f05a4f; }
+a.p-soon:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+
+.p-buy { margin-top: 1.5rem; }
+.p-buy__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  justify-content: center;
+  margin: 0;
+}
+.p-buy__label {
+  font: 700 0.75rem/1 var(--label-font);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+.p-buy__price strong {
+  font: italic 900 clamp(2.2rem, 6vw, 2.8rem)/1 var(--display);
+  color: var(--cream);
+}
+.p-buy__regular { color: var(--cream-dim); font-size: 0.95rem; }
+.p-buy__regular s { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.p-buy__note { margin: 0.5rem 0 0; color: var(--cream-dim); }
+.p-buy__note strong { color: var(--cream); }
+.p-buy__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 1.1rem; }
+.p-buy__btns .p-button { margin: 0; }
+
+.p-pre__h3 {
+  margin: 2.5rem 0 1rem;
+  font: italic 800 1.15rem/1.2 var(--display);
+  text-transform: uppercase;
+}
+
+.p-pre__prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 40rem;
+  margin-top: 2rem;
+}
+.p-pre__price {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 1.4rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: rgb(22 23 27 / 0.75);
+  text-align: center;
+}
+.p-pre__price span {
+  font: 700 0.72rem/1.2 var(--label-font);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+.p-pre__price s,
+.p-pre__price strong { font: italic 900 clamp(2rem, 7vw, 3rem)/1 var(--display); }
+.p-pre__price s { color: var(--cream-dim); text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+.p-pre__price--now { background: var(--red); border-color: var(--red); }
+.p-pre__price--now span { color: #fff; }
+
+.p-pre__steps,
+.p-pre__perks,
+.p-pre__ship { margin: 0; padding: 0; list-style: none; }
+
+.p-pre__steps { display: grid; gap: 0.75rem; }
+.p-pre__steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgb(22 23 27 / 0.75);
+}
+.p-pre__steps p { margin: 0; font-weight: 600; }
+.p-pre__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--asphalt);
+  font: italic 900 1.1rem/1 var(--display);
+}
+
+.p-pre__perks { display: grid; gap: 0.75rem; }
+.p-pre__perks li {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  border-radius: 1rem;
+  background: rgb(22 23 27 / 0.75);
+}
+.p-pre__perks strong { font-family: var(--display); }
+.p-pre__perks p { margin: 0.25rem 0 0; color: var(--cream-dim); }
+
+.p-pre__valid {
+  display: inline-block;
+  margin: 1.1rem 0 0;
+  padding: 0.7rem 1.1rem;
+  border: 2px dashed var(--red);
+  border-radius: 1rem;
+  color: var(--cream-dim);
+}
+
+.p-pre__date { margin: 0 0 1rem; font-size: 1.1rem; }
+.p-pre__date strong { font-family: var(--display); color: var(--cream); }
+
+.p-pre__ship { display: grid; gap: 0.75rem; }
+.p-pre__ship li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgb(22 23 27 / 0.75);
+}
+.p-pre__ship strong { font-family: var(--display); }
+.p-pre__ship p { margin: 0.2rem 0 0; color: var(--cream-dim); font-size: 0.95rem; }
+.p-pre__ship li > span { flex: none; font: italic 900 1.15rem/1 var(--display); }
+.p-pre__foot { margin: 0.9rem 0 0; color: var(--cream-dim); font-size: 0.9rem; }
+
+.p-pre__order {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--cream);
+  color: var(--asphalt);
+}
+.p-pre__order > p { margin: 0; font-size: 1.1rem; }
+.p-pre__order strong { font-family: var(--display); }
+.p-pre__order .p-button--cream { background: var(--asphalt); color: var(--cream); }
+.p-pre__order .p-button--cream:hover { background: var(--asphalt-3); }
+
+@media (min-width: 56rem) {
+  .p-buy__price,
+  .p-buy__btns { justify-content: flex-start; }
+}
+
+@media (min-width: 48rem) {
+  .p-pre__steps,
+  .p-pre__perks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .p-pre__ship { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.p-soon::before { animation: none; }
+}
