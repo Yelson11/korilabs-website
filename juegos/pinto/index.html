@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&amp;family=Poppins:ital,wght@0,500;0,600;1,700;1,800&amp;family=Saira:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;display=swap">
 
   <link rel="stylesheet" href="../../css/styles.css?v=2">
-  <link rel="stylesheet" href="../../css/pinto.css?v=39">
+  <link rel="stylesheet" href="../../css/pinto.css?v=40">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script src="menu.js?v=1" defer></script>
 </head>
@@ -56,6 +56,13 @@
     </symbol>
   </svg>
 
+  <a class="p-announce" href="#preventa">
+    <span class="p-announce__flag" aria-hidden="true"></span>
+    <span class="p-announce__text"><strong>¡Preventa ya disponible!</strong> <span class="p-announce__more">Reserva con ₡1.000</span></span>
+    <span class="p-announce__go">Ver preventa <span aria-hidden="true">→</span></span>
+    <span class="p-announce__flag" aria-hidden="true"></span>
+  </a>
+
   <div class="page">
     <header class="site-header p-header">
       <a class="home-link p-brand" href="./" aria-label="PINTO, ir a la página del juego"><img src="img/logo-pinto.webp" width="584" height="175" alt=""></a>
@@ -78,7 +85,8 @@
       <!-- Portada: texto + caja 3D -->
       <section class="p-hero" aria-labelledby="p-title">
         <div class="p-hero__copy">
-          <p class="p-eyebrow p-eyebrow--status">Juego de cartas <a class="p-soon" href="#preventa">Preventa disponible</a></p>
+          <a class="p-presale" href="#preventa"><span class="p-presale__dot" aria-hidden="true"></span>¡Preventa ya disponible!</a>
+          <p class="p-eyebrow p-eyebrow--status">Juego de cartas</p>
           <h1 class="p-hero__title" id="p-title">
             <img class="p-logo" src="img/logo-pinto.webp" width="584" height="175" alt="PINTO">
           </h1>
@@ -107,6 +115,11 @@
         </div>
 
         <div class="p-hero__art">
+          <a class="p-stamp" href="#preventa" aria-label="Preventa: ₡5.000. Reserva con ₡1.000">
+            <span class="p-stamp__top">Preventa</span>
+            <strong class="p-stamp__price">₡5.000</strong>
+            <span class="p-stamp__bottom">Reserva ₡1.000</span>
+          </a>
           <div class="box-stage" id="box-stage" role="img" aria-label="Caja del juego PINTO en 3D, girando. Puedes arrastrarla para verla por todos lados.">
             <div class="box3d" id="box3d">
               <div class="box3d__face box3d__face--front"><img src="img/caja-frente.webp?v=3" alt="" draggable="false"></div>
