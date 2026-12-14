@@ -1649,37 +1649,33 @@ a.p-soon:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
   background: rgb(229 70 59 / 0.09);
 }
 
-.p-hero__art { position: relative; }
+/* Price sticker printed on the box front: it lives inside .box3d__face--front so it turns,
+   floats and gets shaded with the box, like a real sticker on the package */
 .p-stamp {
   position: absolute;
-  z-index: 5;
-  top: 4%;
-  right: max(0rem, calc(50% - var(--bw) * 0.95));
+  top: 9%;
+  right: 3%;
   display: grid;
   place-content: center;
   justify-items: center;
-  width: clamp(8rem, 28vw, 10rem);
+  width: 38%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--red);
   color: #fff;
   text-align: center;
-  text-decoration: none;
-  box-shadow: inset 0 0 0 0.3rem var(--red), inset 0 0 0 0.42rem #fff, 0 12px 28px rgb(0 0 0 / 0.45);
+  font-size: calc(var(--bw) * 0.05);
+  box-shadow: inset 0 0 0 0.35em var(--red), inset 0 0 0 0.5em #fff, 0 0.3em 0.7em rgb(0 0 0 / 0.45);
   transform: rotate(12deg);
-  animation: p-stamp-bob 4s ease-in-out infinite;
+  pointer-events: none;
 }
-.p-stamp__top,
-.p-stamp__bottom { font: 700 clamp(0.55rem, 1.6vw, 0.66rem)/1.25 var(--label-font); letter-spacing: 0.12em; text-transform: uppercase; }
-.p-stamp__price { font: italic 900 clamp(1.3rem, 4.4vw, 1.65rem)/1.1 var(--display); }
-.p-stamp:hover { background: #f05a4f; }
-.p-stamp:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
-@keyframes p-stamp-bob { 50% { transform: rotate(8deg) translateY(-0.35rem); } }
+.p-stamp__top { font: 700 0.72em/1.3 var(--label-font); letter-spacing: 0.12em; text-transform: uppercase; }
+.p-stamp__price { font: italic 900 1.4em/1.05 var(--display); }
 
 @media (min-width: 56rem) {
   .p-buy { display: inline-block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .p-presale, .p-presale__dot, .p-stamp { animation: none; }
+  .p-presale, .p-presale__dot { animation: none; }
 }
