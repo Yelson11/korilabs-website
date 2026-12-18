@@ -1,0 +1,247 @@
+/* PINTO purchase page (juegos/pinto/comprar/).
+   Builds the order from the form and opens WhatsApp with it; nothing is sent to a server.
+   Prices and delivery methods live in PRICE / SHIPPING below. */
+(function () {
+  'use strict';
+
+  var PRICE = 6000;               // per unit, CRC
+  var MAX_QTY = 20;
+  var WHATSAPP = '50670206822';   // +506 7020 6822
+
+  // cost: number (CRC) or null = no fixed cost, quoted by WhatsApp (Uber Flash)
+  var SHIPPING = {
+    encuentro: { name: 'Punto de encuentro', cost: 0 },
+    kori: { name: 'Entregas Kori Labs', cost: 1000 },
+    correos: { name: 'Correos de Costa Rica', cost: 2000 },
+    uber: { name: 'Uber Flash', cost: null }
+  };
+
+  var GEO = window.CR_UBICACIONES || [];
+  var form = document.getElementById('pc-form');
+  if (!form) return;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var qtyInput = $('pc-qty');
+  var nameInput = $('pc-name');
+  var done = $('pc-done');
+
+  function money(n) {
+    return '₡' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function qty() {
+    var n = parseInt(qtyInput.value, 10);
+    if (isNaN(n) || n < 1) n = 1;
+    return Math.min(n, MAX_QTY);
+  }
+
+  function method() {
+    var r = form.querySelector('input[name="entrega"]:checked');
+    return r ? r.value : '';
+  }
+
+  function radio(name) {
+    var r = form.querySelector('input[name="' + name + '"]:checked');
+    return r ? r.value : '';
+  }
+
+  /* ---- Province > canton > district selects ---- */
+  function fill(select, items, placeholder) {
+    select.innerHTML = '';
+    var o = document.createElement('option');
+    o.value = '';
+    o.textContent = placeholder;
+    select.appendChild(o);
+    items.forEach(function (name, i) {
+      var opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = name;
+      select.appendChild(opt);
+    });
+    select.disabled = !items.length;
+  }
+
+  function geoSelect(group, level) {
+    return form.querySelector('select[data-group="' + group + '"][data-geo="' + level + '"]');
+  }
+
+  function geoValue(group) {
+    var p = geoSelect(group, 'prov'), c = geoSelect(group, 'cant'), d = geoSelect(group, 'dist');
+    var out = {};
+    if (p && p.value !== '') { out.pi = +p.value; out.prov = GEO[out.pi][0]; }
+    if (c && c.value !== '' && out.prov) { out.ci = +c.value; out.cant = GEO[out.pi][1][out.ci][0]; }
+    if (d && d.value !== '' && out.cant) { out.di = +d.value; out.dist = GEO[out.pi][1][out.ci][1][out.di]; }
+    return out;
+  }
+
+  function pad2(n) { return (n < 9 ? '0' : '') + (n + 1); }
+
+  ['correos', 'uber'].forEach(function (group) {
+    var p = geoSelect(group, 'prov'), c = geoSelect(group, 'cant'), d = geoSelect(group, 'dist');
+    fill(p, GEO.map(function (x) { return x[0]; }), 'Elige la provincia');
+    fill(c, [], 'Elige el cantón');
+    if (d) fill(d, [], 'Elige el distrito');
+
+    p.addEventListener('change', function () {
+      var g = geoValue(group);
+      fill(c, g.prov ? GEO[g.pi][1].map(function (x) { return x[0]; }) : [], 'Elige el cantón');
+      if (d) fill(d, [], 'Elige el distrito');
+      zip(group);
+      update();
+    });
+    c.addEventListener('change', function () {
+      var g = geoValue(group);
+      if (d) fill(d, g.cant ? GEO[g.pi][1][g.ci][1] : [], 'Elige el distrito');
+      zip(group);
+      update();
+    });
+    if (d) d.addEventListener('change', function () { zip(group); update(); });
+  });
+
+  // Costa Rican postal code = province (1) + canton (2) + district (2)
+  var zipInput = $('pc-c-zip');
+  var zipTouched = false;
+  zipInput.addEventListener('input', function () { zipTouched = zipInput.value !== ''; });
+  function zip(group) {
+    if (group !== 'correos' || zipTouched) return;
+    var g = geoValue('correos');
+    zipInput.value = g.dist ? String(g.pi + 1) + pad2(g.ci) + pad2(g.di) : '';
+  }
+
+  /* ---- Quantity stepper ---- */
+  form.querySelectorAll('[data-step]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      qtyInput.value = Math.max(1, Math.min(MAX_QTY, qty() + Number(b.getAttribute('data-step'))));
+      update();
+    });
+  });
+  qtyInput.addEventListener('input', update);
+  qtyInput.addEventListener('blur', function () { qtyInput.value = qty(); update(); });
+
+  /* ---- Delivery method ---- */
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'entrega') {
+      form.querySelectorAll('.pc-detail').forEach(function (el) {
+        el.hidden = el.getAttribute('data-for') !== e.target.value;
+      });
+      $('pc-ship-err').hidden = true;
+      update();
+    }
+    if (e.target.type === 'radio' && e.target.name !== 'entrega') {
+      var err = form.querySelector('[data-err="' + e.target.name + '"]');
+      if (err) err.hidden = true;
+    }
+  });
+
+  /* ---- Summary ---- */
+  function update() {
+    var n = qty(), sub = n * PRICE, m = method(), ship = m ? SHIPPING[m] : null;
+    $('pc-sum-qty').textContent = 'PINTO × ' + n;
+    $('pc-sum-sub').textContent = money(sub);
+    $('pc-sum-how').textContent = ship ? '· ' + ship.name : '';
+    $('pc-sum-ship').textContent = !ship ? '—' : ship.cost === null ? 'Sin costo fijo' : ship.cost === 0 ? 'Gratis' : money(ship.cost);
+    $('pc-sum-total').textContent = money(sub + (ship && ship.cost ? ship.cost : 0)) + (ship && ship.cost === null ? ' + envío' : '');
+    $('pc-sum-note').hidden = !(ship && ship.cost === null);
+  }
+
+  /* ---- Validation ---- */
+  function showErr(key, show) {
+    var el = form.querySelector('[data-err="' + key + '"]');
+    if (el) el.hidden = !show;
+    return !show;
+  }
+
+  function validate() {
+    var ok = true, first = null;
+    function check(cond, errEl, focusEl) {
+      if (errEl) errEl.hidden = cond;
+      if (!cond) { ok = false; if (!first) first = focusEl; }
+    }
+    var name = nameInput.value.trim();
+    check(name.length > 1, $('pc-name-err'), nameInput);
+    nameInput.setAttribute('aria-invalid', name.length > 1 ? 'false' : 'true');
+
+    var m = method();
+    check(!!m, $('pc-ship-err'), form.querySelector('input[name="entrega"]'));
+
+    if (m === 'encuentro') {
+      check(!!radio('punto'), form.querySelector('[data-err="punto"]'), form.querySelector('input[name="punto"]'));
+    } else if (m === 'kori') {
+      check(!!radio('zona'), form.querySelector('[data-err="zona"]'), form.querySelector('input[name="zona"]'));
+      check(!!radio('horario'), form.querySelector('[data-err="horario"]'), form.querySelector('input[name="horario"]'));
+    } else if (m === 'correos') {
+      var g = geoValue('correos');
+      var missing = !g.prov ? geoSelect('correos', 'prov') : !g.cant ? geoSelect('correos', 'cant') : !g.dist ? geoSelect('correos', 'dist') : null;
+      check(!missing, form.querySelector('[data-err="correos-geo"]'), missing);
+      var addr = $('pc-c-addr');
+      check(addr.value.trim().length > 4, form.querySelector('[data-err="correos-addr"]'), addr);
+    } else if (m === 'uber') {
+      var u = geoValue('uber');
+      var miss = !u.prov ? geoSelect('uber', 'prov') : !u.cant ? geoSelect('uber', 'cant') : null;
+      check(!miss, form.querySelector('[data-err="uber-geo"]'), miss);
+    }
+    if (first) first.focus();
+    return ok;
+  }
+
+  /* ---- WhatsApp message ---- */
+  function message() {
+    var n = qty(), sub = n * PRICE, m = method(), ship = SHIPPING[m];
+    var lines = [
+      '¡Hola, Kori Labs! Quiero hacer un pedido de PINTO.',
+      '',
+      '*Nombre:* ' + nameInput.value.trim(),
+      '*Cantidad:* ' + n + ' × ' + money(PRICE) + ' = ' + money(sub),
+      '*Entrega:* ' + ship.name + (ship.cost === null ? ' (sin costo fijo)' : ship.cost === 0 ? ' (sin costo)' : ' (' + money(ship.cost) + ')')
+    ];
+    if (m === 'encuentro') {
+      lines.push('*Punto:* ' + radio('punto'));
+    } else if (m === 'kori') {
+      lines.push('*Lugar:* ' + radio('zona'));
+      lines.push('*Horario:* Domingo, ' + radio('horario').toLowerCase());
+    } else if (m === 'correos') {
+      var g = geoValue('correos');
+      lines.push('*Provincia:* ' + g.prov);
+      lines.push('*Cantón:* ' + g.cant);
+      lines.push('*Distrito:* ' + g.dist);
+      lines.push('*Código postal:* ' + (zipInput.value.trim() || '—'));
+      lines.push('*Dirección exacta:* ' + $('pc-c-addr').value.trim().replace(/\s+/g, ' '));
+    } else if (m === 'uber') {
+      var u = geoValue('uber');
+      lines.push('*Ubicación:* ' + u.cant + ', ' + u.prov);
+    }
+    lines.push('');
+    lines.push('*Total:* ' + money(sub + (ship.cost || 0)) + (ship.cost === null ? ' + tarifa de Uber Flash' : ''));
+    lines.push('');
+    lines.push('Quedo atento(a) a los datos para el pago.');
+    return lines.join('\n');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate()) return;
+    var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message());
+    $('pc-done-wa').href = url;
+    window.open(url, '_blank', 'noopener');
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+    done.scrollIntoView({ block: 'start' });
+  });
+
+  $('pc-done-edit').addEventListener('click', function () {
+    done.hidden = true;
+    form.hidden = false;
+    nameInput.focus();
+  });
+
+  nameInput.addEventListener('input', function () {
+    if (nameInput.value.trim().length > 1) { $('pc-name-err').hidden = true; nameInput.removeAttribute('aria-invalid'); }
+  });
+  $('pc-c-addr').addEventListener('input', function () { showErr('correos-addr', false); });
+  form.querySelectorAll('select').forEach(function (s) {
+    s.addEventListener('change', function () { showErr(s.getAttribute('data-group') + '-geo', false); });
+  });
+
+  update();
+})();

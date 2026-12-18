@@ -989,59 +989,68 @@ html { scroll-behavior: smooth; }
 .h-lab__art--sf { background: #fff url("../juegos/sentido-figurado/img/fondo.svg") repeat 0 0 / 420px 420px; }
 .h-lab__art--sf img { width: 74%; height: auto; }
 
-/* --- PINTO preorder highlight (Dec 2026) --------------------------------- */
-.h-announce {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.35rem 1rem;
-  padding: 0.6rem 1rem;
-  background: var(--pinto-red);
-  color: #fff;
-  font-size: 0.95rem;
-  line-height: 1.25;
-  text-align: center;
-  text-decoration: none;
-}
-.h-announce strong { font-weight: 700; letter-spacing: 0.02em; }
-.h-announce__more { opacity: 0.92; }
-.h-announce__go {
-  padding: 0.22rem 0.8rem;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--pinto-red);
-  font-weight: 700;
-  font-size: 0.85rem;
-}
-.h-announce:hover .h-announce__go { background: var(--peach); }
-.h-announce:focus-visible { outline: 3px solid var(--peach); outline-offset: -5px; }
-@media (max-width: 34rem) { .h-announce__more { display: none; } }
-
-.h-stamp {
-  position: absolute;
-  z-index: 3;
-  top: -8%;
-  right: -30%;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  width: 6.8rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--pinto-red);
-  color: #fff;
-  text-align: center;
-  box-shadow: inset 0 0 0 0.26rem var(--pinto-red), inset 0 0 0 0.36rem #fff, 0 10px 22px rgb(0 0 0 / 0.45);
-  transform: rotate(12deg);
-  /* floats with the box (same timing as .h-game__box) so it looks stuck to it */
-  animation: h-stamp-float 6s ease-in-out infinite;
-}
-@keyframes h-stamp-float { 50% { transform: translateY(-0.5rem) rotate(12deg); } }
-.h-stamp span { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
-.h-stamp strong { font-size: 1.2rem; font-weight: 800; font-style: italic; line-height: 1.05; }
+/* --- PINTO status pill on the home game card --- */
 .h-soon { font-size: 0.78rem; padding: 0.4rem 0.9rem 0.4rem 0.7rem; }
 
-@media (prefers-reduced-motion: reduce) {
-  .h-stamp { animation: none; }
+/* --- Nosotros (Dec 2026) ------------------------------------------------ */
+.h-about {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding-top: 0;
+  scroll-margin-top: 1.5rem;
+}
+.h-about__text {
+  max-width: 32rem;
+  margin: 1rem 0 0;
+  color: var(--cream-dim);
+  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.2rem);
+  text-wrap: pretty;
+}
+/* Kori polaroid: white frame, tape on top, handwritten caption (Caveat) */
+.h-about__kori {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 20rem);
+  margin: 1rem 0 0;
+  padding: 0.9rem 0.9rem 0;
+  border-radius: 0.3rem;
+  background: #fffdf8;
+  box-shadow: 0 1.6rem 3rem rgb(10 30 20 / 0.45);
+  transform: rotate(3deg);
+}
+.h-about__kori::before {
+  content: "";
+  position: absolute;
+  top: -0.9rem;
+  left: 50%;
+  width: 6.5rem;
+  height: 1.8rem;
+  background: rgb(254 228 193 / 0.85);
+  transform: translateX(-50%) rotate(-4deg);
+}
+.h-about__kori img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.h-about__kori figcaption {
+  padding: 0.8rem 0.2rem 1.1rem;
+  color: var(--forest);
+  text-align: center;
+  font: 700 1.9rem/1.1 "Caveat", "Segoe Print", cursive;
+}
+.h-about__kori figcaption span { display: block; margin-top: 0.2rem; color: #3c5a4a; font-size: 1.25rem; font-weight: 400; }
+@media (min-width: 52rem) {
+  .h-about { grid-template-columns: 1.2fr 1fr; gap: 3rem; }
+}
+
+/* Four nav links (Nosotros added Dec 2026): on phones the nav drops under the wordmark and spreads out */
+@media (max-width: 30rem) {
+  .site-header { flex-wrap: wrap; row-gap: 0.6rem; }
+  .site-nav { width: 100%; justify-content: space-between; gap: 0.5rem; }
+  .site-nav__link { font-size: 0.74rem; letter-spacing: 0.08em; }
 }
