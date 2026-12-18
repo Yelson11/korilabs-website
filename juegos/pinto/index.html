@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PINTO · Juego de cartas · Kori Labs</title>
-  <meta name="description" content="PINTO es un juego de cartas de carreras de Kori Labs: encuentra tu ritmo, juega tus cartas y no seas el último en cruzar la meta. De 2 a 6 jugadores, partidas de 5 a 15 minutos. Preventa ya disponible.">
+  <meta name="description" content="PINTO es un juego de cartas de carreras de Kori Labs: encuentra tu ritmo, juega tus cartas y no seas el último en cruzar la meta. De 2 a 6 jugadores, partidas de 5 a 15 minutos. Ya disponible.">
   <meta name="theme-color" content="#16171b">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="product">
   <meta property="og:title" content="PINTO · Juego de cartas de Kori Labs">
-  <meta property="og:description" content="Preventa ya disponible. Deshazte de todas tus cartas: un juego de carreras para 2 a 6 jugadores.">
+  <meta property="og:description" content="Ya disponible. Deshazte de todas tus cartas: un juego de carreras para 2 a 6 jugadores.">
   <meta property="og:image" content="https://korilabscr.com/juegos/pinto/img/og-pinto.jpg">
   <meta property="og:locale" content="es_CR">
   <link rel="canonical" href="https://korilabscr.com/juegos/pinto/">
@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&amp;family=Poppins:ital,wght@0,500;0,600;1,700;1,800&amp;family=Saira:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;display=swap">
 
   <link rel="stylesheet" href="../../css/styles.css?v=2">
-  <link rel="stylesheet" href="../../css/pinto.css?v=42">
+  <link rel="stylesheet" href="../../css/pinto.css?v=43">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script src="menu.js?v=1" defer></script>
 </head>
@@ -56,13 +56,6 @@
     </symbol>
   </svg>
 
-  <a class="p-announce" href="#preventa">
-    <span class="p-announce__flag" aria-hidden="true"></span>
-    <span class="p-announce__text"><strong>¡Preventa ya disponible!</strong> <span class="p-announce__more">Reserva con ₡1.000</span></span>
-    <span class="p-announce__go">Ver preventa <span aria-hidden="true">→</span></span>
-    <span class="p-announce__flag" aria-hidden="true"></span>
-  </a>
-
   <div class="page">
     <header class="site-header p-header">
       <a class="home-link p-brand" href="./" aria-label="PINTO, ir a la página del juego"><img src="img/logo-pinto.webp" width="584" height="175" alt=""></a>
@@ -85,7 +78,7 @@
       <!-- Portada: texto + caja 3D -->
       <section class="p-hero" aria-labelledby="p-title">
         <div class="p-hero__copy">
-          <a class="p-presale" href="#preventa"><span class="p-presale__dot" aria-hidden="true"></span>¡Preventa ya disponible!</a>
+          <a class="p-presale" href="comprar/"><span class="p-presale__dot" aria-hidden="true"></span>¡Ya disponible!</a>
           <p class="p-eyebrow p-eyebrow--status">Juego de cartas</p>
           <h1 class="p-hero__title" id="p-title">
             <img class="p-logo" src="img/logo-pinto.webp" width="584" height="175" alt="PINTO">
@@ -100,15 +93,14 @@
             <li><svg aria-hidden="true"><use href="#icon-cards"/></svg><span><strong>54</strong> cartas</span></li>
           </ul>
 
-          <!-- Prices live only in #preventa (owner's choice); the hero just links to it -->
+          <!-- No prices in the hero (owner's choice): they live on the purchase page -->
           <div class="p-buy">
             <div class="p-buy__btns">
-              <a class="p-button" href="https://wa.me/50670206822?text=Hola%2C%20quiero%20reservar%20PINTO" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-chat"/></svg><span>Reservar por WhatsApp</span><span class="visually-hidden">(se abre en una pestaña nueva)</span></a>
-              <a class="p-button p-button--cream" href="#preventa">Ver la preventa</a>
+              <a class="p-button p-button--buy" href="comprar/">Comprar <span aria-hidden="true">→</span></a>
             </div>
           </div>
 
-          <!-- Hidden during the preorder (nobody owns the game yet); owner will bring it back: just remove `hidden` -->
+          <!-- Hidden for now (was hidden during the preorder); owner will bring it back: just remove `hidden` -->
           <a class="p-season-cta" href="modos/temporada/" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Jugar Modo Temporada</span><span aria-hidden="true">→</span></a>
 
           <img class="p-seal" src="../../assets/sello-hecho-en-costa-rica.svg?v=3" width="1000" height="400" alt="Hecho en Costa Rica por Kori Labs">
@@ -117,7 +109,7 @@
         <div class="p-hero__art">
           <div class="box-stage" id="box-stage" role="img" aria-label="Caja del juego PINTO en 3D, girando. Puedes arrastrarla para verla por todos lados.">
             <div class="box3d" id="box3d">
-              <div class="box3d__face box3d__face--front"><img src="img/caja-frente.webp?v=3" alt="" draggable="false"><span class="p-stamp" aria-hidden="true"><span class="p-stamp__top">Preventa</span><strong class="p-stamp__price">₡5.000</strong></span></div>
+              <div class="box3d__face box3d__face--front"><img src="img/caja-frente.webp?v=3" alt="" draggable="false"></div>
               <div class="box3d__face box3d__face--back"><img src="img/caja-reverso.webp?v=4" alt="" draggable="false"></div>
               <div class="box3d__face box3d__face--right"><img src="img/caja-lado-der.webp?v=3" alt="" draggable="false"></div>
               <div class="box3d__face box3d__face--left"><img src="img/caja-lado-izq.webp?v=3" alt="" draggable="false"></div>
@@ -132,49 +124,6 @@
         <div class="p-rainbow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </section>
 
-
-      <!-- Preorder: only what was announced on Instagram (prices, how to reserve, benefits, deliveries). Payment details are sent by DM/WhatsApp, not published here -->
-      <section class="p-section p-pre" id="preventa" aria-labelledby="preventa-title">
-        <h2 class="p-h2" id="preventa-title">Preventa ya disponible</h2>
-
-        <div class="p-pre__prices">
-          <div class="p-pre__price p-pre__price--regular"><span>Precio regular</span><s>₡6.000</s></div>
-          <div class="p-pre__price p-pre__price--now"><span>Preventa</span><strong>₡5.000</strong></div>
-        </div>
-
-        <h3 class="p-pre__h3">Cómo reservar</h3>
-        <ol class="p-pre__steps">
-          <li><span class="p-pre__num" aria-hidden="true">1</span><p>Escríbenos al DM o por WhatsApp</p></li>
-          <li><span class="p-pre__num" aria-hidden="true">2</span><p>Reserva con <strong>₡1.000</strong> por unidad</p></li>
-          <li><span class="p-pre__num" aria-hidden="true">3</span><p>Paga el resto al recibir tu juego</p></li>
-        </ol>
-
-        <h3 class="p-pre__h3">Tu reserva incluye</h3>
-        <ul class="p-pre__perks">
-          <li><strong>Precio especial</strong><p>Recibe un descuento especial al comprar en preventa.</p></li>
-          <li><strong>Entrega anticipada</strong><p>Recibe PINTO antes del lanzamiento oficial.</p></li>
-          <li><strong>Sorteos sorpresa</strong><p>Con tu reserva quedas participando de sorteos y podrás participar por premios exclusivos.</p></li>
-        </ul>
-        <p class="p-pre__valid">Precio de preventa válido hasta el lanzamiento oficial.</p>
-
-        <h3 class="p-pre__h3">Entregas</h3>
-        <p class="p-pre__date">Entrega estimada: <strong>finales de diciembre*</strong></p>
-        <ul class="p-pre__ship">
-          <li><div><strong>Puntos de encuentro</strong><p>Multiplaza Escazú, Terrazas Lindora o Mall Oxígeno</p></div><span>Gratis</span></li>
-          <li><div><strong>Entregas Kori Labs</strong><p>Únicamente domingos en Grecia, Heredia, Santa Ana o Escazú</p></div><span>₡1.000</span></li>
-          <li><div><strong>Correos de Costa Rica</strong><p>A todo el país</p></div><span>₡2.000</span></li>
-          <li><div><strong>Uber Flash</strong><p>Costo según la tarifa de Uber</p></div></li>
-        </ul>
-        <p class="p-pre__foot">*Fecha estimada, sujeta a los tiempos del proveedor por lo que podría variar.</p>
-
-        <div class="p-pre__order">
-          <p><strong>Haz tu pedido</strong> por DM o al WhatsApp 7020-6822</p>
-          <div class="p-cta__btns">
-            <a class="p-button" href="https://wa.me/50670206822?text=Hola%2C%20quiero%20reservar%20PINTO" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-chat"/></svg><span>WhatsApp 7020-6822</span><span class="visually-hidden">(se abre en una pestaña nueva)</span></a>
-            <a class="p-button p-button--cream" href="https://www.instagram.com/korilabs_cr/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-instagram"/></svg><span>@korilabs_cr</span><span class="visually-hidden">(se abre en una pestaña nueva)</span></a>
-          </div>
-        </div>
-      </section>
 
       <!-- About -->
       <section class="p-section p-about" aria-labelledby="acerca-title">
@@ -283,9 +232,9 @@
         <img class="p-cta__card" src="img/cartas/reverso.webp?v=7" width="660" height="922" alt="" loading="lazy">
         <div class="p-cta__copy">
           <h2 class="p-h2" id="cta-title">Asegura tu lugar en la parrilla</h2>
-          <p>La preventa de PINTO ya está disponible. Reserva el tuyo con ₡1.000 por unidad.</p>
+          <p>PINTO ya está disponible. Haz tu pedido en 4 sencillos pasos.</p>
           <div class="p-cta__btns">
-            <a class="p-button" href="https://wa.me/50670206822?text=Hola%2C%20quiero%20reservar%20PINTO" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-chat"/></svg><span>Reservar por WhatsApp</span><span class="visually-hidden">(se abre en una pestaña nueva)</span></a>
+            <a class="p-button" href="comprar/">Comprar <span aria-hidden="true">→</span></a>
             <a class="p-button p-button--cream" href="https://www.instagram.com/korilabs_cr/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-instagram"/></svg><span>@korilabs_cr</span><span class="visually-hidden">(se abre en una pestaña nueva)</span></a>
           </div>
         </div>
