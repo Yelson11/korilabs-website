@@ -10,7 +10,6 @@
 
   // cost: number (CRC) or null = no fixed cost, quoted by WhatsApp (Uber Flash)
   var SHIPPING = {
-    encuentro: { name: 'Punto de encuentro', cost: 0 },
     correos: { name: 'Correos de Costa Rica', cost: 2000 },
     uber: { name: 'Uber Flash', cost: null }
   };
@@ -163,9 +162,7 @@
     var m = method();
     check(!!m, $('pc-ship-err'), form.querySelector('input[name="entrega"]'));
 
-    if (m === 'encuentro') {
-      check(!!radio('punto'), form.querySelector('[data-err="punto"]'), form.querySelector('input[name="punto"]'));
-    } else if (m === 'correos') {
+    if (m === 'correos') {
       var g = geoValue('correos');
       var missing = !g.prov ? geoSelect('correos', 'prov') : !g.cant ? geoSelect('correos', 'cant') : !g.dist ? geoSelect('correos', 'dist') : null;
       check(!missing, form.querySelector('[data-err="correos-geo"]'), missing);
@@ -190,9 +187,7 @@
       '*Cantidad:* ' + n + ' × ' + money(PRICE) + ' = ' + money(sub),
       '*Entrega:* ' + ship.name + (ship.cost === null ? ' (sin costo fijo)' : ship.cost === 0 ? ' (sin costo)' : ' (' + money(ship.cost) + ')')
     ];
-    if (m === 'encuentro') {
-      lines.push('*Punto:* ' + radio('punto'));
-    } else if (m === 'correos') {
+    if (m === 'correos') {
       var g = geoValue('correos');
       lines.push('*Provincia:* ' + g.prov);
       lines.push('*Cantón:* ' + g.cant);

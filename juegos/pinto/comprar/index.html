@@ -28,7 +28,7 @@
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script src="../menu.js?v=1" defer></script>
   <script src="ubicaciones.js?v=1" defer></script>
-  <script src="comprar.js?v=3" defer></script>
+  <script src="comprar.js?v=4" defer></script>
 </head>
 <body class="pinto">
 
@@ -106,14 +106,6 @@
 
             <div class="pc-options" role="radiogroup" aria-labelledby="pc-s2" aria-describedby="pc-ship-err">
               <label class="pc-option">
-                <input type="radio" name="entrega" value="encuentro">
-                <span class="pc-option__body">
-                  <strong>Puntos de encuentro</strong>
-                  <span>Sin costo adicional, sujeto a coordinación de entrega</span>
-                </span>
-                <span class="pc-option__price">Gratis</span>
-              </label>
-              <label class="pc-option">
                 <input type="radio" name="entrega" value="correos">
                 <span class="pc-option__body">
                   <strong>Correos de Costa Rica</strong>
@@ -132,17 +124,6 @@
             </div>
 
             <!-- Details per delivery method (shown by comprar.js) -->
-            <div class="pc-detail" data-for="encuentro" hidden>
-              <p class="pc-detail__title" id="pc-meet-label">¿En cuál punto de encuentro?</p>
-              <div class="pc-chips" role="radiogroup" aria-labelledby="pc-meet-label">
-                <label class="pc-chip"><input type="radio" name="punto" value="Multiplaza Escazú"><span>Multiplaza Escazú</span></label>
-                <label class="pc-chip"><input type="radio" name="punto" value="Terrazas Lindora"><span>Terrazas Lindora</span></label>
-                <label class="pc-chip"><input type="radio" name="punto" value="Mall Oxígeno"><span>Mall Oxígeno</span></label>
-              </div>
-              <p class="pc-error" data-err="punto" hidden>Elige un punto de encuentro.</p>
-              <p class="pc-note">Coordinamos contigo el día y la hora por WhatsApp.</p>
-            </div>
-
             <div class="pc-detail" data-for="correos" hidden>
               <div class="pc-grid">
                 <div class="pc-field">
