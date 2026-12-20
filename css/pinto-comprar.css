@@ -173,7 +173,7 @@ select.pc-input:disabled { opacity: 0.45; }
 
 /* --- Delivery options (radio cards) --- */
 .pc-options { display: grid; gap: 0.7rem; }
-@media (min-width: 40rem) { .pc-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* One option per row: three cards side by side were too cramped */
 
 .pc-option {
   position: relative;

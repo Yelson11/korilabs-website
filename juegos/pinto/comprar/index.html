@@ -24,11 +24,11 @@
 
   <link rel="stylesheet" href="../../../css/styles.css?v=2">
   <link rel="stylesheet" href="../../../css/pinto.css?v=43">
-  <link rel="stylesheet" href="../../../css/pinto-comprar.css?v=2">
+  <link rel="stylesheet" href="../../../css/pinto-comprar.css?v=3">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script src="../menu.js?v=1" defer></script>
   <script src="ubicaciones.js?v=1" defer></script>
-  <script src="comprar.js?v=2" defer></script>
+  <script src="comprar.js?v=3" defer></script>
 </head>
 <body class="pinto">
 
@@ -114,14 +114,6 @@
                 <span class="pc-option__price">Gratis</span>
               </label>
               <label class="pc-option">
-                <input type="radio" name="entrega" value="kori">
-                <span class="pc-option__body">
-                  <strong>Entregas Kori Labs</strong>
-                  <span>Únicamente domingos en Grecia, Heredia, Santa Ana o Escazú</span>
-                </span>
-                <span class="pc-option__price">₡1.000</span>
-              </label>
-              <label class="pc-option">
                 <input type="radio" name="entrega" value="correos">
                 <span class="pc-option__body">
                   <strong>Correos de Costa Rica</strong>
@@ -149,25 +141,6 @@
               </div>
               <p class="pc-error" data-err="punto" hidden>Elige un punto de encuentro.</p>
               <p class="pc-note">Coordinamos contigo el día y la hora por WhatsApp.</p>
-            </div>
-
-            <div class="pc-detail" data-for="kori" hidden>
-              <p class="pc-detail__title" id="pc-zone-label">¿Dónde te lo entregamos?</p>
-              <div class="pc-chips" role="radiogroup" aria-labelledby="pc-zone-label">
-                <label class="pc-chip"><input type="radio" name="zona" value="Grecia"><span>Grecia</span></label>
-                <label class="pc-chip"><input type="radio" name="zona" value="Heredia"><span>Heredia</span></label>
-                <label class="pc-chip"><input type="radio" name="zona" value="Santa Ana"><span>Santa Ana</span></label>
-                <label class="pc-chip"><input type="radio" name="zona" value="Escazú"><span>Escazú</span></label>
-              </div>
-              <p class="pc-error" data-err="zona" hidden>Elige el lugar de entrega.</p>
-
-              <p class="pc-detail__title" id="pc-time-label">Horario preferido (domingo)</p>
-              <div class="pc-chips" role="radiogroup" aria-labelledby="pc-time-label">
-                <label class="pc-chip"><input type="radio" name="horario" value="Mañana"><span>Mañana</span></label>
-                <label class="pc-chip"><input type="radio" name="horario" value="Tarde-noche"><span>Tarde-noche</span></label>
-              </div>
-              <p class="pc-error" data-err="horario" hidden>Elige un horario.</p>
-              <p class="pc-note">Las entregas son únicamente los domingos.</p>
             </div>
 
             <div class="pc-detail" data-for="correos" hidden>
