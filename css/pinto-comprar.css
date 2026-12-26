@@ -286,3 +286,7 @@ select.pc-input:disabled { opacity: 0.45; }
 @media (prefers-reduced-motion: reduce) {
   .pc-option, .pc-chip span { transition: none; }
 }
+
+/* Unit price under the title, so nobody has to scroll to the summary to find it */
+.pc-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; margin: 0.9rem 0 0; color: var(--cream-dim); }
+.pc-price strong { color: var(--cream); font: italic 800 clamp(1.7rem, 1.4rem + 1.2vw, 2.2rem)/1 var(--display); }

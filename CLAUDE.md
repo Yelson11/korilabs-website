@@ -220,7 +220,7 @@ No server: the form builds a WhatsApp message and opens `wa.me/50670206822`. Int
 Card 2 "Método de entrega" (radio cards; `SHIPPING` in `comprar.js`, one charge per order): Correos de Costa Rica (₡2.000, chained province → canton → district selects from `ubicaciones.js`, postal code auto-filled
 as province(1)+canton(2)+district(2) and editable, exact address), Uber Flash ("Sin costo fijo", province + canton). "Entregas Kori Labs" (Sunday home delivery) and "Puntos de encuentro" (free meeting points) were removed on 19 Dec 2026 at the owner's request. Card 3 "Tu pedido":
 sticky summary + "Hacer pedido por WhatsApp" (validates, then shows the step-4 "¡Ya casi!" panel with a fallback WhatsApp link).
-Price lives in `PRICE` (₡6.000). One-line inputs and selects share a fixed 3rem height so paired fields line up in Safari too.
+Price lives in `PRICE` (₡6.000) and is also shown under the title (`.pc-price`, plain HTML): change both together. One-line inputs and selects share a fixed 3rem height so paired fields line up in Safari too.
 
 ### PINTO instructions — `juegos/pinto/instrucciones/index.html` (CSS: `styles.css` + `pinto.css`)
 Target of the QR printed in the rules leaflet, so it's the first page a player sees after buying the game: it opens as a
