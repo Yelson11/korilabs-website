@@ -86,7 +86,7 @@
 
 /* PINTO has its own header: PINTO logo on the left (instead of the Kori Labs wordmark), then
    Inicio / Cómo jugar / Cartas / Modos, a "Kori Labs" pill back to the studio site and Instagram.
-   Under 56rem the nav collapses behind a hamburger (menu.js); without JS it just wraps. */
+   Under 62rem the nav collapses behind a hamburger (menu.js); without JS it just wraps. */
 .p-header { position: relative; }
 .p-brand { display: block; flex: none; border-radius: 0.4rem; }
 .p-brand img { display: block; width: clamp(6.25rem, 24vw, 8.5rem); height: auto; }
@@ -109,6 +109,22 @@
 .p-kori__cat { width: 1.35rem; height: 1.35rem; flex: none; }
 .p-kori:hover { background: var(--cream); border-color: var(--cream); color: var(--asphalt); }
 .p-kori:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+
+/* "Comprar": always visible in the header, next to the hamburger on phones (not on the purchase page itself) */
+.p-nav-buy {
+  flex: none;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font: 700 0.95rem/1 var(--display);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+.p-nav-buy:hover { background: #f05a4f; }
+.p-nav-buy:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
+.p-header .p-nav { margin-left: auto; }
 
 .p-menu-btn {
   display: grid;
@@ -141,11 +157,12 @@
 .p-footer-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .p-footer-link:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 2px; }
 
-@media (min-width: 56.01rem) {
+@media (min-width: 62.01rem) {
   .p-menu-btn { display: none !important; }
 }
-@media (max-width: 56rem) {
-  .p-header--js .p-menu-btn:not([hidden]) { display: grid; }
+@media (max-width: 62rem) {
+  .p-header--js .p-menu-btn:not([hidden]) { display: grid; order: 2; }
+  .p-header--js .p-nav-buy { order: 1; margin-left: auto; }
   .p-header--js .p-nav {
     display: none;
     position: absolute;
