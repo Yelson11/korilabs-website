@@ -77,7 +77,7 @@ comments just to translate them — only translate what you are already touching
 ├── juegos/
 │   ├── index.html           Meta-refresh redirect → /#juegos (home section). Replace with a listing when there are more games
 │   └── pinto/
-│       ├── index.html       PINTO page: hero with 3D box, "Cómo se juega", rhythm cards, special cards, CTA
+│       ├── index.html       PINTO page: hero with 3D box, "Acerca de PINTO", rhythm cards, special cards, CTA
 │       ├── comprar/         Purchase page (see "PINTO purchase page" below): index.html, comprar.js (form + WhatsApp message),
 │       │                    ubicaciones.js (window.CR_UBICACIONES: provinces > cantons > districts in official code order)
 │       ├── menu.js          Hamburger menu for the PINTO header (loaded on all six PINTO pages)
@@ -197,14 +197,15 @@ comments just to translate them — only translate what you are already touching
 
 ### PINTO — `juegos/pinto/index.html` (`<html class="no-js">` → `js`, CSS: `styles.css` + `pinto.css`)
 Fonts: **Poppins** (display/headings) + **Saira** for body text on every PINTO page (`--font` is overridden in `.pinto`); Istok Web only for the small spaced labels (`.p-eyebrow`, `.p-soon`, `--label-font`). Every PINTO page has its **own header, not Kori Labs'**: PINTO logo on the left (`.home-link.p-brand` → `/juegos/pinto/`), nav (`.p-nav`) Inicio (→ `/juegos/pinto/`) / Instrucciones (→ instrucciones/) / Temporada (→ modos/temporada/) — each opens its own page, no same-page anchors (owner's choice) — then `.p-nav__extra` = a "Kori Labs" pill with the cat (`.p-kori`, → home page) + Instagram; `aria-current="page"` on the current one. Under 56rem the nav collapses behind a hamburger (`.p-menu-btn`, dropdown panel; `menu.js` adds `.p-header--js`, toggles `.is-open`, closes on link tap / Esc / outside tap; without JS the button stays hidden and the nav wraps); PINTO favicon set in `img/favicon/` (dark tile with the logo's "P" + red swoosh); Kori Labs appears only as the header pill and in the footer ("© 2026 · PINTO es un juego de Kori Labs", bold cream link to the home page, no underline until hover — the red underline looked like a spell-check mark). Goal: PINTO should feel like its own site. The hero also has a gold "Jugar Modo Temporada" button (`.p-season-cta`, → `modos/temporada/`) between the facts and the seal — HIDDEN (`hidden` attribute) during the preorder because nobody owns the game yet; the owner will bring it back, so keep the markup. Section ids: `#cartas` (Cartas de ritmo), `#modos` (Modos de juego). Sections: `p-hero` (title + `#box-stage`/`#box3d` 3D box),
-"Cómo se juega", "Cartas de ritmo" (ritmo-1…8), "Cartas especiales" (banderas, rebufo, vuelta rápida),
+"Acerca de PINTO", "Cartas de ritmo" (ritmo-1…8), "Cartas especiales" (banderas, rebufo, vuelta rápida),
 `p-cta` "Asegura tu lugar en la parrilla" ("Comprar" → `comprar/` + Instagram buttons). Script: `box3d.js` (deferred).
 **On sale (18 Dec 2026, the preorder is over):** the preorder bar, the `#preventa` section and the box price sticker were removed. A pulsing red
 pill `.p-presale` "¡Ya disponible!" (→ `comprar/`) sits above the eyebrow, and under the facts `.p-buy` has one big "Comprar" button
 (`.p-button--buy` → `comprar/`). No prices in the hero (owner's choice): they live on the purchase page. Payment details (SINPE) are sent
 privately by WhatsApp and never published on the site.
-After the hero: "Acerca de PINTO" (short text), "Cómo jugar" (`.p-how`: a Ritmo-card style speedometer SVG whose needle and
-colored arc move through the 5 step titles in a 10 s CSS loop, plus a cream "Ver instrucciones" button), "Cartas de ritmo", "Cartas especiales" (image + name only,
+After the hero: one section "Acerca de PINTO" (`.p-how`, Dec 2026: merged the old "Acerca de PINTO" and "Cómo jugar"; owner's choice):
+what the game is + what a turn feels like, no setup steps (those live on instrucciones/), a looping Ritmo-card speedometer SVG and a cream
+"Ver instrucciones" button. Naming standard: "Acerca de [juego]" = what it is, "Instrucciones" = how to play. Then "Cartas de ritmo", "Cartas especiales" (image + name only,
 `.p-specials--compact`), then a "Modos de juego" section
 (Modo Carrera Única / Modo Temporada, icons `img/icono-bandera-cuadros.svg` / `img/icono-trofeo.svg`) sits before the CTA.
 The Modo Temporada card (here and in instrucciones/) is `.p-mode--featured`: gold border + inline "★ Recomendado" badge

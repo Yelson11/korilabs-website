@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&amp;family=Poppins:ital,wght@0,500;0,600;1,700;1,800&amp;family=Saira:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;display=swap">
 
   <link rel="stylesheet" href="../../css/styles.css?v=2">
-  <link rel="stylesheet" href="../../css/pinto.css?v=43">
+  <link rel="stylesheet" href="../../css/pinto.css?v=44">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script src="menu.js?v=1" defer></script>
 </head>
@@ -125,15 +125,8 @@
       </section>
 
 
-      <!-- About -->
-      <section class="p-section p-about" aria-labelledby="acerca-title">
-        <h2 class="p-h2" id="acerca-title">Acerca de PINTO</h2>
-        <p class="p-about__text">PINTO es un juego de cartas inspirado en las <strong>carreras de automovilismo</strong>, donde cada jugador compite por cruzar la meta antes que los demás.</p>
-        <p class="p-about__text">Tu objetivo es deshacerte de todas tus cartas lo antes posible y <strong class="p-red">no ser el último en llegar.</strong></p>
-      </section>
-
-      <!-- How to play: a Ritmo-card speedometer moves through the five steps; the detail lives on instrucciones/ -->
-      <section class="p-section p-how" aria-labelledby="como-title">
+      <!-- About: what the game is + what a turn feels like, next to the Ritmo-card speedometer; rules live on instrucciones/ -->
+      <section class="p-section p-how" aria-labelledby="acerca-title">
         <div class="p-how__gauge" aria-hidden="true">
           <svg viewBox="0 0 400 330" focusable="false">
             <path d="M70.1 275 A150 150 0 1 1 329.9 275" fill="none" stroke="#3a3c42" stroke-width="22"/>
@@ -145,14 +138,11 @@
           </svg>
         </div>
         <div class="p-how__body">
-          <h2 class="p-h2" id="como-title">Cómo jugar</h2>
-          <ol class="p-how__steps">
-            <li><span class="p-how__n">1</span><h3>Prepara el mazo</h3></li>
-            <li><span class="p-how__n">2</span><h3>Reparte las cartas</h3></li>
-            <li><span class="p-how__n">3</span><h3>Da inicio a la carrera</h3></li>
-            <li><span class="p-how__n">4</span><h3>Deshazte de tus cartas</h3></li>
-            <li><span class="p-how__n">5</span><h3>Cruza la meta</h3></li>
-          </ol>
+          <h2 class="p-h2" id="acerca-title">Acerca de PINTO</h2>
+          <div class="p-how__text">
+            <p class="p-about__text">PINTO es un juego de cartas inspirado en las <strong>carreras de automovilismo</strong>. Tu objetivo es deshacerte de todas tus cartas y <strong class="p-red">no ser el último en cruzar la meta.</strong></p>
+            <p class="p-about__text">En tu turno debes jugar una carta de ritmo igual o mayor al de la pila. Si no puedes, te comes toda la pila. Usa las cartas especiales para cambiar la carrera.</p>
+          </div>
           <a class="p-button p-button--cream" href="instrucciones/">Ver instrucciones <span aria-hidden="true">→</span></a>
         </div>
       </section>
