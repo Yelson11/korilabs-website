@@ -64,7 +64,7 @@
       <!-- View 1: product. View 2 (#pedido) is the checkout form below; comprar.js switches between them -->
       <section class="pc-product" id="pc-product" aria-labelledby="pc-title">
         <div class="pc-gallery">
-          <!-- One slide at a time; comprar.js switches them with the thumbnails. Real photos: add a slide + a thumbnail -->
+          <!-- One slide at a time; comprar.js switches them with the thumbnails. The three scenes in img/producto/ are renders: replace the files (same names, 1200×1050) with real photos and remove the note -->
           <div class="pc-gallery__main">
             <div class="pc-slide" id="pc-slide-caja">
           <div class="box-stage" id="box-stage" role="img" aria-label="Caja del juego PINTO en 3D, girando. Puedes arrastrarla para verla por todos lados.">
@@ -80,30 +80,17 @@
           </div>
               <p class="box-hint" aria-hidden="true">Arrastra para girar</p>
             </div>
-            <ul class="pc-slide pc-slide--ritmo" id="pc-slide-ritmo" aria-label="Cartas de ritmo" hidden>
-              <li><img src="../img/cartas/ritmo-1.webp?v=7" width="660" height="922" alt="Carta de ritmo 1"></li>
-              <li><img src="../img/cartas/ritmo-2.webp?v=7" width="660" height="922" alt="Carta de ritmo 2"></li>
-              <li><img src="../img/cartas/ritmo-3.webp?v=7" width="660" height="922" alt="Carta de ritmo 3"></li>
-              <li><img src="../img/cartas/ritmo-4.webp?v=7" width="660" height="922" alt="Carta de ritmo 4"></li>
-              <li><img src="../img/cartas/ritmo-5.webp?v=7" width="660" height="922" alt="Carta de ritmo 5"></li>
-              <li><img src="../img/cartas/ritmo-6.webp?v=7" width="660" height="922" alt="Carta de ritmo 6"></li>
-              <li><img src="../img/cartas/ritmo-7.webp?v=7" width="660" height="922" alt="Carta de ritmo 7"></li>
-              <li><img src="../img/cartas/ritmo-8.webp?v=7" width="660" height="922" alt="Carta de ritmo 8"></li>
-            </ul>
-            <ul class="pc-slide pc-slide--especiales" id="pc-slide-especiales" aria-label="Cartas especiales" hidden>
-              <li><img src="../img/cartas/bandera-a-cuadros.webp?v=7" width="660" height="922" alt="Bandera a Cuadros"></li>
-              <li><img src="../img/cartas/bandera-roja.webp?v=7" width="660" height="922" alt="Bandera Roja"></li>
-              <li><img src="../img/cartas/bandera-amarilla.webp?v=7" width="660" height="922" alt="Bandera Amarilla"></li>
-              <li><img src="../img/cartas/bandera-azul.webp?v=7" width="660" height="922" alt="Bandera Azul"></li>
-              <li><img src="../img/cartas/vuelta-rapida.webp?v=7" width="660" height="922" alt="Vuelta Rápida"></li>
-              <li><img src="../img/cartas/rebufo.webp?v=7" width="660" height="922" alt="Turbo"></li>
-            </ul>
+            <img class="pc-slide pc-slide--photo" id="pc-slide-contenido" src="../img/producto/contenido.webp?v=1" width="1200" height="1050" alt="Caja de PINTO junto al mazo y tres cartas sobre una mesa" hidden>
+            <img class="pc-slide pc-slide--photo" id="pc-slide-cartas" src="../img/producto/cartas.webp?v=1" width="1200" height="1050" alt="Cinco cartas de PINTO en abanico" hidden>
+            <img class="pc-slide pc-slide--photo" id="pc-slide-partida" src="../img/producto/partida.webp?v=1" width="1200" height="1050" alt="Mesa con una partida de PINTO en curso" hidden>
           </div>
           <div class="pc-gallery__thumbs" role="group" aria-label="Galería de PINTO">
             <button type="button" data-slide="pc-slide-caja" aria-pressed="true"><img src="../../../assets/pinto-caja.webp" alt=""><span>La caja</span></button>
-            <button type="button" data-slide="pc-slide-ritmo" aria-pressed="false"><img src="../img/cartas/ritmo-8.webp?v=7" alt=""><span>Cartas de ritmo</span></button>
-            <button type="button" data-slide="pc-slide-especiales" aria-pressed="false"><img src="../img/cartas/bandera-a-cuadros.webp?v=7" alt=""><span>Cartas especiales</span></button>
+            <button type="button" data-slide="pc-slide-contenido" aria-pressed="false"><img src="../img/producto/contenido.webp?v=1" alt=""><span>Qué trae</span></button>
+            <button type="button" data-slide="pc-slide-cartas" aria-pressed="false"><img src="../img/producto/cartas.webp?v=1" alt=""><span>Las cartas</span></button>
+            <button type="button" data-slide="pc-slide-partida" aria-pressed="false"><img src="../img/producto/partida.webp?v=1" alt=""><span>En la mesa</span></button>
           </div>
+          <p class="pc-gallery__note">Imágenes ilustrativas</p>
         </div>
         <div class="pc-product__info">
           <h1 class="p-h2" id="pc-title">PINTO</h1>
