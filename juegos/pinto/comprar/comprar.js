@@ -154,13 +154,14 @@
   window.addEventListener('popstate', showView);
   showView();
 
-  /* ---- Product photos ---- */
-  var thumbs = document.querySelectorAll('[data-photo]');
+  /* ---- Product gallery: each thumbnail shows its slide ---- */
+  var thumbs = document.querySelectorAll('[data-slide]');
   thumbs.forEach(function (b) {
     b.addEventListener('click', function () {
-      $('pc-photo').src = b.getAttribute('data-photo');
-      $('pc-photo').alt = b.getAttribute('data-alt');
-      thumbs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      thumbs.forEach(function (x) {
+        $(x.getAttribute('data-slide')).hidden = x !== b;
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
     });
   });
 

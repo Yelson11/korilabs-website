@@ -28,6 +28,7 @@
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script src="../menu.js?v=1" defer></script>
   <script src="ubicaciones.js?v=1" defer></script>
+  <script src="../box3d.js?v=2" defer></script>
   <script src="comprar.js?v=5" defer></script>
 </head>
 <body class="pinto">
@@ -63,12 +64,45 @@
       <!-- View 1: product. View 2 (#pedido) is the checkout form below; comprar.js switches between them -->
       <section class="pc-product" id="pc-product" aria-labelledby="pc-title">
         <div class="pc-gallery">
-          <div class="pc-gallery__main"><img id="pc-photo" src="../../../assets/pinto-caja.webp" alt="Caja del juego PINTO"></div>
-          <div class="pc-gallery__thumbs" role="group" aria-label="Fotos del producto">
-            <button type="button" data-photo="../../../assets/pinto-caja.webp" data-alt="Caja del juego PINTO" aria-label="Ver la caja" aria-pressed="true"><img src="../../../assets/pinto-caja.webp" alt=""></button>
-            <button type="button" data-photo="../img/caja-reverso.webp?v=4" data-alt="Parte de atrás de la caja de PINTO" aria-label="Ver la parte de atrás de la caja" aria-pressed="false"><img src="../img/caja-reverso.webp?v=4" alt=""></button>
-            <button type="button" data-photo="../img/cartas/ritmo-8.webp?v=7" data-alt="Carta de ritmo 8" aria-label="Ver una carta de ritmo" aria-pressed="false"><img src="../img/cartas/ritmo-8.webp?v=7" alt=""></button>
-            <button type="button" data-photo="../img/cartas/bandera-a-cuadros.webp?v=7" data-alt="Carta especial Bandera a Cuadros" aria-label="Ver una carta especial" aria-pressed="false"><img src="../img/cartas/bandera-a-cuadros.webp?v=7" alt=""></button>
+          <!-- One slide at a time; comprar.js switches them with the thumbnails. Real photos: add a slide + a thumbnail -->
+          <div class="pc-gallery__main">
+            <div class="pc-slide" id="pc-slide-caja">
+          <div class="box-stage" id="box-stage" role="img" aria-label="Caja del juego PINTO en 3D, girando. Puedes arrastrarla para verla por todos lados.">
+            <div class="box3d" id="box3d">
+              <div class="box3d__face box3d__face--front"><img src="../img/caja-frente.webp?v=3" alt="" draggable="false"></div>
+              <div class="box3d__face box3d__face--back"><img src="../img/caja-reverso.webp?v=4" alt="" draggable="false"></div>
+              <div class="box3d__face box3d__face--right"><img src="../img/caja-lado-der.webp?v=3" alt="" draggable="false"></div>
+              <div class="box3d__face box3d__face--left"><img src="../img/caja-lado-izq.webp?v=3" alt="" draggable="false"></div>
+              <div class="box3d__face box3d__face--top"><img src="../img/caja-arriba.webp?v=3" alt="" draggable="false"></div>
+              <div class="box3d__face box3d__face--bottom"><img src="../img/caja-abajo.webp?v=3" alt="" draggable="false"></div>
+            </div>
+            <div class="box-shadow" aria-hidden="true"></div>
+          </div>
+              <p class="box-hint" aria-hidden="true">Arrastra para girar</p>
+            </div>
+            <ul class="pc-slide pc-slide--ritmo" id="pc-slide-ritmo" aria-label="Cartas de ritmo" hidden>
+              <li><img src="../img/cartas/ritmo-1.webp?v=7" width="660" height="922" alt="Carta de ritmo 1"></li>
+              <li><img src="../img/cartas/ritmo-2.webp?v=7" width="660" height="922" alt="Carta de ritmo 2"></li>
+              <li><img src="../img/cartas/ritmo-3.webp?v=7" width="660" height="922" alt="Carta de ritmo 3"></li>
+              <li><img src="../img/cartas/ritmo-4.webp?v=7" width="660" height="922" alt="Carta de ritmo 4"></li>
+              <li><img src="../img/cartas/ritmo-5.webp?v=7" width="660" height="922" alt="Carta de ritmo 5"></li>
+              <li><img src="../img/cartas/ritmo-6.webp?v=7" width="660" height="922" alt="Carta de ritmo 6"></li>
+              <li><img src="../img/cartas/ritmo-7.webp?v=7" width="660" height="922" alt="Carta de ritmo 7"></li>
+              <li><img src="../img/cartas/ritmo-8.webp?v=7" width="660" height="922" alt="Carta de ritmo 8"></li>
+            </ul>
+            <ul class="pc-slide pc-slide--especiales" id="pc-slide-especiales" aria-label="Cartas especiales" hidden>
+              <li><img src="../img/cartas/bandera-a-cuadros.webp?v=7" width="660" height="922" alt="Bandera a Cuadros"></li>
+              <li><img src="../img/cartas/bandera-roja.webp?v=7" width="660" height="922" alt="Bandera Roja"></li>
+              <li><img src="../img/cartas/bandera-amarilla.webp?v=7" width="660" height="922" alt="Bandera Amarilla"></li>
+              <li><img src="../img/cartas/bandera-azul.webp?v=7" width="660" height="922" alt="Bandera Azul"></li>
+              <li><img src="../img/cartas/vuelta-rapida.webp?v=7" width="660" height="922" alt="Vuelta Rápida"></li>
+              <li><img src="../img/cartas/rebufo.webp?v=7" width="660" height="922" alt="Turbo"></li>
+            </ul>
+          </div>
+          <div class="pc-gallery__thumbs" role="group" aria-label="Galería de PINTO">
+            <button type="button" data-slide="pc-slide-caja" aria-pressed="true"><img src="../../../assets/pinto-caja.webp" alt=""><span>La caja</span></button>
+            <button type="button" data-slide="pc-slide-ritmo" aria-pressed="false"><img src="../img/cartas/ritmo-8.webp?v=7" alt=""><span>Cartas de ritmo</span></button>
+            <button type="button" data-slide="pc-slide-especiales" aria-pressed="false"><img src="../img/cartas/bandera-a-cuadros.webp?v=7" alt=""><span>Cartas especiales</span></button>
           </div>
         </div>
         <div class="pc-product__info">

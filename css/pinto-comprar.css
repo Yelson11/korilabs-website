@@ -10,29 +10,44 @@
 .pc-product[hidden], .pc-checkout[hidden] { display: none; }
 .pc-gallery { display: grid; gap: 0.8rem; min-width: 0; }
 .pc-gallery__main {
+  /* 3D box size. --bh/--bd must be repeated here: pinto.css already resolved them with its own --bw */
+  --bw: clamp(7.5rem, 33vw, 14rem);
+  --bh: calc(var(--bw) * 1.3945);
+  --bd: calc(var(--bw) * 0.3219);
   display: grid;
   place-items: center;
-  height: clamp(18rem, 78vw, 31rem);
-  padding: 1.5rem;
+  height: clamp(18.5rem, 84vw, 31rem);
+  padding: 1rem;
   border: 1px solid var(--line);
   border-radius: 1.25rem;
   background: var(--asphalt-2);
+  overflow: hidden;
 }
-.pc-gallery__main img { max-width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.pc-gallery__thumbs { display: flex; gap: 0.6rem; }
+.pc-slide { display: grid; justify-items: center; align-content: center; margin: 0; padding: 0; list-style: none; }
+.pc-slide[hidden] { display: none; }
+.pc-slide .box-hint { margin: 0; }
+.pc-slide--ritmo, .pc-slide--especiales { width: 100%; gap: clamp(0.5rem, 2vw, 0.9rem); }
+.pc-slide--ritmo { max-width: 32rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pc-slide--especiales { max-width: 25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pc-slide li img { display: block; width: 100%; height: auto; border-radius: 6%/4.3%; }
+.pc-gallery__thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
 .pc-gallery__thumbs button {
-  flex: 0 1 4.25rem;
-  min-width: 0;
-  height: 4.25rem;
-  padding: 0.4rem;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 0.7rem 0.4rem;
   border: 1.5px solid var(--line);
   border-radius: 0.8rem;
   background: var(--asphalt-2);
+  color: var(--cream-dim);
+  font: 600 0.82rem/1.2 var(--font);
   cursor: pointer;
 }
-.pc-gallery__thumbs button[aria-pressed="true"] { border-color: var(--cream); }
+.pc-gallery__thumbs button:hover { color: var(--cream); }
+.pc-gallery__thumbs button[aria-pressed="true"] { border-color: var(--cream); color: var(--cream); }
 .pc-gallery__thumbs button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-.pc-gallery__thumbs img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pc-gallery__thumbs img { display: block; width: auto; height: 3.4rem; }
 .pc-product__type { margin: 0.7rem 0 0; color: var(--cream-dim); }
 .pc-price { margin: 1.1rem 0 0; font: 700 clamp(1.7rem, 1.5rem + 0.8vw, 2.1rem)/1 var(--display); }
 .pc-product__text { margin: 1.1rem 0 1.5rem; line-height: 1.55; }
