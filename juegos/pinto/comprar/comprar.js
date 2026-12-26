@@ -22,6 +22,8 @@
   var qtyInput = $('pc-qty');
   var nameInput = $('pc-name');
   var done = $('pc-done');
+  var product = $('pc-product');
+  var checkout = $('pc-checkout');
 
   function money(n) {
     return '₡' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -107,7 +109,7 @@
   }
 
   /* ---- Quantity stepper ---- */
-  form.querySelectorAll('[data-step]').forEach(function (b) {
+  document.querySelectorAll('[data-step]').forEach(function (b) {
     b.addEventListener('click', function () {
       qtyInput.value = Math.max(1, Math.min(MAX_QTY, qty() + Number(b.getAttribute('data-step'))));
       update();
@@ -131,13 +133,44 @@
     }
   });
 
+  /* ---- Views: product → checkout (#pedido). Uses the hash so the browser's back button works ---- */
+  function showView() {
+    var on = location.hash === '#pedido';
+    done.hidden = true;
+    product.hidden = on;
+    checkout.hidden = !on;
+  }
+  function go(hash) {
+    history.pushState(null, '', hash || location.pathname + location.search);
+    showView();
+    window.scrollTo(0, 0);
+    if (hash) $('pc-checkout-title').focus({ preventScroll: true });
+    else $('pc-buy').focus({ preventScroll: true });
+  }
+  $('pc-buy').addEventListener('click', function (e) { e.preventDefault(); qtyInput.value = qty(); update(); go('#pedido'); });
+  ['pc-back', 'pc-edit-qty'].forEach(function (id) {
+    $(id).addEventListener('click', function (e) { e.preventDefault(); go(''); });
+  });
+  window.addEventListener('popstate', showView);
+  showView();
+
+  /* ---- Product photos ---- */
+  var thumbs = document.querySelectorAll('[data-photo]');
+  thumbs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      $('pc-photo').src = b.getAttribute('data-photo');
+      $('pc-photo').alt = b.getAttribute('data-alt');
+      thumbs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+
   /* ---- Summary ---- */
   function update() {
     var n = qty(), sub = n * PRICE, m = method(), ship = m ? SHIPPING[m] : null;
-    $('pc-sum-qty').textContent = 'PINTO × ' + n;
+    $('pc-sum-qty').textContent = 'Cantidad: ' + n;
     $('pc-sum-sub').textContent = money(sub);
     $('pc-sum-how').textContent = ship ? '· ' + ship.name : '';
-    $('pc-sum-ship').textContent = !ship ? '—' : ship.cost === null ? 'Sin costo fijo' : ship.cost === 0 ? 'Gratis' : money(ship.cost);
+    $('pc-sum-ship').textContent = !ship ? 'Elige la entrega' : ship.cost === null ? 'Según tarifa' : ship.cost === 0 ? 'Gratis' : money(ship.cost);
     $('pc-sum-total').textContent = money(sub + (ship && ship.cost ? ship.cost : 0)) + (ship && ship.cost === null ? ' + envío' : '');
     $('pc-sum-note').hidden = !(ship && ship.cost === null);
   }
@@ -211,15 +244,14 @@
     var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message());
     $('pc-done-wa').href = url;
     window.open(url, '_blank', 'noopener');
-    form.hidden = true;
+    checkout.hidden = true;
     done.hidden = false;
     done.focus();
     done.scrollIntoView({ block: 'start' });
   });
 
   $('pc-done-edit').addEventListener('click', function () {
-    done.hidden = true;
-    form.hidden = false;
+    showView();
     nameInput.focus();
   });
 

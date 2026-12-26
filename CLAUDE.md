@@ -215,12 +215,15 @@ Game facts (players, 5–15 min, 10+, card names, rules wording) must stay consi
 card, this page, `instrucciones/` and `reglamento.pdf` v1.3.
 
 ### PINTO purchase page — `juegos/pinto/comprar/` (CSS: `styles.css` + `pinto.css` + `pinto-comprar.css`)
-No server: the form builds a WhatsApp message and opens `wa.me/50670206822`. Intro "Completa tu pedido en 4 sencillos pasos" (box image +
-4 steps: datos → entrega → pedido por WhatsApp → comprobante de pago). Card 1 "Tus datos": name + quantity stepper (1–20) on one row.
-Card 2 "Método de entrega" (radio cards; `SHIPPING` in `comprar.js`, one charge per order): Correos de Costa Rica (₡2.000, chained province → canton → district selects from `ubicaciones.js`, postal code auto-filled
-as province(1)+canton(2)+district(2) and editable, exact address), Uber Flash ("Sin costo fijo", province + canton). "Entregas Kori Labs" (Sunday home delivery) and "Puntos de encuentro" (free meeting points) were removed on 19 Dec 2026 at the owner's request. Card 3 "Tu pedido":
-sticky summary + "Hacer pedido por WhatsApp" (validates, then shows the step-4 "¡Ya casi!" panel with a fallback WhatsApp link).
-Price lives in `PRICE` (₡6.000) and is also shown under the title (`.pc-price`, plain HTML): change both together. One-line inputs and selects share a fixed 3rem height so paired fields line up in Safari too.
+No server and no cart: the checkout builds a WhatsApp message and opens `wa.me/50670206822`. Standard store flow (Dec 2026, owner's request;
+no numbered steps, no "+ envío" next to the price), two views in one page switched by `comprar.js` (hash, so the back button works):
+1. **Product** `#pc-product`: photo gallery (`[data-photo]` thumbnails), name, price (`.pc-price`), quantity stepper (1–20), "Comprar", facts.
+2. **Checkout** `#pc-checkout` (`#pedido`): "Tus datos" (name), "Entrega" (radio cards; `SHIPPING` in `comprar.js`, one charge per order): Correos de
+Costa Rica (₡2.000, chained province → canton → district selects from `ubicaciones.js`, postal code auto-filled as province(1)+canton(2)+district(2)
+and editable, exact address) or Uber Flash (cost by Uber's rate, province + canton); "Pago" (SINPE Móvil only, details sent by WhatsApp, never published);
+sticky "Resumen" + "Hacer pedido por WhatsApp" (validates, then shows the "¡Ya casi!" panel with a fallback WhatsApp link).
+"Entregas Kori Labs" and "Puntos de encuentro" were removed on 19 Dec 2026 at the owner's request.
+Price lives in `PRICE` (₡6.000) and also in the HTML of `.pc-price`: change both together. One-line inputs and selects share a fixed 3rem height so paired fields line up in Safari too.
 
 ### PINTO instructions — `juegos/pinto/instrucciones/index.html` (CSS: `styles.css` + `pinto.css`)
 Target of the QR printed in the rules leaflet, so it's the first page a player sees after buying the game: it opens as a

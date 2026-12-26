@@ -5,53 +5,61 @@
 
 .pc { padding-bottom: clamp(3rem, 8vw, 5rem); }
 
-/* --- Intro: box + 4 steps --- */
-.pc-intro {
+/* --- Product view: photos left, name + price + quantity + buy right --- */
+.pc-product { display: grid; gap: 2rem; align-items: center; padding-block: clamp(1.5rem, 5vw, 3.5rem) 2rem; }
+.pc-product[hidden], .pc-checkout[hidden] { display: none; }
+.pc-gallery { display: grid; gap: 0.8rem; min-width: 0; }
+.pc-gallery__main {
   display: grid;
-  gap: 1.5rem;
-  align-items: center;
-  padding-block: clamp(2rem, 6vw, 3.5rem) 2rem;
-}
-.pc-intro__box {
-  width: clamp(7rem, 30vw, 11rem);
-  height: auto;
-  justify-self: center;
-  transform: rotate(-6deg);
-  filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.5));
-}
-.pc-intro .p-eyebrow { margin: 0 0 0.6rem; color: var(--red); }
-.pc-intro .p-h2 { font-size: clamp(1.7rem, 1.1rem + 2.6vw, 2.6rem); }
-
-.pc-steps {
-  display: grid;
-  gap: 0.6rem;
-  margin: 1.4rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.pc-steps li {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  font-weight: 600;
-}
-.pc-steps__num,
-.pc-card__num {
-  flex: none;
-  display: inline-grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: var(--red);
-  color: #fff;
-  font: italic 900 1rem/1 var(--display);
+  height: clamp(18rem, 78vw, 31rem);
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--asphalt-2);
+}
+.pc-gallery__main img { max-width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.pc-gallery__thumbs { display: flex; gap: 0.6rem; }
+.pc-gallery__thumbs button {
+  flex: 0 1 4.25rem;
+  min-width: 0;
+  height: 4.25rem;
+  padding: 0.4rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--asphalt-2);
+  cursor: pointer;
+}
+.pc-gallery__thumbs button[aria-pressed="true"] { border-color: var(--cream); }
+.pc-gallery__thumbs button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.pc-gallery__thumbs img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pc-product__type { margin: 0.7rem 0 0; color: var(--cream-dim); }
+.pc-price { margin: 1.1rem 0 0; font: 700 clamp(1.7rem, 1.5rem + 0.8vw, 2.1rem)/1 var(--display); }
+.pc-product__text { margin: 1.1rem 0 1.5rem; line-height: 1.55; }
+.pc-product .pc-stepper { justify-self: start; }
+.pc-buy { display: flex; justify-content: center; width: 100%; margin: 1.3rem 0 0; }
+.pc-facts { display: grid; gap: 0.7rem; margin: 1.6rem 0 0; padding: 1.3rem 0 0; border-top: 1px solid var(--line); list-style: none; color: var(--cream-dim); }
+.pc-facts strong { color: var(--cream); }
+@media (min-width: 52rem) {
+  .pc-product { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
 }
 
-@media (min-width: 48rem) {
-  .pc-intro { grid-template-columns: auto 1fr; gap: 2.5rem; }
-  .pc-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+/* --- Checkout view --- */
+.pc-checkout { padding-top: 1.5rem; }
+.pc-back { color: var(--cream-dim); text-decoration: none; }
+.pc-back:hover { color: var(--cream); text-decoration: underline; }
+.pc-checkout__title { margin: 0.9rem 0 1.5rem; font-size: clamp(1.7rem, 1.1rem + 2.6vw, 2.6rem); }
+.pc-checkout__title:focus { outline: none; }
+.pc-pay { margin: 0; color: var(--cream-dim); }
+.pc-pay strong { display: block; color: var(--cream); font-family: var(--display); }
+.pc-item { display: flex; align-items: center; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.pc-item__img { flex: none; display: grid; place-items: center; width: 4.5rem; height: 5rem; border-radius: 0.8rem; background: var(--asphalt-2); }
+.pc-item__img img { width: auto; height: 4.2rem; }
+.pc-item__name { display: grid; gap: 0.15rem; margin: 0; }
+.pc-item__name strong { font-family: var(--display); }
+.pc-item__name span { color: var(--cream-dim); font-size: 0.93rem; }
+.pc-item__name a { color: var(--cream); font-size: 0.88rem; }
+.pc-back:focus-visible, .pc-item__name a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 2px; }
 
 /* --- Form layout --- */
 .pc-form { display: grid; gap: 1.25rem; align-items: start; }
@@ -130,10 +138,6 @@ select.pc-input:disabled { opacity: 0.45; }
 .pc-error { margin: 0.1rem 0 0; color: #ff8a80; font-size: 0.92rem; font-weight: 600; }
 .pc-error--block { margin: 0 0 0.8rem; }
 .pc-note { margin: 0.9rem 0 0; color: var(--cream-dim); font-size: 0.93rem; }
-
-/* --- Name + quantity: one row from 36rem up --- */
-.pc-row { display: grid; gap: 0 1.2rem; align-items: start; }
-@media (min-width: 36rem) { .pc-row { grid-template-columns: minmax(0, 26rem) auto; justify-content: start; } }
 
 /* --- Quantity --- */
 .pc-stepper {
@@ -259,7 +263,7 @@ select.pc-input:disabled { opacity: 0.45; }
 .pc-fine { margin: 0.9rem 0 0; color: var(--cream-dim); font-size: 0.88rem; text-align: center; }
 .pc-fine strong { color: var(--cream); }
 
-/* --- Done (step 4) --- */
+/* --- Done --- */
 .pc-done {
   max-width: 38rem;
   margin: 1rem auto 0;
@@ -271,7 +275,6 @@ select.pc-input:disabled { opacity: 0.45; }
 }
 .pc-done[hidden] { display: none; }
 .pc-done:focus { outline: none; }
-.pc-done__num { width: 2.8rem; height: 2.8rem; font-size: 1.3rem; margin-bottom: 0.8rem; }
 .pc-done p { margin: 1rem 0 0; font-size: 1.08rem; }
 .pc-done__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 1.4rem; }
 .pc-done__btns .p-button { margin: 0; border: 0; cursor: pointer; font-size: 1rem; }
@@ -286,7 +289,3 @@ select.pc-input:disabled { opacity: 0.45; }
 @media (prefers-reduced-motion: reduce) {
   .pc-option, .pc-chip span { transition: none; }
 }
-
-/* Unit price under the title, so nobody has to scroll to the summary to find it */
-.pc-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; margin: 0.9rem 0 0; color: var(--cream-dim); }
-.pc-price strong { color: var(--cream); font: italic 800 clamp(1.7rem, 1.4rem + 1.2vw, 2.2rem)/1 var(--display); }
