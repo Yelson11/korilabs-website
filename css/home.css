@@ -1,201 +1,225 @@
 /* ==========================================================================
-   Kori Labs · portada (index.html)
-   Se carga después de styles.css. Mantiene la identidad: verde bosque, crema,
-   durazno y el gato dormilón; suma el patrón de rombos de la marca y una
-   tarjeta de PINTO que lleva su propio "mundo" oscuro de carreras.
+   Kori Labs · home page (index.html), also used by envios/, privacidad/ and taller/
+   Loaded after styles.css. Dec 2026 redesign with the brand transition kit:
+   green + cream do almost everything, terracotta is the accent, Poppins everywhere,
+   section corners and the tilted "card" (11% radius, -17.15deg) come from the new logo.
    ========================================================================== */
 
 .home {
-  --forest-deep: #183f2c;
-  --forest-line: #22533a;
-  --kori: #399e5a;
-  --teal: #51a3a3;
+  /* Brand kit */
+  --verde: #0f3f2e;
+  --verde-medio: #1f4f37;   /* games + workshop, and the background of the inner pages */
+  --mesa: #399e5a;          /* the table Kori sleeps on */
+  --crema: #f7f3ea;
+  --terracota: #d1603d;     /* accent only, never small text */
+  --roble: #4a2f1b;         /* tiny details, only on cream */
+  --verde-suave: #507163;   /* secondary text on cream */
+  --crema-suave: #c0cbbf;   /* secondary text on green */
+
+  /* styles.css tokens, remapped */
+  --forest: var(--verde);
+  --cream: var(--crema);
+  --cream-dim: var(--crema-suave);
+  --peach: var(--crema);
+  --line: rgb(247 243 234 / 0.18);
+  --font: Poppins, Arial, sans-serif;
+
+  --forest-deep: var(--verde);
   --asphalt: #16171b;
   --asphalt-2: #1e1f24;
   --pinto-red: #e5463b;
-  /* aire del separador de rombos: el mismo arriba (fin del hero) y abajo (inicio de Nuestros juegos) */
-  --sep: clamp(2.5rem, 6vw, 3.5rem);
+  --rule: var(--crema);     /* short line under the titles */
+  --bar: 4.7rem;            /* header height (sticky): anchors stop below it */
+  --radius: 2.75rem;        /* rounded top of each section */
+  --side: max(var(--gutter), calc((100% - 72rem) / 2));
 
-  /* rombos de la marca, muy sutiles; un halo cálido detrás del gato */
-  background-color: var(--forest);
-  background-image:
-    radial-gradient(ellipse 55% 45% at 78% 30%, rgb(254 228 193 / 0.07), transparent 70%),
-    conic-gradient(from 45deg, var(--forest-line) 25%, transparent 0 50%, var(--forest-line) 0 75%, transparent 0);
-  background-size: auto, 4.5rem 4.5rem;
+  background: var(--verde-medio);
 }
 
-/* --- Cabecera ----------------------------------------------------------- */
+/* Sections with a cream background: same tokens, flipped */
+.h-hero,
+.h-values,
+.site-header--light {
+  --cream: var(--verde);
+  --cream-dim: var(--verde-suave);
+  --peach: var(--verde);
+  --line: rgb(15 63 46 / 0.16);
+  --rule: var(--terracota);
+}
 
-/* The bar stays on screen while scrolling, so every section is one tap away.
-   The shadow stretches its background to the full window width (no horizontal overflow). */
+.home .page { width: 100%; }
+
+/* --- Header -------------------------------------------------------------- */
+
+/* Always on screen. js/header.js adds .is-top while the page is at the top, so the bar
+   lets the background show through there and turns solid when the content goes under it. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  padding-block: 1.1rem 1rem;
-  background: var(--forest);
-  box-shadow: 0 0 0 100vmax var(--forest);
-  clip-path: inset(0 -100vmax);
+  height: var(--bar);
+  padding: 0 var(--side);
+  background: var(--verde-medio);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-html { scroll-padding-top: 4.7rem; }   /* anchors stop below the bar */
+.site-header--light { background: var(--crema); }
+.site-header.is-top { background: transparent; border-color: transparent; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
 
-.home-mark {
-  display: block;
-  color: var(--cream);
-  border-radius: 4px;
-}
+.site-header .wordmark { color: var(--cream); }
+.site-nav__link { font-weight: 500; letter-spacing: 0.14em; }
 
+.home-mark { display: block; color: var(--cream); border-radius: 4px; }
 .home-mark:focus-visible,
-.site-nav__icon:focus-visible {
-  outline: 3px solid var(--peach);
-  outline-offset: 5px;
-}
+.site-nav__icon:focus-visible { outline: 3px solid var(--peach); outline-offset: 5px; }
 
 .site-nav__icon {
   display: grid;
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1.5px solid rgb(247 243 234 / 0.4);
+  border: 1.5px solid color-mix(in srgb, var(--cream) 40%, transparent);
   border-radius: 50%;
   color: var(--cream);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
-
 .site-nav__icon svg { width: 1.15rem; height: 1.15rem; }
+.site-nav__icon:hover { background: var(--cream); color: var(--crema); }
+.home .site-header:not(.site-header--light) .site-nav__icon:hover { color: var(--verde); }
 
-.site-nav__icon:hover {
-  background: var(--cream);
-  border-color: var(--cream);
-  color: var(--forest);
+/* Phones: the nav drops under the wordmark and spreads out; Instagram stays in Contacto and the footer */
+@media (max-width: 30rem) {
+  .home { --bar: 5.25rem; --radius: 2rem; }
+  html { scroll-padding-top: 5.25rem; }
+  .site-header { flex-wrap: wrap; align-content: center; gap: 0.4rem 1rem; }
+  .site-nav { width: 100%; justify-content: space-between; gap: 0.5rem; }
+  .site-nav__link { font-size: 0.74rem; letter-spacing: 0.05em; }
+  .site-nav__icon { display: none; }
+}
+@media (max-width: 22.4rem) {
+  .site-nav__link { font-size: 0.68rem; letter-spacing: 0.02em; }
 }
 
-/* --- Textos comunes ----------------------------------------------------- */
+/* --- Shared text and buttons --------------------------------------------- */
 
 .h-eyebrow {
   margin: 0 0 0.75rem;
-  color: var(--peach);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.26em;
+  color: var(--cream-dim);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
+/* Section titles match the menu; the short line is part of the title */
 .h-h2 {
   margin: 0;
-  font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem);
-  font-weight: 700;
+  font-size: clamp(2.1rem, 1.4rem + 2.9vw, 3.5rem);
+  font-weight: 800;
   line-height: 1.05;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-.accent-inline { color: var(--peach); }
-
-/* --- Portada ------------------------------------------------------------ */
-
-.h-hero {
-  display: grid;
-  justify-items: center;
-  gap: clamp(1.75rem, 5vw, 3rem);
-  padding-block: clamp(2rem, 6vw, 4.5rem) var(--sep);
-  text-align: center;
-}
-
-.h-hero__copy { max-width: 34rem; }
-
-.h-hero__title {
-  margin: 0;
-  font-size: clamp(2.5rem, 1.3rem + 5.4vw, 4.75rem);
-  font-weight: 700;
-  line-height: 1.02;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-
-.h-hero__lead {
-  margin: 1.25rem auto 0;
-  max-width: 30rem;
-  color: var(--cream-dim);
-  font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
-  text-wrap: pretty;
+.h-h2::after {
+  content: "";
+  display: block;
+  width: 5.25rem;
+  height: 0.625rem;
+  margin-top: 1.15rem;
+  border-radius: 999px;
+  background: var(--rule);
 }
 
-.h-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 2rem;
+.h-lead {
+  margin: 1.4rem 0 0;
+  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.25;
 }
+
+.h-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.6rem; }
 
 .h-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
   min-height: 3.1rem;
-  padding: 0.75rem 1.4rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
   border-radius: 999px;
   font-size: 1rem;
   font-weight: 700;
   text-decoration: none;
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
-
 .h-btn svg { width: 1.2rem; height: 1.2rem; }
+/* Poppins has no arrows: use the system ones, a bit larger */
+.h-btn span[aria-hidden], .h-game__link span, .h-contact__arrow, .pp-back span { font-family: Arial, system-ui, sans-serif; font-size: 1.15em; line-height: 1; }
+.h-btn:hover { transform: translateY(-2px); }
+.h-btn:focus-visible { outline: 3px solid var(--terracota); outline-offset: 4px; }
+.h-btn--primary, .h-btn--small { background: var(--crema); color: var(--verde); }
+.h-btn--primary:hover, .h-btn--small:hover { background: #fff; }
+.h-btn--small { min-height: 2.6rem; padding: 0.5rem 1.2rem; font-size: 0.95rem; }
+.h-btn--ghost { border-color: color-mix(in srgb, var(--cream) 45%, transparent); color: var(--cream); }
+.h-btn--ghost:hover { border-color: var(--cream); }
+.h-hero .h-btn--primary { background: var(--verde); color: var(--crema); }
+.h-hero .h-btn--primary:hover { background: var(--verde-medio); }
 
-.h-btn--primary {
-  background: var(--peach);
-  color: var(--forest);
+/* --- Hero: Kori asleep on the table, the whole hero is her window ---------- */
+
+.h-hero {
+  --table: 3.6rem;
+  position: relative;
+  margin-top: calc(-1 * var(--bar));   /* the background starts behind the header */
+  padding: calc(var(--bar) + 1.6rem) var(--gutter) 0;
+  overflow: hidden;
+  background: var(--crema) url("../assets/camino-portada.svg?v=1") center / cover;
+  color: var(--verde);
+  text-align: center;
 }
+.h-hero::after { content: ""; position: absolute; inset: auto 0 0; height: var(--table); background: var(--mesa); }
+.h-hero .h-eyebrow { color: var(--roble); }
 
-.h-btn--primary:hover { background: var(--cream); transform: translateY(-2px); }
-
-.h-btn--ghost {
-  border: 2px solid rgb(247 243 234 / 0.45);
-  color: var(--cream);
-}
-
-.h-btn--ghost:hover { border-color: var(--cream); background: rgb(247 243 234 / 0.08); transform: translateY(-2px); }
-
-.h-btn:focus-visible { outline: 3px solid var(--peach); outline-offset: 4px; }
-
-.h-hero__art {
+.h-hero__title {
   margin: 0;
-  width: min(100%, 16rem);
+  font-size: clamp(2.35rem, 6.4vw, 4.9rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.h-hero__title span { display: block; }
+.h-hero__lead { max-width: 44rem; margin: 1.1rem auto 0; color: var(--cream-dim); font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem); text-wrap: pretty; }
+
+.h-hero__art { width: min(100%, 58rem); margin: 1.4rem auto 0; padding-bottom: var(--table); line-height: 0; }
+.h-hero__art .scene { overflow: visible; }
+
+@media (max-width: 30rem) {
+  .h-hero { --table: 2.1rem; }
+  .h-hero__art { width: 150%; margin-inline: -25%; }
 }
 
-/* Separador de rombos (como en los posts de la marca) */
-.h-diamonds {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  padding-block: 0.5rem;
-}
+/* --- Sections ------------------------------------------------------------ */
 
-.h-diamonds i {
-  width: 0.65rem;
-  height: 0.65rem;
-  transform: rotate(45deg);
-  background: var(--cream);
-}
-
-.h-diamonds i:nth-child(2) { background: var(--kori); width: 0.85rem; height: 0.85rem; }
-.h-diamonds i:nth-child(3) { background: var(--peach); }
-
-/* --- Secciones ---------------------------------------------------------- */
-
-.h-section {
-  padding-block: clamp(3rem, 8vw, 5.5rem);
-}
-
-/* "Nuestros juegos": menos aire arriba (rombos) y abajo (antes de la suscripción) */
-.h-games {
-  padding-block: var(--sep) clamp(1.5rem, 4vw, 2.5rem);
-}
-
+.h-section { position: relative; padding: clamp(3.2rem, 7vw, 5.5rem) var(--side); color: var(--cream); }
 .h-section__head { margin-bottom: 2rem; }
-.h-section__head--center { text-align: center; margin-bottom: 1.5rem; }
+
+.h-games { padding-bottom: 1.5rem; background: var(--verde-medio) url("../assets/camino-juegos.svg?v=1") center / cover; }
+.h-lab { padding-top: 3rem; padding-bottom: clamp(6rem, 10vw, 8rem); background: var(--verde-medio) url("../assets/camino-taller.svg?v=1") center / cover; }
+
+/* From here on, each section slides over the previous one with rounded corners */
+.h-about, .h-values, .h-contact { margin-top: calc(-1 * var(--radius)); border-radius: var(--radius) var(--radius) 0 0; }
+.h-about, .h-values { padding-bottom: clamp(6rem, 10vw, 8.5rem); }
+.h-about, .h-contact { overflow: hidden; background: var(--verde); }
+
+/* The kit's tilted card, behind Kori's photo and the contact list */
+.h-about::before, .h-contact::before {
+  content: "";
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 11%;
+  background: var(--terracota);
+  transform: rotate(-17.15deg);
+}
 
 /* --- Tarjeta de PINTO --------------------------------------------------- */
 
@@ -381,349 +405,152 @@ html { scroll-padding-top: 4.7rem; }   /* anchors stop below the bar */
 .h-game__rainbow i:nth-child(7) { background: #9b4fd8; }
 .h-game__rainbow i:nth-child(8) { background: #e23b86; }
 
-/* Próximo juego */
-.h-next {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin: 1rem 0 0;
-  padding: 1rem 1.25rem;
-  border: 1.5px dashed rgb(247 243 234 / 0.28);
-  border-radius: 1rem;
-  color: var(--cream-dim);
-}
+/* --- Taller: what is coming ------------------------------------------------ */
 
-.h-next > span:last-child { min-width: 0; text-wrap: pretty; }
+.h-lab__lead { margin: 1.2rem 0 0; color: var(--cream-dim); font-size: 1.15rem; }
 
-.h-next__dot {
-  flex: none;
-  width: 0.6rem;
-  height: 0.6rem;
-  transform: rotate(45deg);
-  background: var(--peach);
-}
-
-.h-next a {
-  color: var(--cream);
-  font-weight: 700;
-  text-decoration-color: var(--peach);
-  text-underline-offset: 0.2em;
-}
-
-/* --- Suscripción -------------------------------------------------------- */
-
-html { scroll-behavior: smooth; }
-/* --- En el taller (games in development, horizontal carousel) ---------- */
-
-.h-lab { padding-top: clamp(2.5rem, 6vw, 4rem); }
-
-.h-lab__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-}
-
-.h-lab__lead {
-  max-width: 34rem;
-  margin: 1rem 0 0;
-  color: var(--cream-dim);
-  font-size: 1.05rem;
-  text-wrap: pretty;
-}
-
-.h-lab__nav { display: flex; gap: 0.5rem; }
-.h-lab__nav[hidden] { display: none; }
-
-.h-lab__btn {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1.5px solid rgb(247 243 234 / 0.4);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--cream);
-  font: inherit;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
-}
-.h-lab__btn:hover:not(:disabled) { background: var(--cream); color: var(--forest); }
-.h-lab__btn:disabled { opacity: 0.35; cursor: default; }
-.h-lab__btn:focus-visible { outline: 3px solid var(--peach); outline-offset: 3px; }
-
-.h-lab__track {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 0;
-  scrollbar-width: none;
-  border-radius: 1.25rem;
-}
-.h-lab__track::-webkit-scrollbar { display: none; }
-.h-lab__track:focus-visible { outline: 3px solid var(--peach); outline-offset: 4px; }
-
-.h-lab__list {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(78%, 17rem);
-  gap: 1rem;
-  margin: 0;
-  padding: 0.5rem 0 0.25rem;
-  list-style: none;
-}
+/* To add a game, copy an item: the grid wraps by itself */
+.h-lab__list { display: grid; gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 40rem) { .h-lab__list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 56rem) { .h-lab__list { grid-template-columns: repeat(3, 1fr); } }
 
 .h-lab__item {
-  display: grid;
-  grid-template-rows: auto 1fr;
   overflow: hidden;
-  border: 1px solid rgb(247 243 234 / 0.12);
-  border-radius: 1.25rem;
+  border: 1px solid rgb(247 243 234 / 0.1);
+  border-radius: 1.5rem;
   background: var(--asphalt);
+  box-shadow: 0 1rem 2rem rgb(10 30 20 / 0.3);
   color: #f5f0e8;
-  scroll-snap-align: start;
 }
+.h-lab__link { display: block; height: 100%; border-radius: inherit; color: inherit; text-decoration: none; }
+.h-lab__link:focus-visible { outline: 3px solid var(--crema); outline-offset: -5px; }
 
-.h-lab__art {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  max-width: 100%;
-  padding: 1.5rem;
-  background:
-    radial-gradient(ellipse 70% 60% at 50% 45%, rgb(254 228 193 / 0.1), transparent 70%),
-    #1b1c20;
-}
-.h-lab__art img { width: 88%; height: auto; }
+.h-lab__art { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; }
+.h-lab__art img { width: 76%; height: auto; }
+.h-lab__art--sf { background: #fff url("../juegos/sentido-figurado/img/fondo.svg") 0 0 / 420px 420px; }
+.h-lab__art--sf img { width: 56%; margin-top: 1.6rem; }
+.h-lab__art--wilds { background: radial-gradient(ellipse 70% 60% at 50% 45%, rgb(254 228 193 / 0.1), transparent 70%), #1b1c20; }
 
-/* Locked: a "character to unlock" silhouette */
-.h-lab__item--locked .h-lab__art {
-  background:
-    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.025) 0 10px, transparent 10px 20px),
-    #0d0e10;
-}
-
-.h-lab__lock {
+/* Same sticker as the Sentido Figurado page */
+.h-lab__sticker {
   position: absolute;
-  right: 0.9rem;
-  top: 0.9rem;
-  width: 1.4rem;
-  height: 1.4rem;
-  color: rgb(247 243 234 / 0.45);
+  left: 0.95rem;
+  top: 1.05rem;
+  padding: 0.42rem 0.95rem;
+  border: 3px solid #1e2433;
+  border-radius: 0.65rem;
+  background: #e0483f;
+  color: #fff;
+  font: 800 1.02rem/1.1 Outfit, var(--font);
+  transform: rotate(-4deg);
 }
 
-.h-lab__type {
-  margin: 0;
-  color: var(--cream-dim);
-  font-size: 0.9rem;
-}
-
-.h-lab__info {
-  display: grid;
-  align-content: start;
-  gap: 0.3rem;
-  padding: 1rem 1.15rem 1.2rem;
-  border-top: 1px solid rgb(247 243 234 / 0.08);
-}
-
-.h-lab__code {
-  margin: 0;
-  color: var(--peach);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-}
-
+.h-lab__info { display: grid; justify-items: start; gap: 0.3rem; padding: 1rem 1.15rem 1.2rem; border-top: 1px solid rgb(247 243 234 / 0.08); }
 .h-lab__name { margin: 0; font-size: 1.2rem; line-height: 1.2; }
-/* Status tag ("En desarrollo") under the game type, in the normal flow so it never covers the art */
+.h-lab__type { margin: 0; color: var(--crema-suave); font-size: 0.92rem; }
 .h-lab__status {
-  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin: 0.35rem 0 0;
-  padding: 0.28rem 0.7rem 0.28rem 0.5rem;
-  border: 1px solid rgb(254 228 193 / 0.35);
+  margin: 0.45rem 0 0;
+  padding: 0.3rem 0.75rem 0.3rem 0.55rem;
+  border: 1px solid rgb(247 243 234 / 0.5);
   border-radius: 999px;
-  background: rgb(254 228 193 / 0.08);
-  color: var(--peach);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
 }
 .h-lab__status svg { flex: none; width: 0.95rem; height: 0.95rem; animation: h-gear 6s linear infinite; }
 @keyframes h-gear { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .h-lab__status svg { animation: none; } }
-.h-lab__item--locked .h-lab__name { color: rgb(245 240 232 / 0.55); }
 
-.h-lab__stage {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0.35rem 0 0;
-  color: var(--cream-dim);
-  font-size: 0.88rem;
-}
+.h-lab__item--locked .h-lab__art { background: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.03) 0 10px, transparent 10px 20px), #0d0e10; }
+.h-lab__item--locked .h-lab__name { color: rgb(245 240 232 / 0.6); }
+.h-lab__lock { position: absolute; right: 0.9rem; top: 0.9rem; width: 1.4rem; height: 1.4rem; color: rgb(247 243 234 / 0.45); }
 
-.h-lab__dots { display: inline-flex; gap: 0.3rem; }
-.h-lab__dots i {
-  width: 0.55rem;
-  height: 0.55rem;
-  transform: rotate(45deg);
-  border: 1.5px solid rgb(254 228 193 / 0.5);
-}
-.h-lab__dots i.is-done { border-color: var(--peach); background: var(--peach); }
-
-.h-lab__note {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1rem;
-  margin: 1.75rem 0 0;
-  color: var(--cream-dim);
-}
-
-.h-btn--small {
-  min-height: 2.6rem;
-  padding: 0.5rem 1.1rem;
-  background: var(--cream);
-  color: var(--forest);
-  font-size: 0.95rem;
-}
-.h-btn--small:hover { background: var(--peach); transform: translateY(-2px); }
-
-@media (min-width: 56rem) {
-  /* Three across; with more games the row scrolls and the arrows appear */
-  .h-lab__list { grid-auto-columns: calc((100% - 2rem) / 3); }
-}
+.h-lab__note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 1.75rem 0 0; color: var(--cream-dim); }
 
 @media (hover: hover) and (pointer: fine) {
   .h-lab__item { transition: transform 0.3s ease, border-color 0.3s ease; }
-  .h-lab__item:hover { transform: translateY(-4px); border-color: rgb(254 228 193 / 0.4); }
+  .h-lab__item:has(.h-lab__link):hover { transform: translateY(-4px); border-color: rgb(247 243 234 / 0.4); }
 }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* --- Nosotros ------------------------------------------------------------- */
 
-/* --- Contacto (replaced the newsletter, Nov 2026) --------------------- */
+.h-about { display: grid; gap: 2rem; align-items: center; }
+.h-about__copy { position: relative; }
+.h-about__text { max-width: 32rem; margin: 0.7rem 0 0; color: var(--cream-dim); font-size: clamp(1.05rem, 1rem + 0.35vw, 1.2rem); text-wrap: pretty; }
+.h-about::before { right: -3.75rem; bottom: 5.6rem; width: 19rem; }
 
-.h-contact { padding-top: 0; scroll-margin-top: 1.5rem; }
-
-.h-contact__card {
-  display: grid;
-  gap: 1.75rem;
-  padding: clamp(1.75rem, 5vw, 3rem) clamp(1.25rem, 5vw, 3rem);
-  border: 1.5px solid rgb(254 228 193 / 0.35);
-  border-radius: 1.5rem;
-  background:
-    radial-gradient(ellipse 60% 80% at 0% 0%, rgb(254 228 193 / 0.1), transparent 70%),
-    var(--forest-deep);
-  box-shadow: 0 1.5rem 3rem rgb(10 30 20 / 0.35);
-}
-
-.h-contact__lead {
-  max-width: 28rem;
+/* Kori polaroid: white frame, tape on top, handwritten caption (Caveat) */
+.h-about__kori {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 20rem);
   margin: 1rem 0 0;
-  color: var(--cream-dim);
-  font-size: clamp(1.02rem, 1rem + 0.3vw, 1.15rem);
-  text-wrap: pretty;
+  padding: 0.9rem 0.9rem 0;
+  border-radius: 0.75rem;
+  background: #fffdf8;
+  box-shadow: 0 1.6rem 3rem rgb(10 30 20 / 0.45);
+  transform: rotate(3deg);
+}
+.h-about__kori::before { content: ""; position: absolute; top: -0.9rem; left: 50%; width: 6.5rem; height: 1.8rem; background: rgb(182 193 181 / 0.88); transform: translateX(-50%) rotate(-4deg); }
+.h-about__kori img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; }
+.h-about__kori figcaption { padding: 0.8rem 0.2rem 1.1rem; color: var(--verde); text-align: center; font: 700 1.9rem/1.1 "Caveat", "Segoe Print", cursive; }
+.h-about__kori figcaption span { display: block; margin-top: 0.2rem; color: #3c5a4a; font-size: 1.25rem; font-weight: 400; }
+
+@media (min-width: 52rem) {
+  .h-about { grid-template-columns: 1.2fr 1fr; gap: 3rem; }
+  .h-about::before { right: max(-2.5rem, calc((100% - 78rem) / 2)); top: 50%; bottom: auto; width: clamp(24rem, 39vw, 31rem); transform: translateY(-54%) rotate(-17.15deg); }
 }
 
-.h-contact__cta { margin-top: 0.6rem; color: var(--peach); font-weight: 700; }
+/* --- Creemos en: three stops on the board path ------------------------------ */
 
-.h-contact__list { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; align-content: center; }
+.h-values { overflow: hidden; background: var(--crema); text-align: center; }
+.h-values .h-h2::after { margin-inline: auto; }
+.h-values .h-section__head { margin-bottom: 3.2rem; }
+.h-values__stops { position: relative; }
+.h-values__road { display: none; position: absolute; left: 0; top: -3.6rem; width: 100%; overflow: visible; }
+.h-values__list { position: relative; display: grid; gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
+.h-values__list li { display: grid; align-content: start; justify-items: center; gap: 0.5rem; }
+.h-values__icon { display: grid; place-items: center; width: 8rem; height: 8rem; margin-bottom: 1.3rem; border-radius: 50%; background: var(--terracota); box-shadow: 0 0 0 10px var(--crema); }
+.h-values__icon img { width: 5.1rem; height: 5.1rem; }
+.h-values h3 { margin: 0; font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.4rem); font-weight: 700; line-height: 1.05; }
+.h-values__list p { max-width: 18rem; margin: 0; color: var(--cream-dim); }
+@media (min-width: 40rem) { .h-values__list { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+@media (min-width: 52rem) { .h-values__road { display: block; } }
 
+/* --- Contacto -------------------------------------------------------------- */
+
+.h-contact { display: grid; gap: 2rem; padding-bottom: 4rem; }
+.h-contact::before { right: -3.75rem; bottom: 3.75rem; width: 17.5rem; }
+.h-contact__copy { position: relative; }
+.h-contact__text { max-width: 28rem; margin: 0.7rem 0 0; color: var(--cream-dim); font-size: clamp(1.02rem, 1rem + 0.3vw, 1.15rem); text-wrap: pretty; }
+.h-contact__cta { color: var(--cream); font-weight: 700; }
+
+.h-contact__list { position: relative; display: grid; align-content: center; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
 .h-contact__item {
   display: flex;
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.1rem;
-  border: 1px solid rgb(247 243 234 / 0.14);
-  border-radius: 1rem;
-  background: rgb(247 243 234 / 0.06);
-  color: var(--cream);
+  border-radius: 1.25rem;
+  background: #fffdf8;
+  color: var(--verde);
   text-decoration: none;
-  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.2s ease;
 }
-.h-contact__item:hover { transform: translateY(-2px); border-color: var(--peach); background: rgb(247 243 234 / 0.1); }
-.h-contact__item:focus-visible { outline: 3px solid var(--peach); outline-offset: 3px; }
-
-.h-contact__icon { display: grid; flex: none; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: var(--peach); color: var(--forest-deep); }
+.h-contact__item:hover { transform: translateY(-2px); }
+.h-contact__item:focus-visible { outline: 3px solid var(--crema); outline-offset: 3px; }
+.h-contact__icon { display: grid; flex: none; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: var(--verde); color: var(--crema); }
 .h-contact__icon svg { width: 1.4rem; height: 1.4rem; }
 .h-contact__txt { display: grid; gap: 0.15rem; flex: 1; min-width: 0; }
 .h-contact__txt b { font-size: 1.05rem; }
-.h-contact__txt span { overflow-wrap: anywhere; color: var(--cream-dim); font-size: 0.92rem; line-height: 1.35; }
-.h-contact__arrow { flex: none; color: var(--peach); font-weight: 700; }
+.h-contact__txt span { overflow-wrap: anywhere; color: var(--verde-suave); font-size: 0.92rem; line-height: 1.35; }
+.h-contact__arrow { flex: none; font-weight: 700; }
 
 @media (min-width: 52rem) {
-  .h-contact__card { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 2.5rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .h-contact__item, .h-contact__item:hover { transition: none; transform: none; }
-}
-
-@media (max-width: 30rem) {
-  .site-nav { gap: 0.8rem; }
-  .site-nav__link { font-size: 0.74rem; letter-spacing: 0.08em; }
-  /* Three links + the Instagram icon don't fit on phones: Instagram stays in Contacto and the footer */
-  .site-nav__icon { display: none; }
-}
-
-/* Very narrow phones (≤ 358 px): tighter nav so the three links fit */
-@media (max-width: 22.4rem) {
-  .site-nav { gap: 0.55rem; }
-  .site-nav__link { font-size: 0.68rem; letter-spacing: 0.04em; }
-}
-
-/* --- Valores ------------------------------------------------------------ */
-
-.h-values { border-top: 1px solid var(--line); }
-
-.h-values__list {
-  display: grid;
-  gap: 2rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  text-align: center;
-}
-
-.h-values__list li {
-  display: grid;
-  align-content: start;
-  justify-items: center;
-  gap: 0.5rem;
-}
-
-.h-values__icon {
-  display: grid;
-  place-items: center;
-  width: 5rem;
-  height: 5rem;
-  margin-bottom: 0.5rem;
-  border-radius: 50%;
-  background: var(--cream);
-  color: var(--forest);
-}
-
-.h-values__icon svg { width: 2.6rem; height: 2.6rem; }
-
-.h-values h3 {
-  margin: 0;
-  font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.4rem);
-  font-weight: 700;
-  line-height: 1.05;
-}
-
-.h-values__list p {
-  max-width: 18rem;
-  margin: 0;
-  color: var(--cream-dim);
+  .h-contact { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 2.5rem; }
+  .h-contact::before { top: 6rem; bottom: auto; width: clamp(18rem, 34vw, 27.5rem); }
 }
 
 /* --- Pie ---------------------------------------------------------------- */
@@ -767,62 +594,25 @@ html { scroll-behavior: smooth; }
 
 .h-footer__link:focus-visible { outline: 3px solid var(--peach); outline-offset: 3px; border-radius: 2px; }
 
-/* --- Tablet ------------------------------------------------------------- */
-
-@media (min-width: 40rem) {
-  .h-values__list { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-}
-
-/* --- Escritorio --------------------------------------------------------- */
+.home .site-footer { padding: 1.6rem var(--side); background: var(--verde); }
 
 @media (min-width: 56rem) {
-  .h-hero {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    justify-items: stretch;
-    align-items: center;
-    column-gap: clamp(2rem, 6vw, 5rem);
-    text-align: left;
-  }
-
-  .h-hero__lead { margin-inline: 0; }
-  .h-actions { justify-content: flex-start; }
-
-  .h-hero__art {
-    justify-self: center;
-    width: min(100%, 25rem);
-  }
-
-  .h-game {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    align-items: center;
-    gap: clamp(2rem, 5vw, 4rem);
-  }
-
+  .h-game { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); }
   .h-game__art { width: min(100%, 14rem); }
 }
 
+/* --- "In development" page (taller/last-of-the-wilds/) ---------------------- */
 
+.home--soon { background: var(--verde-medio) url("../assets/camino-portada-clara.svg?v=1") center / cover; }
+.h-soon-page { flex: 1; display: grid; justify-items: center; align-content: center; padding: 3rem var(--gutter) 5rem; color: var(--cream); text-align: center; }
+.h-soon-page img { width: min(78vw, 27rem); height: auto; }
+.h-soon-page__type { margin: 1.6rem 0 0; padding: 0.35rem 1rem; border: 2px solid currentColor; border-radius: 999px; font-size: 0.9rem; font-weight: 500; }
+.h-soon-page h1 { margin: 1.2rem 0 0; font-size: clamp(1.9rem, 4.4vw, 3.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+.h-soon-page p.h-soon-page__text { margin: 0.9rem 0 2rem; color: var(--cream-dim); font-size: 1.2rem; }
 
-@media (prefers-reduced-motion: reduce) {
-  .h-game:hover, .h-lab__item:hover { transform: none; }
-}
+/* --- PINTO process page (taller/pinto/) ------------------------------------- */
 
-/* --- Taller: PINTO card (links to taller/pinto/) ------------------------- */
-.h-lab__link { display: grid; grid-template-rows: auto 1fr; grid-row: 1 / -1; color: inherit; text-decoration: none; }
-.h-lab__link:focus-visible { outline: 3px solid var(--peach); outline-offset: -3px; border-radius: 1.25rem; }
-.h-lab__art--pinto { position: relative; overflow: hidden; }
-.h-lab__badge { position: absolute; left: .7rem; top: .7rem; padding: .3rem .6rem; border-radius: 99px; background: #e5463b; color: #fff; font: 700 .68rem/1 var(--font); letter-spacing: .12em; text-transform: uppercase; }
-
-
-/* --- PINTO process page (taller/pinto/) --------------------------------- */
-.h-lab__art--pinto {
-  display: grid; place-items: center; background-color: var(--asphalt);
-  background-image: radial-gradient(ellipse 60% 70% at 25% 50%, rgb(229 70 59 / .12), transparent 70%),
-    conic-gradient(from 45deg, var(--asphalt-2) 25%, transparent 0 50%, var(--asphalt-2) 0 75%, transparent 0);
-  background-size: auto, 3.5rem 3.5rem;
-}
-.h-lab__art--pinto img { width: 72%; height: auto; }
-.pp { display: block; padding: 1rem 0 4rem; }
+.pp { display: block; padding: 1rem var(--side) 4rem; }
 .pp-title { margin: 0; line-height: 0; }
 .pp-back { display: inline-flex; gap: .4rem; color: var(--cream-dim, #d9d3c5); font-weight: 700; text-decoration: none; }
 .pp-back:hover { color: #f7f3ea; }
@@ -830,9 +620,9 @@ html { scroll-behavior: smooth; }
 .pp-logo { width: min(22rem, 70vw); height: auto; filter: drop-shadow(0 8px 18px rgb(0 0 0 / .35)); }
 .pp-lead { margin: 0; color: rgb(247 243 234 / .8); font-size: 1.1rem; }
 .pp-steps { list-style: none; margin: 0 auto; padding: 0; max-width: 60rem; position: relative; display: grid; gap: 3.5rem; }
-.pp-steps::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 3px dashed rgb(254 228 193 / .35); }
+.pp-steps::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 3px dashed rgb(247 243 234 / .3); }
 .pp-step { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
-.pp-step::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1rem; height: 1rem; margin: -.5rem 0 0 -.5rem; border-radius: 50%; background: #fee4c1; box-shadow: 0 0 0 5px rgb(254 228 193 / .2); }
+.pp-step::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1rem; height: 1rem; margin: -.5rem 0 0 -.5rem; border-radius: 50%; background: var(--terracota); box-shadow: 0 0 0 5px var(--verde-medio); }
 .pp-step:nth-child(even) .pp-photo { order: 2; }
 .pp-photo { margin: 0; padding: .7rem .7rem 1.6rem; background: #f7f3ea; border-radius: .5rem; box-shadow: 0 16px 36px rgb(0 0 0 / .35); transform: rotate(-2deg); transition: transform .3s ease; }
 .pp-step:nth-child(even) .pp-photo { transform: rotate(2deg); }
@@ -840,7 +630,7 @@ html { scroll-behavior: smooth; }
 .pp-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .3rem; }
 .pp-text h2 { margin: .3rem 0 .4rem; font-size: clamp(1.4rem, 3vw, 2rem); color: #f7f3ea; }
 .pp-text p { margin: 0; color: rgb(247 243 234 / .8); font-size: 1.05rem; }
-.pp-n { font: 700 .8rem/1 var(--font); letter-spacing: .16em; color: #fee4c1; }
+.pp-n { font: 700 .8rem/1 var(--font); letter-spacing: .16em; color: var(--crema-suave); }
 .pp-end { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 4rem; }
 @media (max-width: 47.99rem) {
   .pp-steps::before { left: .5rem; }
@@ -854,216 +644,11 @@ html { scroll-behavior: smooth; }
   .pp-photo { transition: none; }
 }
 
-/* --- Sentido Figurado: its own card in Juegos (not a PINTO copy) + Taller item ---
-   Copy on the left, a small "memory table" on the right: three figure cards that turn
-   face down on hover/focus, the Media question card, a Veredicto card and loose shapes (no box here:
-   the box lives on the game page). Sticker look from the box. */
-.h-sf {
-  --ink: #1e2433;
-  position: relative;
-  display: grid;
-  gap: 1.5rem;
-  margin-top: 1.75rem;
-  padding: clamp(1.5rem, 4vw, 2.75rem);
-  overflow: hidden;
-  border: 3px solid var(--ink);
-  border-radius: 2rem;
-  background: #fff url("../juegos/sentido-figurado/img/fondo.svg") repeat 0 0 / 640px 640px;
-  box-shadow: 7px 8px 0 var(--ink);
-  color: var(--ink);
-  font-family: "Outfit", var(--font);
-  text-decoration: none;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.h-sf:hover { transform: translate(-2px, -3px); box-shadow: 10px 12px 0 var(--ink); }
-.h-sf:focus-visible { outline: 3px solid var(--peach); outline-offset: 6px; }
-
-.h-sf__copy { min-width: 0; position: relative; z-index: 1; }
-.h-sf__soon {
-  display: inline-block;
-  margin: 0;
-  padding: 0.35rem 0.9rem;
-  border: 2.5px solid var(--ink);
-  border-radius: 0.6rem;
-  background: #f03e3e;
-  color: #fff;
-  font-weight: 800;
-  font-size: 0.85rem;
-  transform: rotate(-4deg);
-}
-.h-sf__name { margin: 0.6rem 0 0; line-height: 0; }
-.h-sf__name img { width: min(100%, 21rem); height: auto; margin-left: -0.7rem; }
-.h-sf__kind {
-  display: inline-block;
-  margin: 0;
-  padding: 0.35rem 1rem;
-  border-radius: 999px;
-  background: #ffc21a;
-  font-weight: 800;
-  font-size: 1.05rem;
-  transform: rotate(-2deg);
-}
-.h-sf__text { max-width: 28rem; margin: 1rem 0 0; color: #4a5163; font-size: 1.05rem; line-height: 1.5; }
-
-/* Facts inside the three game shapes, like the box */
-.h-sf__facts { display: flex; gap: 1.1rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
-.h-sf__fact { display: grid; justify-items: center; gap: 0.35rem; font-size: 0.78rem; font-weight: 700; color: #4a5163; text-transform: uppercase; letter-spacing: 0.06em; }
-.h-sf__fact strong {
-  display: grid;
-  place-items: center;
-  width: 3.6rem;
-  height: 3.6rem;
-  color: #fff;
-  font-size: 1.05rem;
-  font-weight: 900;
-  letter-spacing: 0;
-}
-.h-sf__fact--tri strong { background: #0e67af; clip-path: polygon(50% 4%, 100% 96%, 0 96%); padding-top: 1.2rem; font-size: 0.95rem; }
-.h-sf__fact--sq strong { background: #ffc21a; color: var(--ink); border-radius: 0.7rem; width: 3.2rem; height: 3.2rem; margin-block: 0.2rem; }
-.h-sf__fact--ci strong { background: #f03e3e; border-radius: 50%; font-size: 0.95rem; }
-
-.h-sf__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 1.6rem;
-  padding: 0.7rem 1.4rem;
-  border: 3px solid var(--ink);
-  border-radius: 999px;
-  background: #0e67af;
-  box-shadow: 3px 4px 0 var(--ink);
-  color: #fff;
-  font-weight: 800;
-}
-
-/* The memory table: figure cards (face up), question and Veredicto cards, a brain, loose shapes */
-.h-sf__table { position: relative; justify-self: center; width: min(100%, 32rem); aspect-ratio: 1 / 0.95; }
-.h-sf__table img { display: block; height: auto; border-radius: 7%/5%; }
-.h-sf__card, .h-sf__flip { position: absolute; width: 22%; aspect-ratio: 480 / 672; }
-.h-sf__card { box-shadow: 0 0.4rem 1rem rgb(30 36 51 / 0.2); }
-.h-sf__flip {
-  transform-style: preserve-3d;
-  transform: rotate(var(--r)) rotateY(0);
-  transition: transform 0.6s cubic-bezier(.3,.7,.3,1.2) var(--d, 0s);
-}
-.h-sf__flip img { position: absolute; inset: 0; width: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 0.4rem 1rem rgb(30 36 51 / 0.2); }
-.h-sf__flip img + img { transform: rotateY(180deg); }
-.h-sf__flip--1 { left: 2%;  top: 6%; --r: -10deg; }
-.h-sf__flip--2 { left: 26%; top: 1%; --r: -3deg; --d: 0.07s; }
-.h-sf__flip--3 { left: 50%; top: 2%; --r: 4deg; --d: 0.14s; }
-.h-sf__flip--4 { left: 74%; top: 7%; --r: 11deg; --d: 0.21s; }
-/* Owner prefers the cards face up: no flip on hover (the backs stay in the markup if it comes back) */
-
-.h-sf__card--back1 { left: 0;    bottom: 6%; transform: rotate(-18deg); }
-.h-sf__card--q     { left: 12%;  bottom: 1%; transform: rotate(-6deg); }
-.h-sf__card--back2 { right: 0;   bottom: 6%; transform: rotate(18deg); }
-.h-sf__card--v     { right: 12%; bottom: 1%; transform: rotate(7deg); }
-.h-sf__brain { position: absolute; left: 33%; bottom: 4%; width: 34%; transition: transform 0.4s ease; }
-.h-sf:hover .h-sf__brain { transform: rotate(-4deg) scale(1.05); }
-
-/* Loose game shapes, sticker style */
-.h-sf__deco { position: absolute; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
-.h-sf__deco--ci  { left: 30%; bottom: 40%; width: 7%; aspect-ratio: 1; border-radius: 50%; background: #f03e3e; }
-.h-sf__deco--ci2 { right: 2%; top: 48%; width: 5%; aspect-ratio: 1; border-radius: 50%; background: #0e67af; }
-.h-sf__deco--sq  { right: 30%; bottom: 42%; width: 6.5%; aspect-ratio: 1; border-radius: 18%; background: #ffc21a; transform: rotate(14deg); }
-.h-sf__deco--sq2 { left: 1%; top: 47%; width: 5%; aspect-ratio: 1; border-radius: 18%; background: #f03e3e; transform: rotate(-10deg); }
-.h-sf__deco--tri, .h-sf__deco--tri2 { border: 0; box-shadow: none; clip-path: polygon(50% 0, 100% 100%, 0 100%); filter: drop-shadow(3px 3px 0 var(--ink)); }
-.h-sf__deco--tri  { left: 45%; top: 44%; width: 8%; aspect-ratio: 1 / 0.9; background: #0e67af; transform: rotate(-12deg); }
-.h-sf__deco--tri2 { right: 22%; top: 0; width: 6%; aspect-ratio: 1 / 0.9; background: #ffc21a; transform: rotate(20deg); }
-
-/* Thought bubble from the brain */
-.h-sf__hint {
-  position: absolute;
-  left: 50%;
-  bottom: 38%;
-  padding: 0.35rem 0.9rem;
-  border: 2.5px solid var(--ink);
-  border-radius: 999px;
-  background: #fff;
-  font-weight: 800;
-  font-size: 0.9rem;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translate(-50%, 0.4rem) rotate(-3deg);
-  transition: opacity 0.3s ease 0.4s, transform 0.3s ease 0.4s;
-}
-.h-sf:hover .h-sf__hint, .h-sf:focus-visible .h-sf__hint { opacity: 1; transform: translate(-50%, 0) rotate(-3deg); }
-
-@media (min-width: 48rem) {
-  .h-sf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 4vw, 3.5rem); }
-}
+/* --- Reduced motion --------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .h-sf, .h-sf__flip, .h-sf__hint, .h-sf__brain { transition: none; }
-  .h-sf:hover { transform: none; }
-}
-
-.h-lab__art--sf { background: #fff url("../juegos/sentido-figurado/img/fondo.svg") repeat 0 0 / 420px 420px; }
-.h-lab__art--sf img { width: 74%; height: auto; }
-
-/* --- PINTO status pill on the home game card --- */
-.h-soon { font-size: 0.78rem; padding: 0.4rem 0.9rem 0.4rem 0.7rem; }
-
-/* --- Nosotros (Dec 2026) ------------------------------------------------ */
-.h-about {
-  display: grid;
-  gap: 2rem;
-  align-items: center;
-  padding-top: 0;
-  scroll-margin-top: 1.5rem;
-}
-.h-about__text {
-  max-width: 32rem;
-  margin: 1rem 0 0;
-  color: var(--cream-dim);
-  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.2rem);
-  text-wrap: pretty;
-}
-/* Kori polaroid: white frame, tape on top, handwritten caption (Caveat) */
-.h-about__kori {
-  position: relative;
-  justify-self: center;
-  width: min(100%, 20rem);
-  margin: 1rem 0 0;
-  padding: 0.9rem 0.9rem 0;
-  border-radius: 0.3rem;
-  background: #fffdf8;
-  box-shadow: 0 1.6rem 3rem rgb(10 30 20 / 0.45);
-  transform: rotate(3deg);
-}
-.h-about__kori::before {
-  content: "";
-  position: absolute;
-  top: -0.9rem;
-  left: 50%;
-  width: 6.5rem;
-  height: 1.8rem;
-  background: rgb(254 228 193 / 0.85);
-  transform: translateX(-50%) rotate(-4deg);
-}
-.h-about__kori img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: 50% 30%;
-}
-.h-about__kori figcaption {
-  padding: 0.8rem 0.2rem 1.1rem;
-  color: var(--forest);
-  text-align: center;
-  font: 700 1.9rem/1.1 "Caveat", "Segoe Print", cursive;
-}
-.h-about__kori figcaption span { display: block; margin-top: 0.2rem; color: #3c5a4a; font-size: 1.25rem; font-weight: 400; }
-@media (min-width: 52rem) {
-  .h-about { grid-template-columns: 1.2fr 1fr; gap: 3rem; }
-}
-
-/* Four nav links (Nosotros added Dec 2026): on phones the nav drops under the wordmark and spreads out */
-@media (max-width: 30rem) {
-  .site-header { flex-wrap: wrap; row-gap: 0.5rem; padding-block: 0.8rem 0.7rem; }
-  html { scroll-padding-top: 5.25rem; }
-  .site-nav { width: 100%; justify-content: space-between; gap: 0.5rem; }
-  .site-nav__link { font-size: 0.74rem; letter-spacing: 0.08em; }
+  html { scroll-behavior: auto; }
+  .site-header, .h-btn, .h-contact__item, .h-lab__item { transition: none; }
+  .h-btn:hover, .h-contact__item:hover, .h-game:hover, .h-lab__item:hover { transform: none; }
+  .h-lab__status svg, .h-game__box, .h-soon::before { animation: none; }
 }

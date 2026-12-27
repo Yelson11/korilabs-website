@@ -4,7 +4,7 @@
    ========================================================================== */
 
 .legal {
-  width: min(100%, 44rem);
+  width: min(100% - 2 * var(--gutter), 44rem);
   margin-inline: auto;
   padding-block: clamp(2rem, 6vw, 4rem) clamp(3rem, 8vw, 5rem);
 }
@@ -19,7 +19,7 @@
 
 .legal__body {
   padding: clamp(1.5rem, 5vw, 2.75rem);
-  border: 1.5px solid rgb(254 228 193 / 0.25);
+  border: 1.5px solid rgb(247 243 234 / 0.16);
   border-radius: 1.5rem;
   background: var(--forest-deep);
 }
