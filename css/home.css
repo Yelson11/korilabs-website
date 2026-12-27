@@ -29,6 +29,8 @@
   --asphalt-2: #1e1f24;
   --pinto-red: #e5463b;
   --rule: var(--crema);     /* short line under the titles */
+  --soft: color-mix(in srgb, var(--verde-medio) 80%, var(--crema));   /* secondary buttons: always filled */
+  --edge: rgb(247 243 234 / 0.45);   /* labels: outline only, never filled */
   --bar: 4.7rem;            /* header height (sticky): anchors stop below it */
   --radius: 2.75rem;        /* rounded top of each section */
   --side: max(var(--gutter), calc((100% - 72rem) / 2));
@@ -45,6 +47,7 @@
   --peach: var(--verde);
   --line: rgb(15 63 46 / 0.16);
   --rule: var(--terracota);
+  --soft: #d9e2d6;
 }
 
 .home .page { width: 100%; }
@@ -78,8 +81,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1.5px solid color-mix(in srgb, var(--cream) 40%, transparent);
   border-radius: 50%;
+  background: var(--soft);
   color: var(--cream);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -107,9 +110,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  border: 1.5px solid color-mix(in srgb, var(--cream) 40%, transparent);
+  border: 0;
   border-radius: 50%;
-  background: none;
+  background: var(--soft);
   color: var(--cream);
   cursor: pointer;
 }
@@ -157,6 +160,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
   .has-menu .site-nav__link::after, .has-menu .site-nav__icon { display: none; }
 }
 
+/* Standard (owner's pick, Dec 2026): buttons are filled pills; labels and data are pills with an outline only */
 /* --- Shared text and buttons --------------------------------------------- */
 
 .h-eyebrow {
@@ -217,8 +221,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
 .h-btn--primary, .h-btn--small { background: var(--crema); color: var(--verde); }
 .h-btn--primary:hover, .h-btn--small:hover { background: #fff; }
 .h-btn--small { min-height: 2.6rem; padding: 0.5rem 1.2rem; font-size: 0.95rem; }
-.h-btn--ghost { border-color: color-mix(in srgb, var(--cream) 45%, transparent); color: var(--cream); }
-.h-btn--ghost:hover { border-color: var(--cream); }
+.h-btn--soft { background: var(--soft); color: var(--cream); }
+.h-btn--soft:hover { background: color-mix(in srgb, var(--soft) 88%, var(--cream)); }
 .h-hero .h-btn--primary { background: var(--verde); color: var(--crema); }
 .h-hero .h-btn--primary:hover { background: var(--verde-medio); }
 
@@ -239,12 +243,13 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
 
 .h-hero__title {
   margin: 0;
-  font-size: clamp(2.35rem, 6.4vw, 4.9rem);
+  font-size: clamp(min(2.35rem, 10vw), 6.4vw, 4.9rem);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.02em;
 }
-.h-hero__title span { display: block; }
+.h-hero__title { text-wrap: balance; }
+.h-hero__title span { display: block; text-wrap: balance; }
 .h-hero__lead { max-width: 44rem; margin: 1.1rem auto 0; color: var(--cream-dim); font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem); text-wrap: pretty; }
 
 .h-hero__art { width: min(100%, 58rem); margin: 1.4rem auto 0; padding-bottom: var(--table); line-height: 0; }
@@ -357,28 +362,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
   text-transform: uppercase;
 }
 
+/* Plain red text, no capsule (owner's pick) */
 .h-soon {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.3rem 0.75rem 0.3rem 0.6rem;
-  border-radius: 999px;
-  background: var(--pinto-red);
-  color: #fff;
-  font-size: 0.68rem;
-  letter-spacing: 0.2em;
+  color: #ff5a4d;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
 }
-
-.h-soon::before {
-  content: "";
-  width: 0.42rem;
-  height: 0.42rem;
-  border-radius: 50%;
-  background: #fff;
-  animation: h-pulse 1.6s ease-in-out infinite;
-}
-
-@keyframes h-pulse { 50% { opacity: 0.3; } }
 
 .h-game__name { margin: 0; line-height: 0; }
 
@@ -420,9 +412,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.9rem 0.5rem 0.7rem;
-  border: 1px solid rgb(245 240 232 / 0.14);
+  border: 1.5px solid var(--edge);
   border-radius: 999px;
-  background: rgb(245 240 232 / 0.04);
   font-size: 0.9rem;
 }
 
@@ -464,7 +455,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
 
 /* --- Taller: what is coming ------------------------------------------------ */
 
-.h-lab__lead { margin: 1.2rem 0 0; color: var(--cream-dim); font-size: 1.15rem; }
 
 /* To add a game, copy an item: the grid wraps by itself */
 .h-lab__list { display: grid; gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
@@ -511,7 +501,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
   gap: 0.4rem;
   margin: 0.45rem 0 0;
   padding: 0.3rem 0.75rem 0.3rem 0.55rem;
-  border: 1px solid rgb(247 243 234 / 0.5);
+  border: 1.5px solid var(--edge);
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 500;
@@ -663,7 +653,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
 .home--soon { background: var(--verde-medio) url("../assets/camino-portada-clara.svg?v=1") center / cover; }
 .h-soon-page { flex: 1; display: grid; justify-items: center; align-content: center; padding: 3rem var(--gutter) 5rem; color: var(--cream); text-align: center; }
 .h-soon-page img { width: min(78vw, 27rem); height: auto; }
-.h-soon-page__type { margin: 1.6rem 0 0; padding: 0.35rem 1rem; border: 2px solid currentColor; border-radius: 999px; font-size: 0.9rem; font-weight: 500; }
+.h-soon-page__type { margin: 1.6rem 0 0; padding: 0.35rem 1rem; border: 1.5px solid var(--edge); border-radius: 999px; font-size: 0.9rem; font-weight: 500; }
 .h-soon-page h1 { margin: 1.2rem 0 0; font-size: clamp(1.9rem, 4.4vw, 3.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
 .h-soon-page p.h-soon-page__text { margin: 0.9rem 0 2rem; color: var(--cream-dim); font-size: 1.2rem; }
 
@@ -707,5 +697,5 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
   html { scroll-behavior: auto; }
   .site-header, .h-btn, .h-contact__item, .h-lab__item, .h-menu-btn__bars::before, .h-menu-btn__bars::after, .h-menu-btn__bars span { transition: none; }
   .h-btn:hover, .h-contact__item:hover, .h-game:hover, .h-lab__item:hover { transform: none; }
-  .h-lab__status svg, .h-game__box, .h-soon::before { animation: none; }
+  .h-lab__status svg, .h-game__box { animation: none; }
 }
