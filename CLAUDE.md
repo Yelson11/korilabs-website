@@ -23,7 +23,7 @@ Website of **Kori Labs**, a small Costa Rican tabletop-game studio. Its first ga
 | Code comments you add or rewrite, this file | **English** |
 | Everything visitors see (page text, `alt`, `aria-label`, `<title>`, meta/OG tags) | **Spanish (Costa Rica)** — `lang="es"`, `og:locale` `es_CR` |
 | `README.md` | Spanish (owner-facing how-to). Keep it in Spanish unless asked otherwise |
-| URLs / folder names (`juegos/`, `privacidad/`, `regalos/`, `pinto/reglas/`, `juegos/pinto/instrucciones/`) | Spanish — **never rename**, they are public and some are printed |
+| URLs / folder names (`juegos/`, `envios/`, `privacidad/`, `regalos/`, `pinto/reglas/`, `juegos/pinto/instrucciones/`) | Spanish — **never rename**, they are public and some are printed |
 
 History before October 2026 is in Spanish; that's expected. Don't rewrite existing Spanish code
 comments just to translate them — only translate what you are already touching.
@@ -160,6 +160,7 @@ comments just to translate them — only translate what you are already touching
 │   ├── index.html           Meta-refresh → /#taller
 │   └── pinto/index.html     "Diario del taller" for PINTO: PINTO logo, lead text, vertical timeline of 8 photos (title only,
 │                            no captions — owner's choice), "Conoce PINTO" / "Volver al taller". CSS: styles.css + home.css (pp-*)
+├── envios/index.html        Shipping policy (same layout as privacidad/; prices must match SHIPPING in comprar.js; linked from footers and the purchase page)
 ├── privacidad/index.html    Privacy policy (order data sent by WhatsApp; old newsletter list in Sender; contact info@korilabscr.com). Update it when the checkout asks for new data
 └── regalos/
     └── pinto-modo-temporada.pdf  Subscriber gift (score sheets). Public by URL, hidden from search engines
