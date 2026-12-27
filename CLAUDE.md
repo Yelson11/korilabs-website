@@ -160,7 +160,7 @@ comments just to translate them — only translate what you are already touching
 │   ├── index.html           Meta-refresh → /#taller
 │   └── pinto/index.html     "Diario del taller" for PINTO: PINTO logo, lead text, vertical timeline of 8 photos (title only,
 │                            no captions — owner's choice), "Conoce PINTO" / "Volver al taller". CSS: styles.css + home.css (pp-*)
-├── privacidad/index.html    Privacy policy (only email is collected, via Sender; contact info@korilabscr.com)
+├── privacidad/index.html    Privacy policy (order data sent by WhatsApp; old newsletter list in Sender; contact info@korilabscr.com). Update it when the checkout asks for new data
 └── regalos/
     └── pinto-modo-temporada.pdf  Subscriber gift (score sheets). Public by URL, hidden from search engines
 ```

@@ -278,6 +278,7 @@ select.pc-input:disabled { opacity: 0.45; }
 .pc-send { width: 100%; justify-content: center; border: 0; cursor: pointer; font-size: 1.05rem; }
 .pc-fine { margin: 0.9rem 0 0; color: var(--cream-dim); font-size: 0.88rem; text-align: center; }
 .pc-fine strong { color: var(--cream); }
+.pc-fine a { color: var(--cream); }
 
 /* --- Done --- */
 .pc-done {
