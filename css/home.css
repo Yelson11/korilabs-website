@@ -26,6 +26,19 @@
 
 /* --- Cabecera ----------------------------------------------------------- */
 
+/* The bar stays on screen while scrolling, so every section is one tap away.
+   The shadow stretches its background to the full window width (no horizontal overflow). */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding-block: 1.1rem 1rem;
+  background: var(--forest);
+  box-shadow: 0 0 0 100vmax var(--forest);
+  clip-path: inset(0 -100vmax);
+}
+html { scroll-padding-top: 4.7rem; }   /* anchors stop below the bar */
+
 .home-mark {
   display: block;
   color: var(--cream);
@@ -179,7 +192,6 @@
 /* "Nuestros juegos": menos aire arriba (rombos) y abajo (antes de la suscripción) */
 .h-games {
   padding-block: var(--sep) clamp(1.5rem, 4vw, 2.5rem);
-  scroll-margin-top: 1.5rem;
 }
 
 .h-section__head { margin-bottom: 2rem; }
@@ -403,7 +415,7 @@
 html { scroll-behavior: smooth; }
 /* --- En el taller (games in development, horizontal carousel) ---------- */
 
-.h-lab { padding-top: clamp(2.5rem, 6vw, 4rem); scroll-margin-top: 1.5rem; }
+.h-lab { padding-top: clamp(2.5rem, 6vw, 4rem); }
 
 .h-lab__head {
   display: flex;
@@ -1050,7 +1062,8 @@ html { scroll-behavior: smooth; }
 
 /* Four nav links (Nosotros added Dec 2026): on phones the nav drops under the wordmark and spreads out */
 @media (max-width: 30rem) {
-  .site-header { flex-wrap: wrap; row-gap: 0.6rem; }
+  .site-header { flex-wrap: wrap; row-gap: 0.5rem; padding-block: 0.8rem 0.7rem; }
+  html { scroll-padding-top: 5.25rem; }
   .site-nav { width: 100%; justify-content: space-between; gap: 0.5rem; }
   .site-nav__link { font-size: 0.74rem; letter-spacing: 0.08em; }
 }
