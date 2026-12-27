@@ -24,7 +24,7 @@
 
   <link rel="stylesheet" href="../../../css/styles.css?v=2">
   <link rel="stylesheet" href="../../../css/pinto.css?v=44">
-  <link rel="stylesheet" href="../../../css/pinto-comprar.css?v=4">
+  <link rel="stylesheet" href="../../../css/pinto-comprar.css?v=5">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script src="../menu.js?v=1" defer></script>
   <script src="ubicaciones.js?v=1" defer></script>
@@ -64,7 +64,7 @@
       <!-- View 1: product. View 2 (#pedido) is the checkout form below; comprar.js switches between them -->
       <section class="pc-product" id="pc-product" aria-labelledby="pc-title">
         <div class="pc-gallery">
-          <!-- One slide at a time; comprar.js switches them with the thumbnails. The three scenes in img/producto/ are renders: replace the files (same names, 1200×1050) with real photos and remove the note -->
+          <!-- One slide at a time; comprar.js switches them with the thumbnails. The four scenes in img/producto/ are renders: replace the files (same names, 1200×1050) with real photos and remove the note -->
           <div class="pc-gallery__main">
             <div class="pc-slide" id="pc-slide-caja">
           <div class="box-stage" id="box-stage" role="img" aria-label="Caja del juego PINTO en 3D, girando. Puedes arrastrarla para verla por todos lados.">
@@ -83,12 +83,14 @@
             <img class="pc-slide pc-slide--photo" id="pc-slide-contenido" src="../img/producto/contenido.webp?v=4" width="1200" height="1050" alt="Caja de PINTO junto al mazo y tres cartas sobre fondo gris" hidden>
             <img class="pc-slide pc-slide--photo" id="pc-slide-mazo" src="../img/producto/mazo.webp?v=2" width="1200" height="1050" alt="Caja de PINTO de pie sobre un piso cubierto de cartas boca abajo" hidden>
             <img class="pc-slide pc-slide--photo" id="pc-slide-partida" src="../img/producto/partida.webp?v=3" width="1200" height="1050" alt="Mesa con una partida de PINTO en curso" hidden>
+            <img class="pc-slide pc-slide--photo" id="pc-slide-info" src="../img/producto/informacion.webp?v=1" width="1200" height="1050" alt="Parte de atrás de la caja: sello Hecho en Costa Rica e información del producto. De 2 a 6 jugadores, 10 años o más, de 5 a 15 minutos. Diseñado, editado y distribuido por Kori Labs." hidden>
           </div>
           <div class="pc-gallery__thumbs" role="group" aria-label="Galería de PINTO">
-            <button type="button" data-slide="pc-slide-caja" aria-pressed="true"><img src="../../../assets/pinto-caja.webp" alt=""><span>La caja</span></button>
-            <button type="button" data-slide="pc-slide-contenido" aria-pressed="false"><img src="../img/producto/contenido.webp?v=4" alt=""><span>Qué trae</span></button>
-            <button type="button" data-slide="pc-slide-mazo" aria-pressed="false"><img src="../img/producto/mazo.webp?v=2" alt=""><span>Las cartas</span></button>
-            <button type="button" data-slide="pc-slide-partida" aria-pressed="false"><img src="../img/producto/partida.webp?v=3" alt=""><span>En la mesa</span></button>
+            <button type="button" data-slide="pc-slide-caja" aria-label="Ver imagen: La caja" aria-pressed="true"><img src="../../../assets/pinto-caja.webp" alt=""></button>
+            <button type="button" data-slide="pc-slide-contenido" aria-label="Ver imagen: Qué trae" aria-pressed="false"><img src="../img/producto/contenido.webp?v=4" alt=""></button>
+            <button type="button" data-slide="pc-slide-mazo" aria-label="Ver imagen: Las cartas" aria-pressed="false"><img src="../img/producto/mazo.webp?v=2" alt=""></button>
+            <button type="button" data-slide="pc-slide-partida" aria-label="Ver imagen: En la mesa" aria-pressed="false"><img src="../img/producto/partida.webp?v=3" alt=""></button>
+            <button type="button" data-slide="pc-slide-info" aria-label="Ver imagen: Información del producto" aria-pressed="false"><img src="../img/producto/informacion.webp?v=1" alt=""></button>
           </div>
           <p class="pc-gallery__note">Imágenes ilustrativas</p>
         </div>
