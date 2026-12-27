@@ -76,7 +76,7 @@ comments just to translate them — only translate what you are already touching
 │   ├── sf-demo.css          Sentido Figurado online demo (sf-* classes, incl. lobby). Standalone: does NOT load styles.css
 │   ├── sentido-figurado.css Sentido Figurado landing page (sfp-* classes, light "sticker" look, Outfit font, own 3D box styles)
 │   └── legal.css            Privacy page layout (legal__*)
-├── js/header.js             Kori Labs header: .is-top = transparent at the top of the page, solid when scrolling (home, envios, privacidad, taller/*)
+├── js/header.js             Kori Labs header: .is-top = transparent at the top of the page, solid when scrolling; hamburger menu up to 48rem (home, envios, privacidad, taller/*)
 ├── juegos/
 │   ├── index.html           Meta-refresh redirect → /#juegos (home section). Replace with a listing when there are more games
 │   └── pinto/
@@ -181,7 +181,7 @@ Contacto, with the short line drawn by `.h-h2::after` and no small label above t
    The game-stat icons are duplicated in `juegos/pinto/index.html` — keep both in sync.
 2. `header.site-header` (+ `--light` on the home: green text on cream) + `nav.site-nav`; links are hard-coded per page: Juegos / Taller /
    Nosotros / Contacto + Instagram. **Always sticky** (owner's request) on every page that loads `home.css`. Height = `--bar`; keep `scroll-padding-top` equal to it.
-   Under 30rem the Instagram icon is hidden and the nav takes its own row under the wordmark (fits at 320 px).
+   Up to 48rem the nav collapses behind a **hamburger** (`.h-menu-btn`, `js/header.js`), same as on the PINTO pages (owner's request); without JS it wraps under the wordmark.
 3. `section.h-hero` — the whole hero is Kori's window (owner's pick): cream background with the board path, `h1` "Bienvenidos a nuestra mesa",
    Kori in the center with her **original drawing (don't redraw her)**, and the green table across the full width (`::after`).
 4. `section#juegos.h-games` — only **PINTO**, the flagship: card `.h-game` linking to `juegos/pinto/`. Owner's rule: the home never links straight to the purchase page.

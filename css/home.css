@@ -87,7 +87,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
 .site-nav__icon:hover { background: var(--cream); color: var(--crema); }
 .home .site-header:not(.site-header--light) .site-nav__icon:hover { color: var(--verde); }
 
-/* Phones: the nav drops under the wordmark and spreads out; Instagram stays in Contacto and the footer */
+/* Phones without JS: the nav drops under the wordmark and spreads out (with JS, see the hamburger below) */
 @media (max-width: 30rem) {
   .home { --bar: 5.25rem; --radius: 2rem; }
   html { scroll-padding-top: 5.25rem; }
@@ -98,6 +98,63 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
 }
 @media (max-width: 22.4rem) {
   .site-nav__link { font-size: 0.68rem; letter-spacing: 0.02em; }
+}
+
+/* Hamburger menu, same as on the PINTO pages. js/header.js adds .has-menu to <html> and toggles .is-open */
+.h-menu-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1.5px solid color-mix(in srgb, var(--cream) 40%, transparent);
+  border-radius: 50%;
+  background: none;
+  color: var(--cream);
+  cursor: pointer;
+}
+.h-menu-btn[hidden] { display: none; }
+.h-menu-btn:focus-visible { outline: 3px solid var(--terracota); outline-offset: 3px; }
+.h-menu-btn__bars { position: relative; display: block; width: 1.15rem; height: 2px; }
+.h-menu-btn__bars::before, .h-menu-btn__bars::after, .h-menu-btn__bars span {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease, opacity 0.15s ease;
+}
+.h-menu-btn__bars::before { transform: translateY(-6px); }
+.h-menu-btn__bars::after { transform: translateY(6px); }
+.is-open .h-menu-btn__bars span { opacity: 0; }
+.is-open .h-menu-btn__bars::before { transform: rotate(45deg); }
+.is-open .h-menu-btn__bars::after { transform: rotate(-45deg); }
+
+@media (min-width: 48.01rem) { .h-menu-btn { display: none; } }
+@media (max-width: 48rem) {
+  .has-menu .home { --bar: 4.25rem; }
+  html.has-menu { scroll-padding-top: 4.25rem; }
+  .has-menu .site-header { flex-wrap: nowrap; }
+  .has-menu .site-header.is-open { background: var(--verde-medio); }
+  .has-menu .site-header--light.is-open { background: var(--crema); }
+  .has-menu .site-nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: auto;
+    padding: 0 var(--gutter) 1rem;
+    background: inherit;
+    box-shadow: 0 1.2rem 1.8rem rgb(10 30 20 / 0.25);
+  }
+  .has-menu .is-open .site-nav { display: flex; }
+  .has-menu .site-nav__link { padding: 1rem 0.15rem; border-top: 1px solid var(--line); font-size: 0.95rem; letter-spacing: 0.14em; }
+  .has-menu .site-nav__link::after, .has-menu .site-nav__icon { display: none; }
 }
 
 /* --- Shared text and buttons --------------------------------------------- */
@@ -648,7 +705,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .site-header, .h-btn, .h-contact__item, .h-lab__item { transition: none; }
+  .site-header, .h-btn, .h-contact__item, .h-lab__item, .h-menu-btn__bars::before, .h-menu-btn__bars::after, .h-menu-btn__bars span { transition: none; }
   .h-btn:hover, .h-contact__item:hover, .h-game:hover, .h-lab__item:hover { transform: none; }
   .h-lab__status svg, .h-game__box, .h-soon::before { animation: none; }
 }
