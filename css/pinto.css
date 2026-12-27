@@ -694,7 +694,7 @@
 
 /* Special cards on the main page: image + name only */
 .p-specials--compact {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem 0.75rem;
 }
 .p-specials--compact .p-card {
@@ -704,7 +704,7 @@
   padding: 0.9rem 0.75rem 1rem;
   text-align: center;
 }
-.p-specials--compact .p-card h3 { margin: 0; font-size: clamp(0.85rem, 0.75rem + 0.4vw, 1rem); text-wrap: balance; }
+.p-specials--compact .p-card h3 { margin: 0; font-size: clamp(min(0.85rem, 3.7vw), 0.75rem + 0.4vw, 1rem); text-wrap: balance; }
 
 /* Two-player note: title on its own line */
 .p-note--stacked strong { display: block; margin-bottom: 0.4rem; font-family: var(--display); font-style: italic; text-transform: uppercase; }
