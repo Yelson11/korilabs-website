@@ -29,7 +29,7 @@
   <script src="../menu.js?v=1" defer></script>
   <script src="ubicaciones.js?v=1" defer></script>
   <script src="../box3d.js?v=2" defer></script>
-  <script src="comprar.js?v=6" defer></script>
+  <script src="comprar.js?v=7" defer></script>
 </head>
 <body class="pinto">
 
@@ -97,8 +97,8 @@
         <div class="pc-product__info">
           <h1 class="p-h2" id="pc-title">PINTO</h1>
           <p class="pc-product__type">Juego de cartas · 2–6 jugadores · 5–15 min · 10+ años</p>
-          <!-- Keep in sync with PRICE in comprar.js -->
-          <p class="pc-price">₡6.000</p>
+          <!-- Keep in sync with PRICE in comprar.js, which updates it with the quantity -->
+          <p class="pc-price" id="pc-price" aria-live="polite">₡6.000</p>
           <p class="pc-product__text">Un juego de cartas inspirado en las carreras de automovilismo. Deshazte de todas tus cartas y no seas el último en cruzar la meta.</p>
           <div class="pc-field">
             <span class="pc-label" id="pc-qty-label">Cantidad</span>

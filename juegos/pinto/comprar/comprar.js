@@ -168,6 +168,7 @@
   /* ---- Summary ---- */
   function update() {
     var n = qty(), sub = n * PRICE, m = method(), ship = m ? SHIPPING[m] : null;
+    $('pc-price').textContent = money(sub);
     $('pc-sum-qty').textContent = 'Cantidad: ' + n;
     $('pc-sum-sub').textContent = money(sub);
     $('pc-sum-how').textContent = ship ? '· ' + ship.name : '';
