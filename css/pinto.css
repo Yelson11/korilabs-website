@@ -1431,22 +1431,11 @@
 }
 
 .p-presale {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 1rem;
-  padding: 0.55rem 1.1rem 0.55rem 0.95rem;
-  border: 1.5px solid var(--edge);
-  border-radius: 999px;
-  color: var(--cream);
-  font: italic 800 clamp(1rem, 0.9rem + 0.6vw, 1.2rem)/1.1 var(--display);
+  margin: 0 0 0.8rem;
+  color: #ff5a4d;
+  font: italic 800 clamp(1.45rem, 1.2rem + 1.1vw, 1.8rem)/1.1 var(--display);
   text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
-.p-presale__dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #ff6257; animation: soon-pulse 1.6s ease-in-out infinite; }
 
 .p-season-cta[hidden] { display: none; }
 
-@media (prefers-reduced-motion: reduce) {
-  .p-presale__dot { animation: none; }
-}

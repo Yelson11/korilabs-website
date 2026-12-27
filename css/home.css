@@ -362,28 +362,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
   text-transform: uppercase;
 }
 
+/* Plain red text, no capsule (owner's pick) */
 .h-soon {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.3rem 0.75rem 0.3rem 0.6rem;
-  border: 1.5px solid var(--edge);
-  border-radius: 999px;
-  color: #fff;
-  font-size: 0.68rem;
-  letter-spacing: 0.2em;
+  color: #ff5a4d;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
 }
-
-.h-soon::before {
-  content: "";
-  width: 0.42rem;
-  height: 0.42rem;
-  border-radius: 50%;
-  background: #ff6257;
-  animation: h-pulse 1.6s ease-in-out infinite;
-}
-
-@keyframes h-pulse { 50% { opacity: 0.3; } }
 
 .h-game__name { margin: 0; line-height: 0; }
 
@@ -710,5 +697,5 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
   html { scroll-behavior: auto; }
   .site-header, .h-btn, .h-contact__item, .h-lab__item, .h-menu-btn__bars::before, .h-menu-btn__bars::after, .h-menu-btn__bars span { transition: none; }
   .h-btn:hover, .h-contact__item:hover, .h-game:hover, .h-lab__item:hover { transform: none; }
-  .h-lab__status svg, .h-game__box, .h-soon::before { animation: none; }
+  .h-lab__status svg, .h-game__box { animation: none; }
 }
