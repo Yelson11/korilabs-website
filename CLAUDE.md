@@ -218,9 +218,9 @@ card, this page, `instrucciones/` and `reglamento.pdf` v1.3.
 No server and no cart: the checkout builds a WhatsApp message and opens `wa.me/50670206822`. Standard store flow (Dec 2026, owner's request;
 no numbered steps, no "+ envío" next to the price), two views in one page switched by `comprar.js` (hash, so the back button works):
 1. **Product** `#pc-product`: gallery (`.pc-slide` + `[data-slide]` thumbnails: draggable 3D box from `../box3d.js` + three rendered scenes in `img/producto/`: contenido, mazo (box on a floor covered with face-down cards; decorative, more cards than one deck), partida — all on a grey studio background (owner's choice; his own photos will use a wooden table); replace them with real photos under the same names, 1200×1050. Owner: never show every card flat here, people could print them), name, price (`.pc-price`), quantity stepper (1–20), "Comprar", facts.
-2. **Checkout** `#pc-checkout` (`#pedido`): "Tus datos" (name), "Entrega" (radio cards; `SHIPPING` in `comprar.js`, one charge per order): Correos de
+2. **Checkout** `#pc-checkout` (`#pedido`): "Tus datos" (name, phone), "Entrega" (radio cards; `SHIPPING` in `comprar.js`, one charge per order): Correos de
 Costa Rica (₡2.000, chained province → canton → district selects from `ubicaciones.js`, postal code auto-filled as province(1)+canton(2)+district(2)
-and editable, exact address) or Uber Flash (cost by Uber's rate, province + canton); "Pago" (SINPE Móvil only, details sent by WhatsApp, never published);
+and editable, exact address; plus cédula/DIMEX and email, asked only for Correos because the label needs them) or Uber Flash (cost by Uber's rate, province + canton); "Pago" (SINPE Móvil only, details sent by WhatsApp, never published);
 sticky "Resumen" + "Hacer pedido por WhatsApp" (validates, then shows the "¡Ya casi!" panel with a fallback WhatsApp link).
 "Entregas Kori Labs" and "Puntos de encuentro" were removed on 19 Dec 2026 at the owner's request.
 Price lives in `PRICE` (₡6.000) and also in the HTML of `.pc-price`: change both together. One-line inputs and selects share a fixed 3rem height so paired fields line up in Safari too.

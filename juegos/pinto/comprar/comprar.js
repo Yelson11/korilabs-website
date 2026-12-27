@@ -176,6 +176,25 @@
     $('pc-sum-note').hidden = !(ship && ship.cost === null);
   }
 
+  /* ---- Contact fields: accept any spacing/dashes, send them in one format ---- */
+  var phoneInput = $('pc-phone');
+  var idInput = $('pc-c-id');
+  var mailInput = $('pc-c-mail');
+
+  function phone() {                        // 8 digits, with or without +506
+    var d = phoneInput.value.replace(/\D/g, '').replace(/^(00)?506(?=\d{8}$)/, '');
+    return /^[2-9]\d{7}$/.test(d) ? d.slice(0, 4) + '-' + d.slice(4) : '';
+  }
+  function idNumber() {                     // cédula 9 digits (company 10), DIMEX 11–12
+    var d = idInput.value.replace(/[\s-]/g, '');
+    if (/^[1-9]\d{8}$/.test(d)) return d[0] + '-' + d.slice(1, 5) + '-' + d.slice(5);
+    return /^\d{10,12}$/.test(d) ? d : '';
+  }
+  function mail() {
+    var v = mailInput.value.trim();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? v : '';
+  }
+
   /* ---- Validation ---- */
   function showErr(key, show) {
     var el = form.querySelector('[data-err="' + key + '"]');
@@ -193,10 +212,15 @@
     check(name.length > 1, $('pc-name-err'), nameInput);
     nameInput.setAttribute('aria-invalid', name.length > 1 ? 'false' : 'true');
 
+    function field(input, ok) { check(ok, $(input.id + '-err'), input); input.setAttribute('aria-invalid', ok ? 'false' : 'true'); }
+    field(phoneInput, !!phone());
+
     var m = method();
     check(!!m, $('pc-ship-err'), form.querySelector('input[name="entrega"]'));
 
     if (m === 'correos') {
+      field(idInput, !!idNumber());
+      field(mailInput, !!mail());
       var g = geoValue('correos');
       var missing = !g.prov ? geoSelect('correos', 'prov') : !g.cant ? geoSelect('correos', 'cant') : !g.dist ? geoSelect('correos', 'dist') : null;
       check(!missing, form.querySelector('[data-err="correos-geo"]'), missing);
@@ -218,11 +242,16 @@
       '¡Hola, Kori Labs! Quiero hacer un pedido de PINTO.',
       '',
       '*Nombre:* ' + nameInput.value.trim(),
+      '*Teléfono:* ' + phone(),
       '*Cantidad:* ' + n + ' × ' + money(PRICE) + ' = ' + money(sub),
       '*Entrega:* ' + ship.name + (ship.cost === null ? ' (sin costo fijo)' : ship.cost === 0 ? ' (sin costo)' : ' (' + money(ship.cost) + ')')
     ];
     if (m === 'correos') {
       var g = geoValue('correos');
+      lines.push('');
+      lines.push('*DATOS PARA CORREOS*');
+      lines.push('*Cédula:* ' + idNumber());
+      lines.push('*Correo:* ' + mail());
       lines.push('*Provincia:* ' + g.prov);
       lines.push('*Cantón:* ' + g.cant);
       lines.push('*Distrito:* ' + g.dist);
@@ -258,6 +287,11 @@
 
   nameInput.addEventListener('input', function () {
     if (nameInput.value.trim().length > 1) { $('pc-name-err').hidden = true; nameInput.removeAttribute('aria-invalid'); }
+  });
+  [[phoneInput, phone], [idInput, idNumber], [mailInput, mail]].forEach(function (f) {
+    f[0].addEventListener('input', function () {
+      if (f[1]()) { $(f[0].id + '-err').hidden = true; f[0].removeAttribute('aria-invalid'); }
+    });
   });
   $('pc-c-addr').addEventListener('input', function () { showErr('correos-addr', false); });
   form.querySelectorAll('select').forEach(function (s) {

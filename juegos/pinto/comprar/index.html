@@ -29,7 +29,7 @@
   <script src="../menu.js?v=1" defer></script>
   <script src="ubicaciones.js?v=1" defer></script>
   <script src="../box3d.js?v=2" defer></script>
-  <script src="comprar.js?v=5" defer></script>
+  <script src="comprar.js?v=6" defer></script>
 </head>
 <body class="pinto">
 
@@ -130,6 +130,11 @@
               <input class="pc-input" id="pc-name" name="nombre" type="text" autocomplete="name" required maxlength="80" aria-describedby="pc-name-err">
               <p class="pc-error" id="pc-name-err" hidden>Escribe tu nombre.</p>
             </div>
+            <div class="pc-field">
+              <label class="pc-label" for="pc-phone">Teléfono</label>
+              <input class="pc-input" id="pc-phone" name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="20" placeholder="8888-8888" aria-describedby="pc-phone-err">
+              <p class="pc-error" id="pc-phone-err" hidden>Escribe un teléfono de 8 dígitos.</p>
+            </div>
           </section>
 
           <!-- Delivery -->
@@ -158,6 +163,19 @@
 
             <!-- Details per delivery method (shown by comprar.js) -->
             <div class="pc-detail" data-for="correos" hidden>
+              <!-- Asked only for Correos orders: needed to fill in the shipping label -->
+              <div class="pc-grid">
+                <div class="pc-field">
+                  <label class="pc-label" for="pc-c-id">Cédula o DIMEX</label>
+                  <input class="pc-input" id="pc-c-id" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="1-2345-6789" aria-describedby="pc-c-id-err">
+                  <p class="pc-error" id="pc-c-id-err" hidden>Escribe tu número completo, con los ceros.</p>
+                </div>
+                <div class="pc-field">
+                  <label class="pc-label" for="pc-c-mail">Correo electrónico</label>
+                  <input class="pc-input" id="pc-c-mail" name="correo" type="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="nombre@correo.com" aria-describedby="pc-c-mail-err">
+                  <p class="pc-error" id="pc-c-mail-err" hidden>Revisa el correo electrónico.</p>
+                </div>
+              </div>
               <div class="pc-grid">
                 <div class="pc-field">
                   <label class="pc-label" for="pc-c-prov">Provincia</label>
@@ -182,6 +200,7 @@
                 <textarea class="pc-input" id="pc-c-addr" rows="3" maxlength="300" autocomplete="street-address" placeholder="Ej.: 200 m norte de la iglesia, casa blanca de portón negro"></textarea>
                 <p class="pc-error" data-err="correos-addr" hidden>Escribe la dirección exacta.</p>
               </div>
+              <p class="pc-note">Usamos estos datos solo para hacer tu envío con Correos de Costa Rica.</p>
             </div>
 
             <div class="pc-detail" data-for="uber" hidden>
