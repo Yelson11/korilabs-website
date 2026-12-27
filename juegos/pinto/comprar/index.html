@@ -24,12 +24,12 @@
 
   <link rel="stylesheet" href="../../../css/styles.css?v=2">
   <link rel="stylesheet" href="../../../css/pinto.css?v=44">
-  <link rel="stylesheet" href="../../../css/pinto-comprar.css?v=5">
+  <link rel="stylesheet" href="../../../css/pinto-comprar.css?v=6">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script src="../menu.js?v=1" defer></script>
   <script src="ubicaciones.js?v=1" defer></script>
   <script src="../box3d.js?v=2" defer></script>
-  <script src="comprar.js?v=7" defer></script>
+  <script src="comprar.js?v=8" defer></script>
 </head>
 <body class="pinto">
 
@@ -64,8 +64,9 @@
       <!-- View 1: product. View 2 (#pedido) is the checkout form below; comprar.js switches between them -->
       <section class="pc-product" id="pc-product" aria-labelledby="pc-title">
         <div class="pc-gallery">
-          <!-- One slide at a time; comprar.js switches them with the thumbnails. The scenes in img/producto/ are renders (informacion.webp is a crop of the box art): replace the files (same names, 1200×1050) with real photos and remove the note -->
+          <!-- The slides sit side by side in .pc-track: swipe on touch screens, arrows on computers, dots and thumbnails everywhere (comprar.js). The scenes in img/producto/ are renders (informacion.webp is a crop of the box art): replace the files (same names, 1200×1050) with real photos and remove the note -->
           <div class="pc-gallery__main">
+            <div class="pc-track" id="pc-track">
             <div class="pc-slide" id="pc-slide-caja">
           <div class="box-stage" id="box-stage" role="img" aria-label="Caja del juego PINTO en 3D, girando. Puedes arrastrarla para verla por todos lados.">
             <div class="box3d" id="box3d">
@@ -80,19 +81,24 @@
           </div>
               <p class="box-hint" aria-hidden="true">Arrastra para girar</p>
             </div>
-            <img class="pc-slide pc-slide--photo" id="pc-slide-contenido" src="../img/producto/contenido.webp?v=5" width="1200" height="1050" alt="Caja de PINTO junto al mazo y tres cartas sobre fondo gris" hidden>
-            <img class="pc-slide pc-slide--photo" id="pc-slide-mazo" src="../img/producto/mazo.webp?v=2" width="1200" height="1050" alt="Caja de PINTO de pie sobre un piso cubierto de cartas boca abajo" hidden>
-            <img class="pc-slide pc-slide--photo" id="pc-slide-partida" src="../img/producto/partida.webp?v=4" width="1200" height="1050" alt="Mesa con una partida de PINTO en curso" hidden>
-            <img class="pc-slide pc-slide--photo" id="pc-slide-info" src="../img/producto/informacion.webp?v=2" width="1200" height="1050" alt="Etiqueta de la caja: sello Hecho en Costa Rica e información del producto. De 2 a 6 jugadores, 10 años o más, de 5 a 15 minutos. Diseñado, editado y distribuido por Kori Labs." hidden>
+            <img class="pc-slide pc-slide--photo" id="pc-slide-contenido" src="../img/producto/contenido.webp?v=5" width="1200" height="1050" alt="Caja de PINTO junto al mazo y tres cartas sobre fondo gris" draggable="false">
+            <img class="pc-slide pc-slide--photo" id="pc-slide-mazo" src="../img/producto/mazo.webp?v=2" width="1200" height="1050" alt="Caja de PINTO de pie sobre un piso cubierto de cartas boca abajo" draggable="false">
+            <img class="pc-slide pc-slide--photo" id="pc-slide-partida" src="../img/producto/partida.webp?v=4" width="1200" height="1050" alt="Mesa con una partida de PINTO en curso" draggable="false">
+            <img class="pc-slide pc-slide--photo" id="pc-slide-info" src="../img/producto/informacion.webp?v=3" width="1200" height="1050" alt="Etiqueta de la caja: sello Hecho en Costa Rica e información del producto. De 2 a 6 jugadores, 10 años o más, de 5 a 15 minutos. Diseñado, editado y distribuido por Kori Labs." draggable="false">
+            </div>
+            <button class="pc-arrow pc-arrow--prev" type="button" data-go="-1" aria-label="Imagen anterior" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="pc-arrow pc-arrow--next" type="button" data-go="1" aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <!-- Visual only: the thumbnails are the accessible controls -->
+            <div class="pc-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i></div>
           </div>
           <div class="pc-gallery__thumbs" role="group" aria-label="Galería de PINTO">
             <button type="button" data-slide="pc-slide-caja" aria-label="Ver imagen: La caja" aria-pressed="true"><img src="../../../assets/pinto-caja.webp" alt=""></button>
             <button type="button" data-slide="pc-slide-contenido" aria-label="Ver imagen: Qué trae" aria-pressed="false"><img src="../img/producto/contenido.webp?v=5" alt=""></button>
             <button type="button" data-slide="pc-slide-mazo" aria-label="Ver imagen: Las cartas" aria-pressed="false"><img src="../img/producto/mazo.webp?v=2" alt=""></button>
             <button type="button" data-slide="pc-slide-partida" aria-label="Ver imagen: En la mesa" aria-pressed="false"><img src="../img/producto/partida.webp?v=4" alt=""></button>
-            <button type="button" data-slide="pc-slide-info" aria-label="Ver imagen: Información del producto" aria-pressed="false"><img src="../img/producto/informacion.webp?v=2" alt=""></button>
+            <button type="button" data-slide="pc-slide-info" aria-label="Ver imagen: Información del producto" aria-pressed="false"><img src="../img/producto/informacion.webp?v=3" alt=""></button>
           </div>
-          <p class="pc-gallery__note">Imágenes ilustrativas</p>
+          <p class="pc-gallery__note">Imágenes con fines ilustrativos</p>
         </div>
         <div class="pc-product__info">
           <h1 class="p-h2" id="pc-title">PINTO</h1>
@@ -111,7 +117,7 @@
           <a class="p-button pc-buy" id="pc-buy" href="#pedido">Comprar</a>
           <ul class="pc-facts">
             <li><strong>Incluye</strong> 54 cartas e instrucciones</li>
-            <li><strong>Envío</strong> a todo el país. <a href="../../../envios/" target="_blank" rel="noopener">Costos y tiempos</a></li>
+            <li><strong>Envío</strong> a todo el país. <a href="../../../envios/" target="_blank" rel="noopener">Políticas de envío</a></li>
             <li><strong>Pago</strong> por SINPE Móvil</li>
           </ul>
         </div>
@@ -202,7 +208,7 @@
                 <textarea class="pc-input" id="pc-c-addr" rows="3" maxlength="300" autocomplete="street-address" placeholder="Ej.: 200 m norte de la iglesia, casa blanca de portón negro"></textarea>
                 <p class="pc-error" data-err="correos-addr" hidden>Escribe la dirección exacta.</p>
               </div>
-              <p class="pc-note">Usamos estos datos solo para hacer tu envío con Correos de Costa Rica.</p>
+              <p class="pc-note">Usamos estos datos únicamente para el envío por medio de Correos de Costa Rica.</p>
             </div>
 
             <div class="pc-detail" data-for="uber" hidden>

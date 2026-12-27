@@ -139,6 +139,7 @@
     done.hidden = true;
     product.hidden = on;
     checkout.hidden = !on;
+    if (!on) fit();        // a hidden scroller loses its position
   }
   function go(hash) {
     history.pushState(null, '', hash || location.pathname + location.search);
@@ -152,18 +153,39 @@
     $(id).addEventListener('click', function (e) { e.preventDefault(); go(''); });
   });
   window.addEventListener('popstate', showView);
-  showView();
 
-  /* ---- Product gallery: each thumbnail shows its slide ---- */
-  var thumbs = document.querySelectorAll('[data-slide]');
-  thumbs.forEach(function (b) {
-    b.addEventListener('click', function () {
-      thumbs.forEach(function (x) {
-        $(x.getAttribute('data-slide')).hidden = x !== b;
-        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
-      });
-    });
-  });
+  /* ---- Product gallery: a native scroller (swipe on touch screens) kept in sync with arrows, dots and thumbnails ---- */
+  var track = $('pc-track');
+  var thumbs = [].slice.call(document.querySelectorAll('[data-slide]'));
+  var dots = [].slice.call(document.querySelectorAll('.pc-dots i'));
+  var arrows = [].slice.call(document.querySelectorAll('[data-go]'));
+  var slide = 0;
+
+  function step() { return track.children[1].offsetLeft - track.children[0].offsetLeft; }
+  function toSlide(i, instant) {
+    i = Math.max(0, Math.min(thumbs.length - 1, i));
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollTo({ left: i * step(), behavior: instant || calm ? 'instant' : 'smooth' });
+  }
+  function mark(i) {
+    slide = i;
+    thumbs.forEach(function (x, n) { x.setAttribute('aria-pressed', n === i ? 'true' : 'false'); });
+    dots.forEach(function (x, n) { x.classList.toggle('is-on', n === i); });
+    arrows[0].disabled = i === 0;
+    arrows[1].disabled = i === thumbs.length - 1;
+  }
+  var width = track.clientWidth;
+  track.addEventListener('scroll', function () {
+    if (!track.clientWidth || track.clientWidth !== width) return;   // hidden or being resized
+    var i = Math.round(track.scrollLeft / step());
+    if (i !== slide) mark(i);
+  }, { passive: true });
+  thumbs.forEach(function (b, i) { b.addEventListener('click', function () { toSlide(i); }); });
+  dots.forEach(function (d, i) { d.addEventListener('click', function () { toSlide(i); }); });
+  arrows.forEach(function (a) { a.addEventListener('click', function () { toSlide(slide + Number(a.getAttribute('data-go'))); }); });
+  function fit() { if (track.clientWidth) { width = track.clientWidth; toSlide(slide, true); } }
+  window.addEventListener('resize', fit);
+  showView();
 
   /* ---- Summary ---- */
   function update() {

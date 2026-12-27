@@ -239,12 +239,13 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
 
 .h-hero__title {
   margin: 0;
-  font-size: clamp(2.35rem, 6.4vw, 4.9rem);
+  font-size: clamp(min(2.35rem, 10vw), 6.4vw, 4.9rem);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.02em;
 }
-.h-hero__title span { display: block; }
+.h-hero__title { text-wrap: balance; }
+.h-hero__title span { display: block; text-wrap: balance; }
 .h-hero__lead { max-width: 44rem; margin: 1.1rem auto 0; color: var(--cream-dim); font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem); text-wrap: pretty; }
 
 .h-hero__art { width: min(100%, 58rem); margin: 1.4rem auto 0; padding-bottom: var(--table); line-height: 0; }
@@ -464,7 +465,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.7rem; }
 
 /* --- Taller: what is coming ------------------------------------------------ */
 
-.h-lab__lead { margin: 1.2rem 0 0; color: var(--cream-dim); font-size: 1.15rem; }
 
 /* To add a game, copy an item: the grid wraps by itself */
 .h-lab__list { display: grid; gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
