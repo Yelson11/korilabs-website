@@ -47,7 +47,7 @@
 .pc-gallery__thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
 .pc-gallery__thumbs button {
   padding: 0;
-  border: 2px solid transparent;
+  border: 2px solid rgb(245 240 232 / 0.28);
   border-radius: 0.8rem;
   background: none;
   overflow: hidden;
