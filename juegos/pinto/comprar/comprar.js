@@ -148,7 +148,7 @@
     if (hash) $('pc-checkout-title').focus({ preventScroll: true });
     else $('pc-buy').focus({ preventScroll: true });
   }
-  $('pc-buy').addEventListener('click', function (e) { e.preventDefault(); qtyInput.value = qty(); update(); go('#pedido'); });
+  $('pc-buy').addEventListener('click', function (e) { e.preventDefault(); stopVideo(); qtyInput.value = qty(); update(); go('#pedido'); });
   ['pc-back', 'pc-edit-qty'].forEach(function (id) {
     $(id).addEventListener('click', function (e) { e.preventDefault(); go(''); });
   });
@@ -169,6 +169,7 @@
   }
   function mark(i) {
     slide = i;
+    if (video.currentTime && thumbs[i].getAttribute('data-slide') !== 'pc-slide-video') stopVideo();
     thumbs.forEach(function (x, n) { x.setAttribute('aria-pressed', n === i ? 'true' : 'false'); });
     dots.forEach(function (x, n) { x.classList.toggle('is-on', n === i); });
     arrows[0].disabled = i === 0;
@@ -185,6 +186,23 @@
   arrows.forEach(function (a) { a.addEventListener('click', function () { toSlide(slide + Number(a.getAttribute('data-go'))); }); });
   function fit() { if (track.clientWidth) { width = track.clientWidth; toSlide(slide, true); } }
   window.addEventListener('resize', fit);
+
+  /* ---- Last slide: a play button instead of the browser's controls; goes back to the poster when it ends ---- */
+  var video = $('pc-video');
+  var play = $('pc-video-play');
+  video.controls = false;
+  play.hidden = false;
+  function stopVideo() {
+    video.pause();
+    video.load();                          // shows the poster again
+    play.hidden = false;
+  }
+  play.addEventListener('click', function () {
+    play.hidden = true;
+    var p = video.play();
+    if (p) p.catch(function () { play.hidden = false; });
+  });
+  video.addEventListener('ended', stopVideo);
   showView();
 
   /* ---- Summary ---- */

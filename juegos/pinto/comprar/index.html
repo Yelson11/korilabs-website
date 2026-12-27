@@ -23,12 +23,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&amp;family=Poppins:ital,wght@0,500;0,600;1,700;1,800&amp;family=Saira:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;display=swap">
 
   <link rel="stylesheet" href="../../../css/styles.css?v=2">
-  <link rel="stylesheet" href="../../../css/pinto.css?v=44">
+  <link rel="stylesheet" href="../../../css/pinto.css?v=45">
   <link rel="stylesheet" href="../../../css/pinto-comprar.css?v=6">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script src="../menu.js?v=1" defer></script>
   <script src="ubicaciones.js?v=1" defer></script>
-  <script src="../box3d.js?v=2" defer></script>
   <script src="comprar.js?v=8" defer></script>
 </head>
 <body class="pinto">
@@ -67,36 +66,29 @@
           <!-- The slides sit side by side in .pc-track: swipe on touch screens, arrows on computers, dots and thumbnails everywhere (comprar.js). The scenes in img/producto/ are renders (informacion.webp is a crop of the box art): replace the files (same names, 1200×1050) with real photos and remove the note -->
           <div class="pc-gallery__main">
             <div class="pc-track" id="pc-track">
-            <div class="pc-slide" id="pc-slide-caja">
-          <div class="box-stage" id="box-stage" role="img" aria-label="Caja del juego PINTO en 3D, girando. Puedes arrastrarla para verla por todos lados.">
-            <div class="box3d" id="box3d">
-              <div class="box3d__face box3d__face--front"><img src="../img/caja-frente.webp?v=3" alt="" draggable="false"></div>
-              <div class="box3d__face box3d__face--back"><img src="../img/caja-reverso.webp?v=4" alt="" draggable="false"></div>
-              <div class="box3d__face box3d__face--right"><img src="../img/caja-lado-der.webp?v=3" alt="" draggable="false"></div>
-              <div class="box3d__face box3d__face--left"><img src="../img/caja-lado-izq.webp?v=3" alt="" draggable="false"></div>
-              <div class="box3d__face box3d__face--top"><img src="../img/caja-arriba.webp?v=3" alt="" draggable="false"></div>
-              <div class="box3d__face box3d__face--bottom"><img src="../img/caja-abajo.webp?v=3" alt="" draggable="false"></div>
-            </div>
-            <div class="box-shadow" aria-hidden="true"></div>
-          </div>
-              <p class="box-hint" aria-hidden="true">Arrastra para girar</p>
-            </div>
+            <img class="pc-slide pc-slide--photo" id="pc-slide-caja" src="../img/producto/frente.webp?v=1" width="1200" height="1050" alt="Caja de PINTO vista de frente sobre fondo gris" draggable="false">
             <img class="pc-slide pc-slide--photo" id="pc-slide-contenido" src="../img/producto/contenido.webp?v=5" width="1200" height="1050" alt="Caja de PINTO junto al mazo y tres cartas sobre fondo gris" draggable="false">
             <img class="pc-slide pc-slide--photo" id="pc-slide-mazo" src="../img/producto/mazo.webp?v=2" width="1200" height="1050" alt="Caja de PINTO de pie sobre un piso cubierto de cartas boca abajo" draggable="false">
             <img class="pc-slide pc-slide--photo" id="pc-slide-partida" src="../img/producto/partida.webp?v=4" width="1200" height="1050" alt="Mesa con una partida de PINTO en curso" draggable="false">
-            <img class="pc-slide pc-slide--photo" id="pc-slide-info" src="../img/producto/informacion.webp?v=3" width="1200" height="1050" alt="Etiqueta de la caja: sello Hecho en Costa Rica e información del producto. De 2 a 6 jugadores, 10 años o más, de 5 a 15 minutos. Diseñado, editado y distribuido por Kori Labs." draggable="false">
+            <img class="pc-slide pc-slide--photo" id="pc-slide-info" src="../img/producto/informacion.webp?v=4" width="1200" height="1050" alt="Parte de atrás de la caja: sello Hecho en Costa Rica e información del producto. De 2 a 6 jugadores, 10 años o más, de 5 a 15 minutos. Diseñado, editado y distribuido por Kori Labs." draggable="false">
+            <!-- Last slide: the box makes a full turn when the visitor presses play (silent, nothing loads before that) -->
+            <div class="pc-slide pc-video" id="pc-slide-video">
+              <video class="pc-video__file" id="pc-video" src="../img/producto/giro.mp4?v=1" poster="../img/producto/giro.webp?v=1" width="800" height="700" preload="none" muted playsinline controls aria-label="Video: la caja de PINTO da una vuelta completa"></video>
+              <button class="pc-video__play" id="pc-video-play" type="button" aria-label="Reproducir: ver la caja por todos lados" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z" fill="currentColor"/></svg></button>
+            </div>
             </div>
             <button class="pc-arrow pc-arrow--prev" type="button" data-go="-1" aria-label="Imagen anterior" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button class="pc-arrow pc-arrow--next" type="button" data-go="1" aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <!-- Visual only: the thumbnails are the accessible controls -->
-            <div class="pc-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i></div>
+            <div class="pc-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i></div>
           </div>
           <div class="pc-gallery__thumbs" role="group" aria-label="Galería de PINTO">
-            <button type="button" data-slide="pc-slide-caja" aria-label="Ver imagen: La caja" aria-pressed="true"><img src="../../../assets/pinto-caja.webp" alt=""></button>
+            <button type="button" data-slide="pc-slide-caja" aria-label="Ver imagen: La caja" aria-pressed="true"><img src="../img/producto/frente.webp?v=1" alt=""></button>
             <button type="button" data-slide="pc-slide-contenido" aria-label="Ver imagen: Qué trae" aria-pressed="false"><img src="../img/producto/contenido.webp?v=5" alt=""></button>
             <button type="button" data-slide="pc-slide-mazo" aria-label="Ver imagen: Las cartas" aria-pressed="false"><img src="../img/producto/mazo.webp?v=2" alt=""></button>
             <button type="button" data-slide="pc-slide-partida" aria-label="Ver imagen: En la mesa" aria-pressed="false"><img src="../img/producto/partida.webp?v=4" alt=""></button>
-            <button type="button" data-slide="pc-slide-info" aria-label="Ver imagen: Información del producto" aria-pressed="false"><img src="../img/producto/informacion.webp?v=3" alt=""></button>
+            <button type="button" data-slide="pc-slide-info" aria-label="Ver imagen: Información del producto" aria-pressed="false"><img src="../img/producto/informacion.webp?v=4" alt=""></button>
+            <button class="is-video" type="button" data-slide="pc-slide-video" aria-label="Ver video: La caja por todos lados" aria-pressed="false"><img src="../img/producto/giro.webp?v=1" alt=""></button>
           </div>
           <p class="pc-gallery__note">Imágenes con fines ilustrativos</p>
         </div>
