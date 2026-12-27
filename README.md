@@ -96,7 +96,7 @@ Los estilos (tamaño, hover, foco, separación) se aplican solos; no hay que toc
 
 ## Tipografía
 
-El sitio carga **Istok Web** desde Google Fonts (ver los `<link>` del `<head>`). Si prefieres no depender de un
+El inicio y las páginas de Kori Labs cargan **Poppins** desde Google Fonts (ver los `<link>` del `<head>`). Si prefieres no depender de un
 servicio externo, descarga los archivos de la fuente, ponlos en `assets/fonts/` y reemplaza el `<link>` de Google
 Fonts por un `@font-face` en `css/styles.css`. Mientras la fuente carga (o si falla), se usa la fuente del sistema.
 
