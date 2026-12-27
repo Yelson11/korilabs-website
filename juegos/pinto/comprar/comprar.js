@@ -22,6 +22,8 @@
   var qtyInput = $('pc-qty');
   var nameInput = $('pc-name');
   var done = $('pc-done');
+  var product = $('pc-product');
+  var checkout = $('pc-checkout');
 
   function money(n) {
     return '₡' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -107,7 +109,7 @@
   }
 
   /* ---- Quantity stepper ---- */
-  form.querySelectorAll('[data-step]').forEach(function (b) {
+  document.querySelectorAll('[data-step]').forEach(function (b) {
     b.addEventListener('click', function () {
       qtyInput.value = Math.max(1, Math.min(MAX_QTY, qty() + Number(b.getAttribute('data-step'))));
       update();
@@ -131,15 +133,67 @@
     }
   });
 
+  /* ---- Views: product → checkout (#pedido). Uses the hash so the browser's back button works ---- */
+  function showView() {
+    var on = location.hash === '#pedido';
+    done.hidden = true;
+    product.hidden = on;
+    checkout.hidden = !on;
+  }
+  function go(hash) {
+    history.pushState(null, '', hash || location.pathname + location.search);
+    showView();
+    window.scrollTo(0, 0);
+    if (hash) $('pc-checkout-title').focus({ preventScroll: true });
+    else $('pc-buy').focus({ preventScroll: true });
+  }
+  $('pc-buy').addEventListener('click', function (e) { e.preventDefault(); qtyInput.value = qty(); update(); go('#pedido'); });
+  ['pc-back', 'pc-edit-qty'].forEach(function (id) {
+    $(id).addEventListener('click', function (e) { e.preventDefault(); go(''); });
+  });
+  window.addEventListener('popstate', showView);
+  showView();
+
+  /* ---- Product gallery: each thumbnail shows its slide ---- */
+  var thumbs = document.querySelectorAll('[data-slide]');
+  thumbs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      thumbs.forEach(function (x) {
+        $(x.getAttribute('data-slide')).hidden = x !== b;
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+    });
+  });
+
   /* ---- Summary ---- */
   function update() {
     var n = qty(), sub = n * PRICE, m = method(), ship = m ? SHIPPING[m] : null;
-    $('pc-sum-qty').textContent = 'PINTO × ' + n;
+    $('pc-price').textContent = money(sub);
+    $('pc-sum-qty').textContent = 'Cantidad: ' + n;
     $('pc-sum-sub').textContent = money(sub);
     $('pc-sum-how').textContent = ship ? '· ' + ship.name : '';
-    $('pc-sum-ship').textContent = !ship ? '—' : ship.cost === null ? 'Sin costo fijo' : ship.cost === 0 ? 'Gratis' : money(ship.cost);
+    $('pc-sum-ship').textContent = !ship ? 'Elige la entrega' : ship.cost === null ? 'Según tarifa' : ship.cost === 0 ? 'Gratis' : money(ship.cost);
     $('pc-sum-total').textContent = money(sub + (ship && ship.cost ? ship.cost : 0)) + (ship && ship.cost === null ? ' + envío' : '');
     $('pc-sum-note').hidden = !(ship && ship.cost === null);
+  }
+
+  /* ---- Contact fields: accept any spacing/dashes, send them in one format ---- */
+  var phoneInput = $('pc-phone');
+  var idInput = $('pc-c-id');
+  var mailInput = $('pc-c-mail');
+
+  function phone() {                        // 8 digits, with or without +506
+    var d = phoneInput.value.replace(/\D/g, '').replace(/^(00)?506(?=\d{8}$)/, '');
+    return /^[2-9]\d{7}$/.test(d) ? d.slice(0, 4) + '-' + d.slice(4) : '';
+  }
+  function idNumber() {                     // cédula 9 digits (company 10), DIMEX 11–12
+    var d = idInput.value.replace(/[\s-]/g, '');
+    if (/^[1-9]\d{8}$/.test(d)) return d[0] + '-' + d.slice(1, 5) + '-' + d.slice(5);
+    return /^\d{10,12}$/.test(d) ? d : '';
+  }
+  function mail() {
+    var v = mailInput.value.trim();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? v : '';
   }
 
   /* ---- Validation ---- */
@@ -159,10 +213,15 @@
     check(name.length > 1, $('pc-name-err'), nameInput);
     nameInput.setAttribute('aria-invalid', name.length > 1 ? 'false' : 'true');
 
+    function field(input, ok) { check(ok, $(input.id + '-err'), input); input.setAttribute('aria-invalid', ok ? 'false' : 'true'); }
+    field(phoneInput, !!phone());
+
     var m = method();
     check(!!m, $('pc-ship-err'), form.querySelector('input[name="entrega"]'));
 
     if (m === 'correos') {
+      field(idInput, !!idNumber());
+      field(mailInput, !!mail());
       var g = geoValue('correos');
       var missing = !g.prov ? geoSelect('correos', 'prov') : !g.cant ? geoSelect('correos', 'cant') : !g.dist ? geoSelect('correos', 'dist') : null;
       check(!missing, form.querySelector('[data-err="correos-geo"]'), missing);
@@ -184,11 +243,16 @@
       '¡Hola, Kori Labs! Quiero hacer un pedido de PINTO.',
       '',
       '*Nombre:* ' + nameInput.value.trim(),
+      '*Teléfono:* ' + phone(),
       '*Cantidad:* ' + n + ' × ' + money(PRICE) + ' = ' + money(sub),
       '*Entrega:* ' + ship.name + (ship.cost === null ? ' (sin costo fijo)' : ship.cost === 0 ? ' (sin costo)' : ' (' + money(ship.cost) + ')')
     ];
     if (m === 'correos') {
       var g = geoValue('correos');
+      lines.push('');
+      lines.push('*DATOS PARA CORREOS*');
+      lines.push('*Cédula:* ' + idNumber());
+      lines.push('*Correo:* ' + mail());
       lines.push('*Provincia:* ' + g.prov);
       lines.push('*Cantón:* ' + g.cant);
       lines.push('*Distrito:* ' + g.dist);
@@ -211,20 +275,24 @@
     var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message());
     $('pc-done-wa').href = url;
     window.open(url, '_blank', 'noopener');
-    form.hidden = true;
+    checkout.hidden = true;
     done.hidden = false;
     done.focus();
     done.scrollIntoView({ block: 'start' });
   });
 
   $('pc-done-edit').addEventListener('click', function () {
-    done.hidden = true;
-    form.hidden = false;
+    showView();
     nameInput.focus();
   });
 
   nameInput.addEventListener('input', function () {
     if (nameInput.value.trim().length > 1) { $('pc-name-err').hidden = true; nameInput.removeAttribute('aria-invalid'); }
+  });
+  [[phoneInput, phone], [idInput, idNumber], [mailInput, mail]].forEach(function (f) {
+    f[0].addEventListener('input', function () {
+      if (f[1]()) { $(f[0].id + '-err').hidden = true; f[0].removeAttribute('aria-invalid'); }
+    });
   });
   $('pc-c-addr').addEventListener('input', function () { showErr('correos-addr', false); });
   form.querySelectorAll('select').forEach(function (s) {

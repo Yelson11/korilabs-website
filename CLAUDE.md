@@ -23,7 +23,7 @@ Website of **Kori Labs**, a small Costa Rican tabletop-game studio. Its first ga
 | Code comments you add or rewrite, this file | **English** |
 | Everything visitors see (page text, `alt`, `aria-label`, `<title>`, meta/OG tags) | **Spanish (Costa Rica)** — `lang="es"`, `og:locale` `es_CR` |
 | `README.md` | Spanish (owner-facing how-to). Keep it in Spanish unless asked otherwise |
-| URLs / folder names (`juegos/`, `privacidad/`, `regalos/`, `pinto/reglas/`, `juegos/pinto/instrucciones/`) | Spanish — **never rename**, they are public and some are printed |
+| URLs / folder names (`juegos/`, `envios/`, `privacidad/`, `regalos/`, `pinto/reglas/`, `juegos/pinto/instrucciones/`) | Spanish — **never rename**, they are public and some are printed |
 
 History before October 2026 is in Spanish; that's expected. Don't rewrite existing Spanish code
 comments just to translate them — only translate what you are already touching.
@@ -77,7 +77,7 @@ comments just to translate them — only translate what you are already touching
 ├── juegos/
 │   ├── index.html           Meta-refresh redirect → /#juegos (home section). Replace with a listing when there are more games
 │   └── pinto/
-│       ├── index.html       PINTO page: hero with 3D box, "Cómo se juega", rhythm cards, special cards, CTA
+│       ├── index.html       PINTO page: hero with 3D box, "Acerca de PINTO", rhythm cards, special cards, CTA
 │       ├── comprar/         Purchase page (see "PINTO purchase page" below): index.html, comprar.js (form + WhatsApp message),
 │       │                    ubicaciones.js (window.CR_UBICACIONES: provinces > cantons > districts in official code order)
 │       ├── menu.js          Hamburger menu for the PINTO header (loaded on all six PINTO pages)
@@ -160,7 +160,8 @@ comments just to translate them — only translate what you are already touching
 │   ├── index.html           Meta-refresh → /#taller
 │   └── pinto/index.html     "Diario del taller" for PINTO: PINTO logo, lead text, vertical timeline of 8 photos (title only,
 │                            no captions — owner's choice), "Conoce PINTO" / "Volver al taller". CSS: styles.css + home.css (pp-*)
-├── privacidad/index.html    Privacy policy (only email is collected, via Sender; contact info@korilabscr.com)
+├── envios/index.html        Shipping policy (same layout as privacidad/; prices must match SHIPPING in comprar.js; linked from footers and the purchase page)
+├── privacidad/index.html    Privacy policy (order data sent by WhatsApp; old newsletter list in Sender; contact info@korilabscr.com). Update it when the checkout asks for new data
 └── regalos/
     └── pinto-modo-temporada.pdf  Subscriber gift (score sheets). Public by URL, hidden from search engines
 ```
@@ -196,15 +197,16 @@ comments just to translate them — only translate what you are already touching
 9. Inline `<script>` at the end: workshop carousel arrows.
 
 ### PINTO — `juegos/pinto/index.html` (`<html class="no-js">` → `js`, CSS: `styles.css` + `pinto.css`)
-Fonts: **Poppins** (display/headings) + **Saira** for body text on every PINTO page (`--font` is overridden in `.pinto`); Istok Web only for the small spaced labels (`.p-eyebrow`, `.p-soon`, `--label-font`). Every PINTO page has its **own header, not Kori Labs'**: PINTO logo on the left (`.home-link.p-brand` → `/juegos/pinto/`), nav (`.p-nav`) Inicio (→ `/juegos/pinto/`) / Instrucciones (→ instrucciones/) / Temporada (→ modos/temporada/) — each opens its own page, no same-page anchors (owner's choice) — then `.p-nav__extra` = a "Kori Labs" pill with the cat (`.p-kori`, → home page) + Instagram; `aria-current="page"` on the current one. Under 56rem the nav collapses behind a hamburger (`.p-menu-btn`, dropdown panel; `menu.js` adds `.p-header--js`, toggles `.is-open`, closes on link tap / Esc / outside tap; without JS the button stays hidden and the nav wraps); PINTO favicon set in `img/favicon/` (dark tile with the logo's "P" + red swoosh); Kori Labs appears only as the header pill and in the footer ("© 2026 · PINTO es un juego de Kori Labs", bold cream link to the home page, no underline until hover — the red underline looked like a spell-check mark). Goal: PINTO should feel like its own site. The hero also has a gold "Jugar Modo Temporada" button (`.p-season-cta`, → `modos/temporada/`) between the facts and the seal — HIDDEN (`hidden` attribute) during the preorder because nobody owns the game yet; the owner will bring it back, so keep the markup. Section ids: `#cartas` (Cartas de ritmo), `#modos` (Modos de juego). Sections: `p-hero` (title + `#box-stage`/`#box3d` 3D box),
-"Cómo se juega", "Cartas de ritmo" (ritmo-1…8), "Cartas especiales" (banderas, rebufo, vuelta rápida),
+Fonts: **Poppins** (display/headings) + **Saira** for body text on every PINTO page (`--font` is overridden in `.pinto`); Istok Web only for the small spaced labels (`.p-eyebrow`, `.p-soon`, `--label-font`). Every PINTO page has its **own header, not Kori Labs'**: PINTO logo on the left (`.home-link.p-brand` → `/juegos/pinto/`), nav (`.p-nav`) Inicio (→ `/juegos/pinto/`) / Instrucciones (→ instrucciones/) / Temporada (→ modos/temporada/) — each opens its own page, no same-page anchors (owner's choice) — then `.p-nav__extra` = a "Kori Labs" pill with the cat (`.p-kori`, → home page) + Instagram; `aria-current="page"` on the current one. After the nav, a red "Comprar" pill (`.p-nav-buy`, → `comprar/`) stays visible at every size, next to the hamburger on phones; every PINTO page has it except the purchase page. Under 62rem the nav collapses behind a hamburger (`.p-menu-btn`, dropdown panel; `menu.js` adds `.p-header--js`, toggles `.is-open`, closes on link tap / Esc / outside tap; without JS the button stays hidden and the nav wraps); PINTO favicon set in `img/favicon/` (dark tile with the logo's "P" + red swoosh); Kori Labs appears only as the header pill and in the footer ("© 2026 · PINTO es un juego de Kori Labs", bold cream link to the home page, no underline until hover — the red underline looked like a spell-check mark). Goal: PINTO should feel like its own site. The hero also has a gold "Jugar Modo Temporada" button (`.p-season-cta`, → `modos/temporada/`) between the facts and the seal — HIDDEN (`hidden` attribute) during the preorder because nobody owns the game yet; the owner will bring it back, so keep the markup. Section ids: `#cartas` (Cartas de ritmo), `#modos` (Modos de juego). Sections: `p-hero` (title + `#box-stage`/`#box3d` 3D box),
+"Acerca de PINTO", "Cartas de ritmo" (ritmo-1…8), "Cartas especiales" (banderas, rebufo, vuelta rápida),
 `p-cta` "Asegura tu lugar en la parrilla" ("Comprar" → `comprar/` + Instagram buttons). Script: `box3d.js` (deferred).
 **On sale (18 Dec 2026, the preorder is over):** the preorder bar, the `#preventa` section and the box price sticker were removed. A pulsing red
 pill `.p-presale` "¡Ya disponible!" (→ `comprar/`) sits above the eyebrow, and under the facts `.p-buy` has one big "Comprar" button
 (`.p-button--buy` → `comprar/`). No prices in the hero (owner's choice): they live on the purchase page. Payment details (SINPE) are sent
 privately by WhatsApp and never published on the site.
-After the hero: "Acerca de PINTO" (short text), "Cómo jugar" (`.p-how`: a Ritmo-card style speedometer SVG whose needle and
-colored arc move through the 5 step titles in a 10 s CSS loop, plus a cream "Ver instrucciones" button), "Cartas de ritmo", "Cartas especiales" (image + name only,
+After the hero: one section "Acerca de PINTO" (`.p-how`, Dec 2026: merged the old "Acerca de PINTO" and "Cómo jugar"; owner's choice):
+what the game is + what a turn feels like, no setup steps (those live on instrucciones/), a looping Ritmo-card speedometer SVG and a cream
+"Ver instrucciones" button. Naming standard: "Acerca de [juego]" = what it is, "Instrucciones" = how to play. Then "Cartas de ritmo", "Cartas especiales" (image + name only,
 `.p-specials--compact`), then a "Modos de juego" section
 (Modo Carrera Única / Modo Temporada, icons `img/icono-bandera-cuadros.svg` / `img/icono-trofeo.svg`) sits before the CTA.
 The Modo Temporada card (here and in instrucciones/) is `.p-mode--featured`: gold border + inline "★ Recomendado" badge
@@ -214,12 +216,15 @@ Game facts (players, 5–15 min, 10+, card names, rules wording) must stay consi
 card, this page, `instrucciones/` and `reglamento.pdf` v1.3.
 
 ### PINTO purchase page — `juegos/pinto/comprar/` (CSS: `styles.css` + `pinto.css` + `pinto-comprar.css`)
-No server: the form builds a WhatsApp message and opens `wa.me/50670206822`. Intro "Completa tu pedido en 4 sencillos pasos" (box image +
-4 steps: datos → entrega → pedido por WhatsApp → comprobante de pago). Card 1 "Tus datos": name + quantity stepper (1–20) on one row.
-Card 2 "Método de entrega" (radio cards; `SHIPPING` in `comprar.js`, one charge per order): Correos de Costa Rica (₡2.000, chained province → canton → district selects from `ubicaciones.js`, postal code auto-filled
-as province(1)+canton(2)+district(2) and editable, exact address), Uber Flash ("Sin costo fijo", province + canton). "Entregas Kori Labs" (Sunday home delivery) and "Puntos de encuentro" (free meeting points) were removed on 19 Dec 2026 at the owner's request. Card 3 "Tu pedido":
-sticky summary + "Hacer pedido por WhatsApp" (validates, then shows the step-4 "¡Ya casi!" panel with a fallback WhatsApp link).
-Price lives in `PRICE` (₡6.000). One-line inputs and selects share a fixed 3rem height so paired fields line up in Safari too.
+No server and no cart: the checkout builds a WhatsApp message and opens `wa.me/50670206822`. Standard store flow (Dec 2026, owner's request;
+no numbered steps, no "+ envío" next to the price), two views in one page switched by `comprar.js` (hash, so the back button works):
+1. **Product** `#pc-product`: gallery (`.pc-slide` + `[data-slide]` thumbnails: draggable 3D box from `../box3d.js` + four rendered scenes in `img/producto/`: contenido, mazo (box on a floor covered with face-down cards; decorative, more cards than one deck), partida, informacion (flat, front-on crop of the box back art like a nutrition label: seal + product information; owner's choice, not a 3D render) — thumbnails show no visible names, only the "Imágenes ilustrativas" note (owner's choice); all on a grey studio background (owner's choice; his own photos will use a wooden table); replace them with real photos under the same names, 1200×1050. Owner: never show every card flat here, people could print them), name, price (`.pc-price`, unit price × quantity, updates with the stepper; owner's choice), quantity stepper (1–20), "Comprar", facts.
+2. **Checkout** `#pc-checkout` (`#pedido`): "Tus datos" (name, phone), "Entrega" (radio cards; `SHIPPING` in `comprar.js`, one charge per order): Correos de
+Costa Rica (₡2.000, chained province → canton → district selects from `ubicaciones.js`, postal code auto-filled as province(1)+canton(2)+district(2)
+and editable, exact address; plus cédula/DIMEX and email, asked only for Correos because the label needs them) or Uber Flash (cost by Uber's rate, province + canton); "Pago" (SINPE Móvil only, details sent by WhatsApp, never published);
+sticky "Resumen" + "Hacer pedido por WhatsApp" (validates, then shows the "¡Ya casi!" panel with a fallback WhatsApp link).
+"Entregas Kori Labs" and "Puntos de encuentro" were removed on 19 Dec 2026 at the owner's request.
+Price lives in `PRICE` (₡6.000) and also in the HTML of `.pc-price`: change both together. One-line inputs and selects share a fixed 3rem height so paired fields line up in Safari too.
 
 ### PINTO instructions — `juegos/pinto/instrucciones/index.html` (CSS: `styles.css` + `pinto.css`)
 Target of the QR printed in the rules leaflet, so it's the first page a player sees after buying the game: it opens as a
@@ -293,13 +298,13 @@ container's real width (`drawChart`, redrawn on resize); colors are the player/t
 
 - **Cache busting:** CSS/JS/image links carry `?v=N`. When you change a file, bump its `N` **in every
   page that links it** (e.g. `home.css` is linked from `index.html` *and* `privacidad/index.html`).
-  Current: `styles.css?v=2`, `home.css?v=25` (index, privacidad and taller/pinto),
-  `pinto.css?v=43`, `pinto-comprar.css?v=3`, `comprar.js?v=4`, `ubicaciones.js?v=1`, `kori.webp?v=1`, card images `?v=7` (also `VER` in `demo.js` and `multi.js`), `pinto-demo.css?v=18`, `pinto-engine.js?v=14`, `demo.js?v=21`, `multi.js?v=5`, `legal.css?v=1`, `pinto-tutorial.css?v=16`, `tutorial-data.js?v=21`, `tutorial.js?v=23`, `pinto-temporada.css?v=13`, `temporada.js?v=13`, `sf-demo.css?v=7`, `sf-engine.js?v=4`, `sf-online.js?v=8`, `contador.js?v=1`, `sentido-figurado.css?v=4`, landing-only images and the light seal `?v=1`, Sentido Figurado images `?v=2` (figures; `VER` in `sf-online.js` is `?v=3`, `logo.svg` in the demo page) — Dec 2026 card redesign: `pregunta-*.webp` and `reverso-veredicto.webp` `?v=2`, `reverso-figuras.webp` `?v=3`, `og-sentido-figurado.jpg?v=2`, `caja-reverso.webp?v=2` (SF; question card on the box back updated), PINTO favicons `?v=1`, `menu.js?v=1`, `box3d.js?v=2`, `favicon.svg?v=2`, `sello-hecho-en-costa-rica.svg?v=3`, box faces `?v=3` (caja-reverso `?v=4`, re-cut from the owner's Pinto_caja_ARTE.svg: back panel x 1282, y 430, 757×1057 at 1 unit = 1 px).
+  Current: `styles.css?v=2`, `home.css?v=25` (index, privacidad, envios and taller/pinto),
+  `pinto.css?v=44`, `pinto-comprar.css?v=5`, `comprar.js?v=7`, `img/producto/` renders `contenido.webp?v=5`, `mazo.webp?v=2`, `partida.webp?v=4`, `informacion.webp?v=2`, `ubicaciones.js?v=1`, `kori.webp?v=1`, card images `?v=7` (also `VER` in `demo.js` and `multi.js`), `pinto-demo.css?v=18`, `pinto-engine.js?v=14`, `demo.js?v=21`, `multi.js?v=5`, `legal.css?v=1`, `pinto-tutorial.css?v=16`, `tutorial-data.js?v=21`, `tutorial.js?v=23`, `pinto-temporada.css?v=13`, `temporada.js?v=13`, `sf-demo.css?v=7`, `sf-engine.js?v=4`, `sf-online.js?v=8`, `contador.js?v=1`, `sentido-figurado.css?v=4`, landing-only images and the light seal `?v=1`, Sentido Figurado images `?v=2` (figures; `VER` in `sf-online.js` is `?v=3`, `logo.svg` in the demo page) — Dec 2026 card redesign: `pregunta-*.webp` and `reverso-veredicto.webp` `?v=2`, `reverso-figuras.webp` `?v=3`, `og-sentido-figurado.jpg?v=2`, `caja-reverso.webp?v=2` (SF; question card on the box back updated), PINTO favicons `?v=1`, `menu.js?v=1`, `box3d.js?v=2`, `favicon.svg?v=2`, `sello-hecho-en-costa-rica.svg?v=3`, box faces `?v=3` (caja-reverso `?v=4`, re-cut from the owner's Pinto_caja_ARTE.svg: back panel x 1282, y 430, 757×1057 at 1 unit = 1 px).
 - **Relative paths everywhere** (`../../css/…`). Pages live in folders as `index.html` so URLs are clean
   (`/juegos/pinto/`). New pages: create `folder/index.html`, copy the head/header/footer of a sibling page.
 - **Sender (newsletter):** removed from the site in Nov 2026 (no script, no form). The account and form `dNk3wL` still exist in Sender; the old markup is in git history.
 - **Never break public URLs:** `/juegos/pinto/instrucciones/` (printed QR), `/juegos/sentido-figurado/instrucciones/` (leaflet QR), `/juegos/sentido-figurado/contador/` (printed in the leaflet), `/juegos/pinto/modos/temporada/` (season codes live in its URL hash), `/pinto/reglas/`,
-  `/regalos/pinto-modo-temporada.pdf` (sent in emails), `/privacidad/`. `reglamento.pdf` is only reached
+  `/regalos/pinto-modo-temporada.pdf` (sent in emails), `/privacidad/`, `/envios/`. `reglamento.pdf` is only reached
   through the instructions page, so it may move — just update the "Reglamento" card there.
 - **Share previews:** `og-korilabs.jpg` / `og-pinto.jpg` are 1200×630; regenerate if headlines change.
   Absolute `og:url` / `og:image` / canonical use `https://korilabscr.com/…`.
@@ -313,6 +318,8 @@ container's real width (`drawChart`, redrawn on resize); colors are the player/t
   tips in the demos (`INFO` in `demo.js` / `multi.js`) and `juegos/pinto/instrucciones/`. When new card art
   arrives from Figma, remove the description layer (in the SVG export it's the large text shape in the band
   y≈708–800 of the 744×1039 card) before converting to WebP, and check the result visually.
+  Exception: the purchase page renders (`img/producto/`) show the cards **as printed, with** the description
+  (owner's choice, Dec 2026), because there people see the product they will receive.
 - No dependencies to install. Don't add a framework, bundler or package.json without being asked.
   Only exception (approved by the owner): PeerJS 1.5.4 from jsDelivr, lazy-loaded by the Modo Temporada live spectators (it was first approved for the now-disabled `demo/multijugador/`) and loaded by the Sentido Figurado online demo.
 
